@@ -3,6 +3,7 @@ import uuid
 from configparser import ConfigParser
 import os
 import logging
+from src.util.database.database import Database
 
 class DatabaseRepo:
 
