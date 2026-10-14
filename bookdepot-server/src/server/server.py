@@ -1,10 +1,9 @@
 import uvicorn
-from fastapi import FastAPI, Body, APIRouter, Query
+from fastapi import FastAPI, Body, APIRouter
 from fastapi.middleware.cors import CORSMiddleware
 from configparser import ConfigParser
 import os
 from typing import Annotated
-
 import src.util.database.repo as repo
 from src.util.database import database
 from src.util.dataModels import DataModels
