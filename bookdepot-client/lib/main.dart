@@ -4,6 +4,8 @@ import 'package:bookdepot_client/ui/books/widgets/books_widget.dart';
 import 'package:bookdepot_client/ui/authors/widgets/authors_widget.dart';
 import 'package:bookdepot_client/api/bookcases_get.dart';
 import 'package:bookdepot_client/dataModels/bookcase_widget.dart';
+import 'package:bookdepot_client/dataModels/bookcase_add_widget.dart';
+import 'package:bookdepot_client/dataModels/bookcases_widget.dart';
 
 void main() {
   runApp(const MaterialApp(title: 'Book Depot', home: BookDepot()));
@@ -14,7 +16,6 @@ class BookDepot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-<<<<<<< HEAD
     return MaterialApp(
       home: DefaultTabController(
         length: 3,
@@ -36,7 +37,6 @@ class BookDepot extends StatelessWidget {
                 ),),
               Center(child: AuthorsGet()),
             ],
-=======
     const title = 'Bookcases';
 
     return Scaffold(
@@ -49,7 +49,6 @@ class BookDepot extends StatelessWidget {
             margin: const EdgeInsets.symmetric(vertical: 20),
             height: 400,
             child: BookcasesGet(),
->>>>>>> Bookcases get functionality (#12)
           ),
           bottomNavigationBar: const Material(
               color:  AppColors.navigationBar,
@@ -68,11 +67,13 @@ class BookDepot extends StatelessWidget {
             ),
              )  
         ),
+          const Padding(
+            padding: EdgeInsets.all(16.0),
+            child: BookcaseAdd(),
+          ),
+        ],
       ),
-<<<<<<< HEAD
       )
-=======
->>>>>>> Bookcases get functionality (#12)
     );
   }
 }
