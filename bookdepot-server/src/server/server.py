@@ -1,5 +1,5 @@
 import uvicorn
-from fastapi import FastAPI, Body, APIRouter
+from fastapi import FastAPI, Body, APIRouter, Query
 from fastapi.middleware.cors import CORSMiddleware
 from configparser import ConfigParser
 import os

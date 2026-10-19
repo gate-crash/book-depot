@@ -18,11 +18,16 @@ class BookDepot extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: DefaultTabController(
+<<<<<<< HEAD
         length: 3,
+=======
+        length: 2,
+>>>>>>> Bookcaselanding (#19)
         child: Scaffold(
           appBar: AppBar(
             title: const Text('Book Depot'),
             centerTitle: true,
+<<<<<<< HEAD
             backgroundColor: AppColors.navigationBar,
             foregroundColor: const Color.fromARGB(255, 0, 0, 0),
           ),
@@ -70,8 +75,26 @@ class BookDepot extends StatelessWidget {
           const Padding(
             padding: EdgeInsets.all(16.0),
             child: BookcaseAdd(),
+            backgroundColor: const Color.fromARGB(255, 16, 99, 30),
+            foregroundColor: Colors.white,
+            bottom: const TabBar(
+              labelColor: Colors.white,
+              unselectedLabelColor: Colors.white70,
+              indicatorColor: Colors.white,
+              tabs: [
+                Tab(icon: Icon(Icons.book), text: 'Bookcases'),
+                Tab(icon: Icon(Icons.add_box_outlined), text: 'Add Bookcase'),
+              ],
+            ),
           ),
-        ],
+          // 3. Place the TabBarView in the body of the Scaffold
+          body: const TabBarView(
+            children: [
+              Center(child: BookcasesGet(),),
+              Center(child: BookcaseAdd(),),
+            ],
+          ),
+        ),
       ),
       )
     );
