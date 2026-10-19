@@ -54,6 +54,8 @@ class Database:
             "id": "TEXT",
             "name": "TEXT",
             "thumbnail_filename": "TEXT",
+            "first_name": "TEXT",
+            "last_name": "TEXT",
             "deleted": "BOOLEAN",
         },
         "possessions": {
@@ -346,6 +348,7 @@ class Database:
 
         return True
 
+<<<<<<< HEAD
 
     def _table_name_map(self):
         """Map each schema alias (used in _EXPECTED_COLUMNS) to its configured table name."""
