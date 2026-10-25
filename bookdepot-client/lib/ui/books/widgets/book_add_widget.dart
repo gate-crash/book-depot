@@ -187,6 +187,35 @@ Navigator.pop(context, true);
 
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text('Or lookup book by ISBN',
+                style: TextStyle(fontSize: 20),
+                )
+              ),
+              const SizedBox(width: 10),
+              IconButton.filled(
+                icon: const Icon(Icons.add),
+                onPressed: () async {
+                // Open the scanner screen and wait for a result
+                final result = await Navigator.push<String>(
+                  context,
+                 MaterialPageRoute(
+                    builder: (context) => const QRScannerScreen(),
+                  ),
+                );
+                }
+              ),
+              Spacer(
+                flex: 7
+              )
+            ],
+
+          ),
+        ),
       ],
       )
     );

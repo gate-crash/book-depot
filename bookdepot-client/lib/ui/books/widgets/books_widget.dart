@@ -22,7 +22,6 @@ class BooksGet extends StatefulWidget {
 class _BooksGetState extends State<BooksGet> {
   // Store the future in a state variable so it doesn't refetch on every rebuild
   late Future<List<Map<String, dynamic>>> _dataFuture;
-
   final ServerApiGet _serverApiService = ServerApiGet();
   final ServerApiGet _serverApiServerAuthor = ServerApiGet();
   
