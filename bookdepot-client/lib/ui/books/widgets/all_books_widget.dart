@@ -12,6 +12,7 @@ import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget_add_book.
 
 class AllBooksGet extends StatefulWidget {
 <<<<<<< HEAD
+<<<<<<< HEAD
   final String? endpoint;
   final Map<String, dynamic>? payload;
   const AllBooksGet({super.key, this.endpoint, this.payload,});
@@ -19,6 +20,11 @@ class AllBooksGet extends StatefulWidget {
   const AllBooksGet({super.key});
 
 >>>>>>> fixed get books functionality. separated get books by shelf from get all books
+=======
+  final String? endpoint;
+  final Map<String, dynamic>? payload;
+  const AllBooksGet({super.key, this.endpoint, this.payload,});
+>>>>>>> fixed all books flow
 
   @override
   State<AllBooksGet> createState() {
@@ -36,10 +42,14 @@ class _AllBooksGetState extends State<AllBooksGet> {
   void initState() {
     super.initState();
 <<<<<<< HEAD
+<<<<<<< HEAD
     _dataFuture = _serverApiService.serverDataGet(widget.endpoint!, widget.payload!);
 =======
     _dataFuture = _serverApiService.serverDataGet('/books', {});
 >>>>>>> fixed get books functionality. separated get books by shelf from get all books
+=======
+    _dataFuture = _serverApiService.serverDataGet(widget.endpoint!, widget.payload!);
+>>>>>>> fixed all books flow
   }
 
 @override

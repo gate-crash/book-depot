@@ -35,14 +35,20 @@ class BookDepot extends StatelessWidget {
             children: [
               Center(child: BookcasesGet(),),
 <<<<<<< HEAD
+<<<<<<< HEAD
               Center(child: BooksGet(
+=======
+>>>>>>> fixed all books flow
               Center(child: AllBooksGet(
                   endpoint: '/books', 
                   payload: {},
                 ),),
+<<<<<<< HEAD
 =======
               Center(child: AllBooksGet(),),
 >>>>>>> fixed get books functionality. separated get books by shelf from get all books
+=======
+>>>>>>> fixed all books flow
               Center(child: AuthorsGet()),
             ],
     const title = 'Bookcases';
