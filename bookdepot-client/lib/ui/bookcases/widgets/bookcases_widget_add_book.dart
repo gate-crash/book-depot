@@ -48,10 +48,14 @@ class _BookcasesGetAddFlowState extends State<BookcasesGetAddFlow> {
         ),
         Text(
 <<<<<<< HEAD
+<<<<<<< HEAD
         'Select a bookcase',
 =======
         'Select a bookshelf',
 >>>>>>> fixed get books functionality. separated get books by shelf from get all books
+=======
+        'Select a bookcase',
+>>>>>>> fixes
         style: TextStyle(fontSize: 14, color: Colors.white70),
       ),
         ]
