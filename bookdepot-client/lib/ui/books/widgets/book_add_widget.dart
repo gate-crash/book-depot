@@ -19,6 +19,7 @@ class _BookAddState extends State<BookAdd> {
   final TextEditingController _bookNameInput = TextEditingController();
   final TextEditingController _bookAuthorIdInput = TextEditingController();
   final TextEditingController _isbnInput = TextEditingController();
+  final TextEditingController _isbnInput = TextEditingController();
   String _publishDate = '';
   String _physicalFormat = '';
   final String _bookOpenLibraryId = '';
@@ -28,8 +29,6 @@ class _BookAddState extends State<BookAdd> {
   @override
   void dispose() {
     _bookNameInput.dispose();
-    _bookAuthorIdInput.dispose();
-    _isbnInput.dispose();
     super.dispose();
   }
   
@@ -42,6 +41,13 @@ class _BookAddState extends State<BookAdd> {
       body:Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const Padding(
+          padding: EdgeInsets.all(16.0),
+          child: Text(
+            'Add a new book',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+        ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Row(
@@ -183,35 +189,6 @@ Navigator.pop(context, true);
                 }
                 },
               ),
-            ],
-
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text('Or lookup book by ISBN',
-                style: TextStyle(fontSize: 20),
-                )
-              ),
-              const SizedBox(width: 10),
-              IconButton.filled(
-                icon: const Icon(Icons.add),
-                onPressed: () async {
-                // Open the scanner screen and wait for a result
-                final result = await Navigator.push<String>(
-                  context,
-                 MaterialPageRoute(
-                    builder: (context) => const QRScannerScreen(),
-                  ),
-                );
-                }
-              ),
-              Spacer(
-                flex: 7
-              )
             ],
 
           ),

@@ -34,6 +34,7 @@ class ShelfLandingPage extends StatelessWidget {
           child: const Text('Book Depot'),
         ),
         centerTitle: true,
+<<<<<<< HEAD
         backgroundColor: AppColors.navigationBar,
         foregroundColor: AppColors.childPageHeader,
       ),
@@ -41,12 +42,15 @@ class ShelfLandingPage extends StatelessWidget {
       body: Center(
         child: BooksGet(endpoint: '/shelf/get-books', payload: {"shelf": shelf.id}),
         
+=======
+>>>>>>> fixed get books functionality. separated get books by shelf from get all books
         backgroundColor: const Color.fromARGB(255, 84, 47, 126),
         foregroundColor: Colors.white,
       ),
       // 3. Place the TabBarView in the body of the Scaffold
       body: Center(
         child: BooksGet(shelfId: shelf.id!),
+<<<<<<< HEAD
   return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: Column(
@@ -57,6 +61,8 @@ class ShelfLandingPage extends StatelessWidget {
             child: BooksGet(shelfId: shelf.id!),
           ),
         ],
+=======
+>>>>>>> fixed get books functionality. separated get books by shelf from get all books
       ),
     );
   }

@@ -5,10 +5,16 @@ import 'package:bookdepot_client/ui/books/widgets/book_add_widget.dart';
 import 'package:bookdepot_client/ui/books/widgets/books_grid.dart';
 
 class BooksGet extends StatefulWidget {
+<<<<<<< HEAD
   BooksGet({super.key, this.endpoint, this.payload});
   final String? endpoint;
   final Map<String, dynamic>? payload;
   const BooksGet({super.key, required this.shelfId});
+=======
+  const BooksGet({super.key, required this.shelfId});
+
+  final String shelfId;
+>>>>>>> fixed get books functionality. separated get books by shelf from get all books
 
   final String shelfId;
   
@@ -18,6 +24,12 @@ class BooksGet extends StatefulWidget {
   }
 }
 
+<<<<<<< HEAD
+=======
+class _BooksGetState extends State<BooksGet> {
+  // Store the future in a state variable so it doesn't refetch on every rebuild
+  late Future<Map<String, dynamic>> _dataFuture;
+>>>>>>> fixed get books functionality. separated get books by shelf from get all books
 
 class _BooksGetState extends State<BooksGet> {
   // Store the future in a state variable so it doesn't refetch on every rebuild
@@ -28,9 +40,13 @@ class _BooksGetState extends State<BooksGet> {
   @override
   void initState() {
     super.initState();
+<<<<<<< HEAD
     final bookGetCall = _serverApiService.serverDataGet(widget.endpoint!, widget.payload!);
     final authorGetCall = _serverApiServerAuthor.serverDataGet('/authors', {});
     _dataFuture = Future.wait([bookGetCall, authorGetCall]);
+=======
+    _dataFuture = _serverApiService.serverDataGet('/shelf/get-books', {"shelf": widget.shelfId});
+>>>>>>> fixed get books functionality. separated get books by shelf from get all books
   }
 
 @override

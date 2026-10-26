@@ -1,15 +1,24 @@
 import 'dart:ui';
 
 import 'package:bookdepot_client/data/models/server_api_model.dart';
+<<<<<<< HEAD
+=======
+import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget.dart';
+>>>>>>> fixed get books functionality. separated get books by shelf from get all books
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/books/widgets/book_landing.dart';
 import 'package:bookdepot_client/ui/books/models/book.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget_add_book.dart';
 
 class AllBooksGet extends StatefulWidget {
+<<<<<<< HEAD
   final String? endpoint;
   final Map<String, dynamic>? payload;
   const AllBooksGet({super.key, this.endpoint, this.payload,});
+=======
+  const AllBooksGet({super.key});
+
+>>>>>>> fixed get books functionality. separated get books by shelf from get all books
 
   @override
   State<AllBooksGet> createState() {
@@ -26,7 +35,11 @@ class _AllBooksGetState extends State<AllBooksGet> {
   @override
   void initState() {
     super.initState();
+<<<<<<< HEAD
     _dataFuture = _serverApiService.serverDataGet(widget.endpoint!, widget.payload!);
+=======
+    _dataFuture = _serverApiService.serverDataGet('/books', {});
+>>>>>>> fixed get books functionality. separated get books by shelf from get all books
   }
 
 @override
@@ -91,9 +104,13 @@ class _AllBooksGetState extends State<AllBooksGet> {
                     children: [
                       Expanded(
                         child: Image.asset(
+<<<<<<< HEAD
                           book['thumbnail_filename'] != null && book['thumbnail_filename'].isNotEmpty
                               ? 'assets/images/books/${book['thumbnail_filename']}'
                               : 'assets/images/bookcase.png',
+=======
+                          'assets/images/odyssey.jpg',
+>>>>>>> fixed get books functionality. separated get books by shelf from get all books
                           fit: BoxFit.fill,
                         ),
                       ),

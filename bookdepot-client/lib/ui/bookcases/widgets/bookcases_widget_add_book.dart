@@ -47,13 +47,21 @@ class _BookcasesGetAddFlowState extends State<BookcasesGetAddFlow> {
           child: const Text('Book Depot'),
         ),
         Text(
+<<<<<<< HEAD
         'Select a bookcase',
+=======
+        'Select a bookshelf',
+>>>>>>> fixed get books functionality. separated get books by shelf from get all books
         style: TextStyle(fontSize: 14, color: Colors.white70),
       ),
         ]
         ),
         centerTitle: true,
+<<<<<<< HEAD
         backgroundColor: AppColors.navigationBar,
+=======
+        backgroundColor: const Color.fromARGB(255, 84, 47, 126),
+>>>>>>> fixed get books functionality. separated get books by shelf from get all books
         foregroundColor: Colors.white,
       ),
       floatingActionButton: FloatingActionButton.large(onPressed: () {Navigator.push(

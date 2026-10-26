@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget.dart';
+<<<<<<< HEAD
+=======
+import 'package:bookdepot_client/ui/books/widgets/books_widget.dart';
+>>>>>>> fixed get books functionality. separated get books by shelf from get all books
 import 'package:bookdepot_client/ui/books/widgets/all_books_widget.dart';
 import 'package:bookdepot_client/ui/authors/widgets/authors_widget.dart';
 import 'package:bookdepot_client/api/bookcases_get.dart';
@@ -30,11 +34,15 @@ class BookDepot extends StatelessWidget {
           body: TabBarView(
             children: [
               Center(child: BookcasesGet(),),
+<<<<<<< HEAD
               Center(child: BooksGet(
               Center(child: AllBooksGet(
                   endpoint: '/books', 
                   payload: {},
                 ),),
+=======
+              Center(child: AllBooksGet(),),
+>>>>>>> fixed get books functionality. separated get books by shelf from get all books
               Center(child: AuthorsGet()),
             ],
     const title = 'Bookcases';
