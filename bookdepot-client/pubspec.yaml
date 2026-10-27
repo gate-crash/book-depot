@@ -12,6 +12,11 @@ dependencies:
   flutter:
     sdk: flutter
   mobile_scanner: ^7.4.2
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> cleaning up pubspec
   cupertino_icons: ^1.0.8
   http: ^1.6.0
   path_provider: ^2.1.6
@@ -41,4 +46,8 @@ flutter_launcher_icons:
   
   # Adaptive icon configuration for Android 8.0+
   adaptive_icon_background: "#FFFFFF" # Or an image path like "assets/icon/background.png"
+<<<<<<< HEAD
   adaptive_icon_foreground: "assets/icon/app_icon.png" 
+=======
+  adaptive_icon_foreground: "assets/icon/app_icon.png" 
+>>>>>>> cleaning up pubspec
