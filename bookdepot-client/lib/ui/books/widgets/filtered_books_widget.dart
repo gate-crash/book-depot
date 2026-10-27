@@ -13,12 +13,17 @@ import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget_add_book.
 class FilteredBooksGet extends StatefulWidget {
   final String? endpoint;
 <<<<<<< HEAD
+<<<<<<< HEAD
   final String? authorId;
   const FilteredBooksGet({super.key, this.endpoint, this.authorId,});
 =======
   final Map<String, dynamic>? payload;
   const FilteredBooksGet({super.key, this.endpoint, this.payload,});
 >>>>>>> Added filtered books widget for filtered views. Filter needs to be updated to be a paramter passed to it.
+=======
+  final String? authorId;
+  const FilteredBooksGet({super.key, this.endpoint, this.authorId,});
+>>>>>>> author landing page now shows books by author
 
   @override
   State<FilteredBooksGet> createState() {
@@ -36,10 +41,14 @@ class _FilteredBooksGetState extends State<FilteredBooksGet> {
   void initState() {
     super.initState();
 <<<<<<< HEAD
+<<<<<<< HEAD
     _dataFuture = _serverApiService.serverDataGet(widget.endpoint!, {});
 =======
     _dataFuture = _serverApiService.serverDataGet(widget.endpoint!, widget.payload!);
 >>>>>>> Added filtered books widget for filtered views. Filter needs to be updated to be a paramter passed to it.
+=======
+    _dataFuture = _serverApiService.serverDataGet(widget.endpoint!, {});
+>>>>>>> author landing page now shows books by author
   }
 
 @override
@@ -69,6 +78,7 @@ class _FilteredBooksGetState extends State<FilteredBooksGet> {
         }
         final books = snapshot.data!['books'] as List<dynamic>;
 <<<<<<< HEAD
+<<<<<<< HEAD
         final authorId = widget.authorId;
         final filteredBooks = books.where((book) {
   final filteredBookMap = book as Map<String, dynamic>;
@@ -78,6 +88,12 @@ class _FilteredBooksGetState extends State<FilteredBooksGet> {
   final filteredBookMap = book as Map<String, dynamic>;
   return filteredBookMap['title'] == 'Grey';
 >>>>>>> Added filtered books widget for filtered views. Filter needs to be updated to be a paramter passed to it.
+=======
+        final authorId = widget.authorId;
+        final filteredBooks = books.where((book) {
+  final filteredBookMap = book as Map<String, dynamic>;
+  return filteredBookMap['author'] == authorId;
+>>>>>>> author landing page now shows books by author
 }).toList();
 
         return ScrollConfiguration(
@@ -132,9 +148,13 @@ class _FilteredBooksGetState extends State<FilteredBooksGet> {
                         ),
                       ),
 <<<<<<< HEAD
+<<<<<<< HEAD
                       
 =======
 >>>>>>> Added filtered books widget for filtered views. Filter needs to be updated to be a paramter passed to it.
+=======
+                      
+>>>>>>> author landing page now shows books by author
                     ],
                   ),
                 )
