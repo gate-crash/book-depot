@@ -19,7 +19,6 @@ class _BookAddState extends State<BookAdd> {
   final TextEditingController _bookNameInput = TextEditingController();
   final TextEditingController _bookAuthorIdInput = TextEditingController();
   final TextEditingController _isbnInput = TextEditingController();
-  final TextEditingController _isbnInput = TextEditingController();
   String _publishDate = '';
   String _physicalFormat = '';
   final String _bookOpenLibraryId = '';
