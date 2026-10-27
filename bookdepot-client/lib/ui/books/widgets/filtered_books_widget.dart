@@ -1,6 +1,10 @@
 import 'dart:ui';
 
 import 'package:bookdepot_client/data/models/server_api_model.dart';
+<<<<<<< HEAD
+=======
+import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget.dart';
+>>>>>>> Added filtered books widget for filtered views. Filter needs to be updated to be a paramter passed to it.
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/books/widgets/book_landing.dart';
 import 'package:bookdepot_client/ui/books/models/book.dart';
@@ -8,8 +12,13 @@ import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget_add_book.
 
 class FilteredBooksGet extends StatefulWidget {
   final String? endpoint;
+<<<<<<< HEAD
   final String? authorId;
   const FilteredBooksGet({super.key, this.endpoint, this.authorId,});
+=======
+  final Map<String, dynamic>? payload;
+  const FilteredBooksGet({super.key, this.endpoint, this.payload,});
+>>>>>>> Added filtered books widget for filtered views. Filter needs to be updated to be a paramter passed to it.
 
   @override
   State<FilteredBooksGet> createState() {
@@ -26,7 +35,11 @@ class _FilteredBooksGetState extends State<FilteredBooksGet> {
   @override
   void initState() {
     super.initState();
+<<<<<<< HEAD
     _dataFuture = _serverApiService.serverDataGet(widget.endpoint!, {});
+=======
+    _dataFuture = _serverApiService.serverDataGet(widget.endpoint!, widget.payload!);
+>>>>>>> Added filtered books widget for filtered views. Filter needs to be updated to be a paramter passed to it.
   }
 
 @override
@@ -55,10 +68,16 @@ class _FilteredBooksGetState extends State<FilteredBooksGet> {
           return const Center(child: Text('No data available'));
         }
         final books = snapshot.data!['books'] as List<dynamic>;
+<<<<<<< HEAD
         final authorId = widget.authorId;
         final filteredBooks = books.where((book) {
   final filteredBookMap = book as Map<String, dynamic>;
   return filteredBookMap['author'] == authorId;
+=======
+        final filteredBooks = books.where((book) {
+  final filteredBookMap = book as Map<String, dynamic>;
+  return filteredBookMap['title'] == 'Grey';
+>>>>>>> Added filtered books widget for filtered views. Filter needs to be updated to be a paramter passed to it.
 }).toList();
 
         return ScrollConfiguration(
@@ -96,9 +115,13 @@ class _FilteredBooksGetState extends State<FilteredBooksGet> {
                     children: [
                       Expanded(
                         child: Image.asset(
+<<<<<<< HEAD
                           book['thumbnail_filename'] != null && book['thumbnail_filename'].isNotEmpty
                               ? 'assets/images/books/${book['thumbnail_filename']}'
                               : 'assets/images/bookcase.png',
+=======
+                          'assets/images/bookcase.png',
+>>>>>>> Added filtered books widget for filtered views. Filter needs to be updated to be a paramter passed to it.
                           fit: BoxFit.fill,
                         ),
                       ),
@@ -108,7 +131,10 @@ class _FilteredBooksGetState extends State<FilteredBooksGet> {
                           book['title'],
                         ),
                       ),
+<<<<<<< HEAD
                       
+=======
+>>>>>>> Added filtered books widget for filtered views. Filter needs to be updated to be a paramter passed to it.
                     ],
                   ),
                 )

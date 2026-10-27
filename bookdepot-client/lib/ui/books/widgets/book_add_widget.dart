@@ -1,8 +1,11 @@
 import 'package:bookdepot_client/data/models/mobile_scanner.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/data/models/server_api_model.dart';
+<<<<<<< HEAD
 import 'package:bookdepot_client/ui/books/models/isbn_lookup_model.dart';
 import 'package:bookdepot_client/ui/authors/models/author_lookup_model.dart';
+=======
+>>>>>>> Added filtered books widget for filtered views. Filter needs to be updated to be a paramter passed to it.
 
 class BookAdd extends StatefulWidget {
   // Removed the unused 'bookcase' map parameter for cleaner embedding
