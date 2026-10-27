@@ -1,10 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/authors/models/authors.dart';
+<<<<<<< HEAD
 import 'package:bookdepot_client/ui/books/widgets/filtered_books_widget.dart';
 
 class AuthorLandingPage extends StatelessWidget {
   const AuthorLandingPage({super.key, required this.author, required this.authorId});
   final String? authorId;
+=======
+
+
+class AuthorLandingPage extends StatelessWidget {
+  const AuthorLandingPage({super.key, required this.author});
+
+>>>>>>> author landing page added
   final Author author;
 
   @override
@@ -25,6 +33,7 @@ class AuthorLandingPage extends StatelessWidget {
               child: const Text('Book Depot'),
             ),
             centerTitle: true,
+<<<<<<< HEAD
             backgroundColor: AppColors.navigationBar,
             foregroundColor: AppColors.childPageHeader,
           ),
@@ -41,8 +50,30 @@ class AuthorLandingPage extends StatelessWidget {
                   title: Text(author.firstName!,),
                   subtitle: Text(authorId!),
                 ),
+=======
+            backgroundColor: const Color.fromARGB(255, 84, 47, 126),
+            foregroundColor: Colors.white,
+          ),
+          // 3. Place the TabBarView in the body of the Scaffold
+          body: Column(
+              mainAxisSize: .min,
+              children: [
+                ListTile(
+                  leading: Icon(Icons.person_3_outlined),
+                  title: Text(author.id!,),
+                ),
+                Flexible(
+                child: Image.asset('assets/images/odyssey.jpg',
+                fit: BoxFit.contain,
+                ),
+                )
+>>>>>>> author landing page added
               ],
           )
     );
       }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> author landing page added
