@@ -5,7 +5,11 @@ class Author {
   String? sortingMethod;
   String? genre;
   int? sequenceOrdinal;
+<<<<<<< HEAD
   String? name;
+=======
+  String? fullName;
+>>>>>>> author landing page added
 
   Author({
     required this.id,
@@ -13,7 +17,11 @@ class Author {
     this.firstName,
     this.lastName,
     this.genre,
+<<<<<<< HEAD
     this.name,
+=======
+    this.fullName,
+>>>>>>> author landing page added
     this.sequenceOrdinal,
   });
 
@@ -24,7 +32,11 @@ class Author {
       sequenceOrdinal: json['sequence_ordinal'],
       firstName: json['first_name'],
       lastName: json['last_name'],
+<<<<<<< HEAD
       name: '${json['first_name']}',
+=======
+      fullName: '${json['first_name']} ${json['last_name']}',
+>>>>>>> author landing page added
     );
   }
 
