@@ -115,12 +115,16 @@ class _AllBooksGetState extends State<AllBooksGet> {
                       Expanded(
                         child: Image.asset(
 <<<<<<< HEAD
+<<<<<<< HEAD
                           book['thumbnail_filename'] != null && book['thumbnail_filename'].isNotEmpty
                               ? 'assets/images/books/${book['thumbnail_filename']}'
                               : 'assets/images/bookcase.png',
 =======
                           'assets/images/odyssey.jpg',
 >>>>>>> fixed get books functionality. separated get books by shelf from get all books
+=======
+                          'assets/images/bookcase.png',
+>>>>>>> updating placeholder images
                           fit: BoxFit.fill,
                         ),
                       ),

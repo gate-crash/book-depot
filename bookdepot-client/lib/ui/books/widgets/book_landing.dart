@@ -56,9 +56,15 @@ class BookLandingPage extends StatelessWidget {
                     authorId: author.id,
                   ),
                 ),
+<<<<<<< HEAD
               );
           },
           child: Text(authorName),
+=======
+                Flexible(
+                child: Image.asset('assets/images/bookcase.png',
+                fit: BoxFit.contain,
+>>>>>>> updating placeholder images
                 ),
                       ),
                 Flexible(
