@@ -132,12 +132,18 @@ class _FilteredBooksGetState extends State<FilteredBooksGet> {
                       Expanded(
                         child: Image.asset(
 <<<<<<< HEAD
+<<<<<<< HEAD
                           book['thumbnail_filename'] != null && book['thumbnail_filename'].isNotEmpty
                               ? 'assets/images/books/${book['thumbnail_filename']}'
                               : 'assets/images/bookcase.png',
 =======
                           'assets/images/bookcase.png',
 >>>>>>> Added filtered books widget for filtered views. Filter needs to be updated to be a paramter passed to it.
+=======
+                          book['thumbnail_filename'] != null && book['thumbnail_filename'].isNotEmpty
+                              ? 'assets/images/books/${book['thumbnail_filename']}'
+                              : 'assets/images/bookcase.png',
+>>>>>>> major functionality added for book add. refactoring needed
                           fit: BoxFit.fill,
                         ),
                       ),

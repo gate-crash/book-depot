@@ -14,7 +14,10 @@ class BookLandingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+<<<<<<< HEAD
     final authorName = author.name as String;
+=======
+>>>>>>> major functionality added for book add. refactoring needed
     final thumbnailPath = book.thumbnailFilename != null && book.thumbnailFilename!.isNotEmpty
         ? 'assets/images/books/${book.thumbnailFilename}'
         : 'assets/images/bookcase.png';
@@ -62,6 +65,7 @@ class BookLandingPage extends StatelessWidget {
           child: Text(authorName),
 =======
                 Flexible(
+<<<<<<< HEAD
                 child: Image.asset('assets/images/bookcase.png',
                 fit: BoxFit.contain,
 >>>>>>> updating placeholder images
@@ -81,6 +85,12 @@ class BookLandingPage extends StatelessWidget {
                                     fit: BoxFit.contain,
                                   ),
                                 )
+=======
+                child: Image.asset(
+                          thumbnailPath,
+                          fit: BoxFit.fill,
+                        ),
+>>>>>>> major functionality added for book add. refactoring needed
                 )
                 
               ],

@@ -2,10 +2,14 @@ import 'package:bookdepot_client/data/models/mobile_scanner.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/data/models/server_api_model.dart';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import 'package:bookdepot_client/ui/books/models/isbn_lookup_model.dart';
 import 'package:bookdepot_client/ui/authors/models/author_lookup_model.dart';
 =======
 >>>>>>> Added filtered books widget for filtered views. Filter needs to be updated to be a paramter passed to it.
+=======
+import 'package:bookdepot_client/data/models/isbn_lookup_model.dart';
+>>>>>>> major functionality added for book add. refactoring needed
 
 class BookAdd extends StatefulWidget {
   // Removed the unused 'bookcase' map parameter for cleaner embedding
@@ -24,9 +28,12 @@ class _BookAddState extends State<BookAdd> {
   final TextEditingController _isbnInput = TextEditingController();
   String _publishDate = '';
   String _physicalFormat = '';
+<<<<<<< HEAD
   final String _bookOpenLibraryId = '';
   String _isbn_13 = '';
   String _isbn_10 = '';
+=======
+>>>>>>> major functionality added for book add. refactoring needed
   
   @override
   void dispose() {
@@ -92,6 +99,26 @@ class _BookAddState extends State<BookAdd> {
               FloatingActionButton.extended(
                 heroTag: 'scan_barcode',
                 onPressed: () async {
+                final api = IsbnLookupModel();
+                final bookData = await api.serverDataGet(_isbnInput.text);
+                _bookNameInput.text = bookData['title'] ?? '';
+                _publishDate = bookData['publish_date'] ?? '';
+                _physicalFormat = bookData['physical_format'] ?? '';
+                _bookAuthorIdInput.text = bookData['authors'][0]['key'].split('/').last ?? '';
+                  if (!context.mounted) return; 
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Looked up: $bookData'),
+                      duration: const Duration(seconds: 15), 
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+                },
+                label: Text('Lookup ISBN'),
+                icon: const Icon(Icons.search_sharp),
+              ),
+              FloatingActionButton.extended(
+                onPressed: () async {
                 final result = await Navigator.push<String>(
                   context,
                  MaterialPageRoute(
@@ -109,6 +136,7 @@ class _BookAddState extends State<BookAdd> {
           _physicalFormat = bookData['physical_format'] ?? '';
           _bookAuthorIdInput.text = bookData['authors'][0]['key'].split('/').last ?? '';
 <<<<<<< HEAD
+<<<<<<< HEAD
           var bookOpenLibraryId = bookData['key']?.split('/').last;
 
                   if (!context.mounted) return; 
@@ -116,20 +144,30 @@ class _BookAddState extends State<BookAdd> {
 =======
           var isbn_13 = bookData['isbn_13'] ?? '';
           var isbn_10 = bookData['isbn_10'] ?? '';
+=======
+>>>>>>> major functionality added for book add. refactoring needed
          
                   if (!context.mounted) return; 
 >>>>>>> Isbnlookup (#25)
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text('Scanned: $result'),
+<<<<<<< HEAD
                       duration: const Duration(seconds: 2), 
+=======
+                      duration: const Duration(seconds: 1), 
+>>>>>>> major functionality added for book add. refactoring needed
                       behavior: SnackBarBehavior.floating,
                     ),
                   );
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text('Looked up: $bookData'),
+<<<<<<< HEAD
                       duration: const Duration(seconds: 5), 
+=======
+                      duration: const Duration(seconds: 15), 
+>>>>>>> major functionality added for book add. refactoring needed
                       behavior: SnackBarBehavior.floating,
                     ),
                   );
@@ -171,8 +209,10 @@ class _BookAddState extends State<BookAdd> {
                 icon: const Icon(Icons.add),
                 onPressed: () async {
                   final bookName = _bookNameInput.text.trim();
+                  final isbn = _isbnInput.text.trim();
                   final bookAuthor = _bookAuthorIdInput.text.trim();
                   final api = ServerApiPost();
+<<<<<<< HEAD
                   final isbn = _isbnInput.text.trim();
                   final authorApi = AuthorLookupModel();
                   final authorData = await authorApi.serverDataGet(bookAuthor);
@@ -181,6 +221,10 @@ class _BookAddState extends State<BookAdd> {
                   final response2 = await api('/author/add', {'first_name': authorName, 'id': bookAuthor});
                   final bookThumbnailPath = 'https://covers.openlibrary.org/b/isbn/$isbn-M.jpg';
                   final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn, 'publish_date': _publishDate, 'format': _physicalFormat, 'thumbnail_filename': bookThumbnailPath, });
+=======
+                  // ignore: unused_local_variable
+                  final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn, 'publish_date': _publishDate, 'format': _physicalFormat});
+>>>>>>> major functionality added for book add. refactoring needed
                   if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('Added "$bookName" - successfully!')),

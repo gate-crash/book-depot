@@ -116,6 +116,7 @@ class _AllBooksGetState extends State<AllBooksGet> {
                         child: Image.asset(
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                           book['thumbnail_filename'] != null && book['thumbnail_filename'].isNotEmpty
                               ? 'assets/images/books/${book['thumbnail_filename']}'
                               : 'assets/images/bookcase.png',
@@ -125,6 +126,11 @@ class _AllBooksGetState extends State<AllBooksGet> {
 =======
                           'assets/images/bookcase.png',
 >>>>>>> updating placeholder images
+=======
+                          book['thumbnail_filename'] != null && book['thumbnail_filename'].isNotEmpty
+                              ? 'assets/images/books/${book['thumbnail_filename']}'
+                              : 'assets/images/bookcase.png',
+>>>>>>> major functionality added for book add. refactoring needed
                           fit: BoxFit.fill,
                         ),
                       ),
