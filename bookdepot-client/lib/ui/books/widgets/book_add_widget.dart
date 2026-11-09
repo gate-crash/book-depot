@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:bookdepot_client/data/models/server_api_model.dart';
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import 'package:bookdepot_client/ui/books/models/isbn_lookup_model.dart';
 import 'package:bookdepot_client/ui/authors/models/author_lookup_model.dart';
 =======
@@ -10,6 +11,11 @@ import 'package:bookdepot_client/ui/authors/models/author_lookup_model.dart';
 =======
 import 'package:bookdepot_client/data/models/isbn_lookup_model.dart';
 >>>>>>> major functionality added for book add. refactoring needed
+=======
+import 'package:bookdepot_client/ui/books/models/isbn_lookup_model.dart';
+import 'package:bookdepot_client/ui/authors/widgets/author_add_widget.dart';
+import 'package:bookdepot_client/ui/authors/models/author_lookup_model.dart';
+>>>>>>> adding books and authors works now
 
 class BookAdd extends StatefulWidget {
   // Removed the unused 'bookcase' map parameter for cleaner embedding
@@ -29,11 +35,16 @@ class _BookAddState extends State<BookAdd> {
   String _publishDate = '';
   String _physicalFormat = '';
 <<<<<<< HEAD
+<<<<<<< HEAD
   final String _bookOpenLibraryId = '';
   String _isbn_13 = '';
   String _isbn_10 = '';
 =======
 >>>>>>> major functionality added for book add. refactoring needed
+=======
+  String _isbn_13 = '';
+  String _isbn_10 = '';
+>>>>>>> adding books and authors works now
   
   @override
   void dispose() {
@@ -74,6 +85,7 @@ class _BookAddState extends State<BookAdd> {
               const SizedBox(width: 10),
               FloatingActionButton.extended(
                 heroTag: 'lookup_isbn',
+<<<<<<< HEAD
                 onPressed: () async {
                 final api = IsbnLookupModel();
                 final bookData = await api.serverDataGet(_isbnInput.text);
@@ -98,6 +110,8 @@ class _BookAddState extends State<BookAdd> {
               ),
               FloatingActionButton.extended(
                 heroTag: 'scan_barcode',
+=======
+>>>>>>> adding books and authors works now
                 onPressed: () async {
                 final api = IsbnLookupModel();
                 final bookData = await api.serverDataGet(_isbnInput.text);
@@ -105,6 +119,8 @@ class _BookAddState extends State<BookAdd> {
                 _publishDate = bookData['publish_date'] ?? '';
                 _physicalFormat = bookData['physical_format'] ?? '';
                 _bookAuthorIdInput.text = bookData['authors'][0]['key'].split('/').last ?? '';
+                _isbn_13 = bookData['isbn_13'] ?? '';
+                _isbn_10 = bookData['isbn_10'] ?? '';
                   if (!context.mounted) return; 
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
@@ -118,6 +134,7 @@ class _BookAddState extends State<BookAdd> {
                 icon: const Icon(Icons.search_sharp),
               ),
               FloatingActionButton.extended(
+                heroTag: 'scan_barcode',
                 onPressed: () async {
                 final result = await Navigator.push<String>(
                   context,
@@ -137,6 +154,7 @@ class _BookAddState extends State<BookAdd> {
           _bookAuthorIdInput.text = bookData['authors'][0]['key'].split('/').last ?? '';
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
           var bookOpenLibraryId = bookData['key']?.split('/').last;
 
                   if (!context.mounted) return; 
@@ -146,6 +164,10 @@ class _BookAddState extends State<BookAdd> {
           var isbn_10 = bookData['isbn_10'] ?? '';
 =======
 >>>>>>> major functionality added for book add. refactoring needed
+=======
+          var isbn_13 = bookData['isbn_13'] ?? '';
+          var isbn_10 = bookData['isbn_10'] ?? '';
+>>>>>>> adding books and authors works now
          
                   if (!context.mounted) return; 
 >>>>>>> Isbnlookup (#25)
@@ -153,10 +175,14 @@ class _BookAddState extends State<BookAdd> {
                     SnackBar(
                       content: Text('Scanned: $result'),
 <<<<<<< HEAD
+<<<<<<< HEAD
                       duration: const Duration(seconds: 2), 
 =======
                       duration: const Duration(seconds: 1), 
 >>>>>>> major functionality added for book add. refactoring needed
+=======
+                      duration: const Duration(seconds: 2), 
+>>>>>>> adding books and authors works now
                       behavior: SnackBarBehavior.floating,
                     ),
                   );
@@ -164,10 +190,14 @@ class _BookAddState extends State<BookAdd> {
                     SnackBar(
                       content: Text('Looked up: $bookData'),
 <<<<<<< HEAD
+<<<<<<< HEAD
                       duration: const Duration(seconds: 5), 
 =======
                       duration: const Duration(seconds: 15), 
 >>>>>>> major functionality added for book add. refactoring needed
+=======
+                      duration: const Duration(seconds: 5), 
+>>>>>>> adding books and authors works now
                       behavior: SnackBarBehavior.floating,
                     ),
                   );
@@ -209,9 +239,9 @@ class _BookAddState extends State<BookAdd> {
                 icon: const Icon(Icons.add),
                 onPressed: () async {
                   final bookName = _bookNameInput.text.trim();
-                  final isbn = _isbnInput.text.trim();
                   final bookAuthor = _bookAuthorIdInput.text.trim();
                   final api = ServerApiPost();
+<<<<<<< HEAD
 <<<<<<< HEAD
                   final isbn = _isbnInput.text.trim();
                   final authorApi = AuthorLookupModel();
@@ -225,6 +255,16 @@ class _BookAddState extends State<BookAdd> {
                   // ignore: unused_local_variable
                   final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn, 'publish_date': _publishDate, 'format': _physicalFormat});
 >>>>>>> major functionality added for book add. refactoring needed
+=======
+                  final isbn_13 = _isbn_13;
+                  final isbn_10 = _isbn_10;
+                  final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn_13, 'publish_date': _publishDate, 'format': _physicalFormat});
+                  final author_api = AuthorLookupModel();
+                  final authorData = await author_api.serverDataGet(bookAuthor);
+                  final authorFirstName = authorData['name'] ?? '';
+                  final authorLastName = authorData['name'] ?? '';
+                  final response2 = await api('/author/add', {'first_name': authorFirstName, 'last_name': authorLastName, 'id': bookAuthor});
+>>>>>>> adding books and authors works now
                   if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('Added "$bookName" - successfully!')),
