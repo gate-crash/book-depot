@@ -22,4 +22,12 @@ class ServerApiPost {
       body: jsonEncode(data),
     );
   }
+<<<<<<< HEAD
 }
+=======
+
+  Future<Object?> serverDataGet(String bookAuthor) async {
+    return null;
+  }
+}
+>>>>>>> removing unused imports

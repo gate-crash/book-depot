@@ -2,9 +2,12 @@ import 'dart:ui';
 
 import 'package:bookdepot_client/data/models/server_api_model.dart';
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget.dart';
 >>>>>>> Added filtered books widget for filtered views. Filter needs to be updated to be a paramter passed to it.
+=======
+>>>>>>> removing unused imports
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/books/widgets/book_landing.dart';
 import 'package:bookdepot_client/ui/books/models/book.dart';
