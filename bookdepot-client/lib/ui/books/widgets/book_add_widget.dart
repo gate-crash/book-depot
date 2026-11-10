@@ -262,10 +262,15 @@ class _BookAddState extends State<BookAdd> {
                   final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn_13, 'publish_date': _publishDate, 'format': _physicalFormat});
                   final author_api = AuthorLookupModel();
                   final authorData = await author_api.serverDataGet(bookAuthor);
+<<<<<<< HEAD
                   final authorFirstName = authorData['name'] ?? '';
                   final authorLastName = authorData['name'] ?? '';
                   final response2 = await api('/author/add', {'first_name': authorFirstName, 'last_name': authorLastName, 'id': bookAuthor});
 >>>>>>> adding books and authors works now
+=======
+                  final authorName = authorData['name'] ?? '';
+                  final response2 = await api('/author/add', {'first_name': authorName, 'id': bookAuthor});
+>>>>>>> adding author cover functionality. changing author fullname logic to only use firstname righ tnow.
                   if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('Added "$bookName" - successfully!')),
