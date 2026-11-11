@@ -6,10 +6,14 @@ class Author {
   String? genre;
   int? sequenceOrdinal;
 <<<<<<< HEAD
+<<<<<<< HEAD
   String? name;
 =======
   String? fullName;
 >>>>>>> author landing page added
+=======
+  String? name;
+>>>>>>> updating authors fullname to name
 
   Author({
     required this.id,
@@ -18,10 +22,14 @@ class Author {
     this.lastName,
     this.genre,
 <<<<<<< HEAD
+<<<<<<< HEAD
     this.name,
 =======
     this.fullName,
 >>>>>>> author landing page added
+=======
+    this.name,
+>>>>>>> updating authors fullname to name
     this.sequenceOrdinal,
   });
 
@@ -33,10 +41,14 @@ class Author {
       firstName: json['first_name'],
       lastName: json['last_name'],
 <<<<<<< HEAD
+<<<<<<< HEAD
       name: '${json['first_name']}',
 =======
       fullName: '${json['first_name']} ${json['last_name']}',
 >>>>>>> author landing page added
+=======
+      name: '${json['first_name']} ${json['last_name']}',
+>>>>>>> updating authors fullname to name
     );
   }
 
