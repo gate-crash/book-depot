@@ -1,5 +1,3 @@
-// ignore_for_file: unused_local_variable
-
 import 'package:bookdepot_client/data/models/mobile_scanner.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/data/models/server_api_model.dart';
@@ -24,6 +22,8 @@ class _BookAddState extends State<BookAdd> {
   String _publishDate = '';
   String _physicalFormat = '';
   final String _bookOpenLibraryId = '';
+  String _isbn_13 = '';
+  String _isbn_10 = '';
   
   @override
   void dispose() {
@@ -67,6 +67,8 @@ class _BookAddState extends State<BookAdd> {
                 _physicalFormat = bookData['physical_format'] ?? '';
                 _bookAuthorIdInput.text = bookData['authors'][0]['key'].split('/').last ?? '';
                 var bookOpenLibraryId = bookData['key']?.split('/').last;
+                _isbn_13 = bookData['isbn_13'] ?? '';
+                _isbn_10 = bookData['isbn_10'] ?? '';
                   if (!context.mounted) return; 
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
@@ -98,10 +100,17 @@ class _BookAddState extends State<BookAdd> {
           _publishDate = bookData['publish_date'] ?? '';
           _physicalFormat = bookData['physical_format'] ?? '';
           _bookAuthorIdInput.text = bookData['authors'][0]['key'].split('/').last ?? '';
+<<<<<<< HEAD
           var bookOpenLibraryId = bookData['key']?.split('/').last;
 
                   if (!context.mounted) return; 
                   
+=======
+          var isbn_13 = bookData['isbn_13'] ?? '';
+          var isbn_10 = bookData['isbn_10'] ?? '';
+         
+                  if (!context.mounted) return; 
+>>>>>>> Isbnlookup (#25)
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text('Scanned: $result'),
@@ -164,7 +173,6 @@ class _BookAddState extends State<BookAdd> {
                   final response2 = await api('/author/add', {'first_name': authorName, 'id': bookAuthor});
                   final bookThumbnailPath = 'https://covers.openlibrary.org/b/isbn/$isbn-M.jpg';
                   final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn, 'publish_date': _publishDate, 'format': _physicalFormat, 'thumbnail_filename': bookThumbnailPath, });
-
                   if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('Added "$bookName" - successfully!')),

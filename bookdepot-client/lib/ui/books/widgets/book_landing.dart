@@ -15,7 +15,10 @@ class BookLandingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authorName = author.name as String;
-    
+    final thumbnailPath = book.thumbnailFilename != null && book.thumbnailFilename!.isNotEmpty
+        ? 'assets/images/books/${book.thumbnailFilename}'
+        : 'assets/images/bookcase.png';
+
     return Scaffold(
           appBar: AppBar(
             leading: IconButton(

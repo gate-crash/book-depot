@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget.dart';
-import 'package:bookdepot_client/ui/books/widgets/books_widget.dart';
+import 'package:bookdepot_client/ui/books/widgets/all_books_widget.dart';
 import 'package:bookdepot_client/ui/authors/widgets/authors_widget.dart';
 import 'package:bookdepot_client/api/bookcases_get.dart';
 import 'package:bookdepot_client/dataModels/bookcase_widget.dart';
@@ -18,16 +18,11 @@ class BookDepot extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: DefaultTabController(
-<<<<<<< HEAD
         length: 3,
-=======
-        length: 2,
->>>>>>> Bookcaselanding (#19)
         child: Scaffold(
           appBar: AppBar(
             title: const Text('Book Depot'),
             centerTitle: true,
-<<<<<<< HEAD
             backgroundColor: AppColors.navigationBar,
             foregroundColor: const Color.fromARGB(255, 0, 0, 0),
           ),
@@ -36,7 +31,7 @@ class BookDepot extends StatelessWidget {
             children: [
               Center(child: BookcasesGet(),),
               Center(child: BooksGet(
-
+              Center(child: AllBooksGet(
                   endpoint: '/books', 
                   payload: {},
                 ),),

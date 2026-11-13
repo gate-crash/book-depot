@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
+import 'package:http/http.dart' as http;
 
 class IsbnLookupModel {
   final String apiHost = 'https://openlibrary.org/isbn/';
@@ -37,12 +38,15 @@ class BookCoverLookup {
   }
 }
 }
+
 class BookLookupService {
   final IsbnLookupModel _api = IsbnLookupModel();
 
   Future<BookDetails?> fetchByIsbn(String isbn) async {
     try {
       final Map<String, dynamic> bookData = await _api.serverDataGet(isbn);
+      
+      if (bookData == null) return null;
       
       return BookDetails.fromJson(bookData);
     } catch (e) {

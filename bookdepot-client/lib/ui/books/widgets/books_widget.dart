@@ -8,6 +8,10 @@ class BooksGet extends StatefulWidget {
   BooksGet({super.key, this.endpoint, this.payload});
   final String? endpoint;
   final Map<String, dynamic>? payload;
+  const BooksGet({super.key, required this.shelfId});
+
+  final String shelfId;
+  
   @override
   State<BooksGet> createState() {
     return _BooksGetState();
@@ -63,6 +67,18 @@ class _BooksGetState extends State<BooksGet> {
   child: const Icon(Icons.add),
 ),
       body: FutureBuilder<List<Map<String, dynamic>>>(
+        onPressed: ()
+        {Navigator.push(
+            context,
+              MaterialPageRoute<void>(
+                builder: (context) => BookAdd(shelfId: widget.shelfId,
+                ),
+              ),
+                  );
+                  },
+                  child: const Icon(Icons.add)
+                  ),
+      body: FutureBuilder<Map<String, dynamic>>(
       future: _dataFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
@@ -80,6 +96,62 @@ class _BooksGetState extends State<BooksGet> {
               .toLowerCase()
               .compareTo((b['title'] as String? ?? '').toLowerCase()));
         return BooksGrid(books: alphabeticalBooksList, authors: authors);
+        final books = snapshot.data!['books'] as List<dynamic>;
+
+        return ScrollConfiguration(
+          behavior: const MaterialScrollBehavior().copyWith(
+            dragDevices: {...PointerDeviceKind.values},
+          ),
+          child: GridView.builder(
+            padding: const EdgeInsets.symmetric(horizontal: 10.0), 
+            itemCount: books.length,
+            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 375.0,
+              crossAxisSpacing: 5.0,
+              childAspectRatio: 0.7,
+              mainAxisSpacing: 5.0,
+            ),
+            itemBuilder: (context, index) {
+              final book = books[index];
+
+              return GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (context) => BookLandingPage(
+                        book: Book.fromJson(book),
+                      ),
+                    ),
+                  );
+                },
+                child: Container(
+                  color: const Color.fromARGB(255, 69, 140, 199),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Expanded(
+                        child: Image.asset(
+                          book['thumbnail_filename'] != null && book['thumbnail_filename'].isNotEmpty
+                              ? 'assets/images/books/${book['thumbnail_filename']}'
+                              : 'assets/images/bookcase.png',
+                          fit: BoxFit.fill,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text(
+                          book['title'],
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+                              );
+            },
+          )
+        );
       },
       ),
     );
