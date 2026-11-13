@@ -50,6 +50,7 @@ class ShelfLandingPage extends StatelessWidget {
       ),
       // 3. Place the TabBarView in the body of the Scaffold
       body: Center(
+<<<<<<< HEAD
         child: BooksGet(shelfId: shelf.id!),
 <<<<<<< HEAD
   return Scaffold(
@@ -64,6 +65,10 @@ class ShelfLandingPage extends StatelessWidget {
         ],
 =======
 >>>>>>> fixed get books functionality. separated get books by shelf from get all books
+=======
+        child: AllBooksGet(endpoint: '/shelf/get-books', payload: {"shelf": shelf.id}),
+        
+>>>>>>> added book cover functionality. refactored books and all books widget into one
       ),
     );
   }

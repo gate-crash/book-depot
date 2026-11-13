@@ -1,5 +1,7 @@
 import 'package:bookdepot_client/data/models/server_api_model.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+<<<<<<< HEAD
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget_add_book.dart';
 import 'package:bookdepot_client/ui/books/widgets/book_add_widget.dart';
 import 'package:bookdepot_client/ui/books/widgets/books_grid.dart';
@@ -15,18 +17,32 @@ class BooksGet extends StatefulWidget {
 
   final String shelfId;
 >>>>>>> fixed get books functionality. separated get books by shelf from get all books
+=======
+import 'package:bookdepot_client/ui/books/widgets/book_landing.dart';
+import 'package:bookdepot_client/ui/books/models/book.dart';
+import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget_add_book.dart';
+
+class AllBooksGet extends StatefulWidget {
+  final String? endpoint;
+  final Map<String, dynamic>? payload;
+  const AllBooksGet({super.key, this.endpoint, this.payload,});
+>>>>>>> added book cover functionality. refactored books and all books widget into one
 
   final String shelfId;
   
   @override
-  State<BooksGet> createState() {
-    return _BooksGetState();
+  State<AllBooksGet> createState() {
+    return _AllBooksGetState();
   }
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 class _BooksGetState extends State<BooksGet> {
+=======
+class _AllBooksGetState extends State<AllBooksGet> {
+>>>>>>> added book cover functionality. refactored books and all books widget into one
   // Store the future in a state variable so it doesn't refetch on every rebuild
   late Future<Map<String, dynamic>> _dataFuture;
 >>>>>>> fixed get books functionality. separated get books by shelf from get all books
@@ -41,12 +57,16 @@ class _BooksGetState extends State<BooksGet> {
   void initState() {
     super.initState();
 <<<<<<< HEAD
+<<<<<<< HEAD
     final bookGetCall = _serverApiService.serverDataGet(widget.endpoint!, widget.payload!);
     final authorGetCall = _serverApiServerAuthor.serverDataGet('/authors', {});
     _dataFuture = Future.wait([bookGetCall, authorGetCall]);
 =======
     _dataFuture = _serverApiService.serverDataGet('/shelf/get-books', {"shelf": widget.shelfId});
 >>>>>>> fixed get books functionality. separated get books by shelf from get all books
+=======
+    _dataFuture = _serverApiService.serverDataGet(widget.endpoint!, widget.payload!);
+>>>>>>> added book cover functionality. refactored books and all books widget into one
   }
 
 @override
@@ -86,9 +106,9 @@ class _BooksGetState extends State<BooksGet> {
         {Navigator.push(
             context,
               MaterialPageRoute<void>(
-                builder: (context) => BookAdd(shelfId: widget.shelfId,
-                ),
-              ),
+                      builder: (context) => BookcasesGetAddFlow(
+                      ),
+              )
                   );
                   },
                   child: const Icon(Icons.add)
@@ -147,6 +167,7 @@ class _BooksGetState extends State<BooksGet> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Expanded(
+<<<<<<< HEAD
                         child: Image.asset(
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -163,6 +184,22 @@ class _BooksGetState extends State<BooksGet> {
 >>>>>>> major functionality added for book add. refactoring needed
                           fit: BoxFit.fill,
                         ),
+=======
+                        child: CachedNetworkImage(
+                                  imageUrl: book['thumbnail_filename'] ?? '',
+                                  fit: BoxFit.fill,
+                                  width: double.infinity,
+                                  placeholder: (context, url) => const Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                                  errorWidget: (context, url, error) =>
+                                      Image.asset(
+                                    'assets/images/bookcase.png',
+                                    fit: BoxFit.fill,
+                                    width: double.infinity,
+                                  ),
+                                )
+>>>>>>> added book cover functionality. refactored books and all books widget into one
                       ),
                       Padding(
                         padding: const EdgeInsets.all(8.0),

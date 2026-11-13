@@ -40,12 +40,16 @@ class _BookAddState extends State<BookAdd> {
   final String _bookOpenLibraryId = '';
   String _isbn_13 = '';
   String _isbn_10 = '';
+<<<<<<< HEAD
 =======
 >>>>>>> major functionality added for book add. refactoring needed
 =======
   String _isbn_13 = '';
   String _isbn_10 = '';
 >>>>>>> adding books and authors works now
+=======
+  String _bookOpenLibraryId = '';
+>>>>>>> added book cover functionality. refactored books and all books widget into one
   
   @override
   void dispose() {
@@ -120,8 +124,7 @@ class _BookAddState extends State<BookAdd> {
                 _publishDate = bookData['publish_date'] ?? '';
                 _physicalFormat = bookData['physical_format'] ?? '';
                 _bookAuthorIdInput.text = bookData['authors'][0]['key'].split('/').last ?? '';
-                _isbn_13 = bookData['isbn_13'] ?? '';
-                _isbn_10 = bookData['isbn_10'] ?? '';
+                var bookOpenLibraryId = bookData['key']?.split('/').last;
                   if (!context.mounted) return; 
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
@@ -156,6 +159,7 @@ class _BookAddState extends State<BookAdd> {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
           var bookOpenLibraryId = bookData['key']?.split('/').last;
 
                   if (!context.mounted) return; 
@@ -170,6 +174,10 @@ class _BookAddState extends State<BookAdd> {
           var isbn_10 = bookData['isbn_10'] ?? '';
 >>>>>>> adding books and authors works now
          
+=======
+          var bookOpenLibraryId = bookData['key']?.split('/').last;
+
+>>>>>>> added book cover functionality. refactored books and all books widget into one
                   if (!context.mounted) return; 
 >>>>>>> Isbnlookup (#25)
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -244,6 +252,7 @@ class _BookAddState extends State<BookAdd> {
                   final api = ServerApiPost();
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                   final isbn = _isbnInput.text.trim();
                   final authorApi = AuthorLookupModel();
                   final authorData = await authorApi.serverDataGet(bookAuthor);
@@ -271,6 +280,17 @@ class _BookAddState extends State<BookAdd> {
                   final authorName = authorData['name'] ?? '';
                   final response2 = await api('/author/add', {'first_name': authorName, 'id': bookAuthor});
 >>>>>>> adding author cover functionality. changing author fullname logic to only use firstname righ tnow.
+=======
+                  final isbn = _isbnInput.text.trim();
+                  final author_api = AuthorLookupModel();
+                  final authorData = await author_api.serverDataGet(bookAuthor);
+                  final bookOpenLibraryId = _bookOpenLibraryId;
+                  final authorName = authorData['name'] ?? '';
+                  final response2 = await api('/author/add', {'first_name': authorName, 'id': bookAuthor});
+                  String payloadPath = 'https://covers.openlibrary.org/b/isbn/$isbn-M.jpg';
+                  final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn, 'publish_date': _publishDate, 'format': _physicalFormat, 'thumbnail_filename': payloadPath, });
+
+>>>>>>> added book cover functionality. refactored books and all books widget into one
                   if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('Added "$bookName" - successfully!')),

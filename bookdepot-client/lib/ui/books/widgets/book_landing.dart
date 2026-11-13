@@ -15,11 +15,15 @@ class BookLandingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     final authorName = author.name as String;
 =======
 >>>>>>> major functionality added for book add. refactoring needed
+=======
+    
+>>>>>>> added book cover functionality. refactored books and all books widget into one
     final thumbnailPath = book.thumbnailFilename != null && book.thumbnailFilename!.isNotEmpty
-        ? 'assets/images/books/${book.thumbnailFilename}'
+        ? '${book.thumbnailFilename}'
         : 'assets/images/bookcase.png';
 
     return Scaffold(
@@ -74,14 +78,20 @@ class BookLandingPage extends StatelessWidget {
                 Flexible(
                 child: CachedNetworkImage(
                                   imageUrl: book.thumbnailFilename ?? '',
+<<<<<<< HEAD
                                   fit: BoxFit.contain,
                                   width: 250,
+=======
+                                  fit: BoxFit.fill,
+                                  width: double.infinity,
+>>>>>>> added book cover functionality. refactored books and all books widget into one
                                   placeholder: (context, url) => const Center(
                                     child: CircularProgressIndicator(),
                                   ),
                                   errorWidget: (context, url, error) =>
                                       Image.asset(
                                     'assets/images/bookcase.png',
+<<<<<<< HEAD
                                     fit: BoxFit.contain,
                                   ),
                                 )
@@ -91,6 +101,12 @@ class BookLandingPage extends StatelessWidget {
                           fit: BoxFit.fill,
                         ),
 >>>>>>> major functionality added for book add. refactoring needed
+=======
+                                    fit: BoxFit.fill,
+                                    width: double.infinity,
+                                  ),
+                                )
+>>>>>>> added book cover functionality. refactored books and all books widget into one
                 )
                 
               ],
