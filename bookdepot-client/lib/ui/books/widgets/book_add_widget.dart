@@ -37,6 +37,7 @@ class _BookAddState extends State<BookAdd> {
   String _physicalFormat = '';
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   final String _bookOpenLibraryId = '';
   String _isbn_13 = '';
   String _isbn_10 = '';
@@ -48,6 +49,8 @@ class _BookAddState extends State<BookAdd> {
   String _isbn_10 = '';
 >>>>>>> adding books and authors works now
 =======
+=======
+>>>>>>> updated booksget
   String _bookOpenLibraryId = '';
 >>>>>>> added book cover functionality. refactored books and all books widget into one
   
@@ -287,8 +290,8 @@ class _BookAddState extends State<BookAdd> {
                   final bookOpenLibraryId = _bookOpenLibraryId;
                   final authorName = authorData['name'] ?? '';
                   final response2 = await api('/author/add', {'first_name': authorName, 'id': bookAuthor});
-                  String payloadPath = 'https://covers.openlibrary.org/b/isbn/$isbn-M.jpg';
-                  final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn, 'publish_date': _publishDate, 'format': _physicalFormat, 'thumbnail_filename': payloadPath, });
+                  final bookThumbnailPath = 'https://covers.openlibrary.org/b/isbn/$isbn-M.jpg';
+                  final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn, 'publish_date': _publishDate, 'format': _physicalFormat, 'thumbnail_filename': bookThumbnailPath, });
 
 >>>>>>> added book cover functionality. refactored books and all books widget into one
                   if (context.mounted) {

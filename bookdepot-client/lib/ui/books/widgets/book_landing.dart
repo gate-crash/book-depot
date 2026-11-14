@@ -1,12 +1,20 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/books/models/book.dart';
+<<<<<<< HEAD
 import 'package:bookdepot_client/ui/authors/models/authors.dart';
 import 'package:bookdepot_client/ui/authors/widgets/author_landing.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
 
 class BookLandingPage extends StatelessWidget {
   const BookLandingPage({super.key, required this.book, required this.author});
+=======
+import 'package:bookdepot_client/data/models/server_api_model.dart';
+
+
+class BookLandingPage extends StatelessWidget {
+  const BookLandingPage({super.key, required this.book});
+>>>>>>> updated booksget
   
   final Book book;
   final Author author;
@@ -79,18 +87,24 @@ class BookLandingPage extends StatelessWidget {
                 child: CachedNetworkImage(
                                   imageUrl: book.thumbnailFilename ?? '',
 <<<<<<< HEAD
+<<<<<<< HEAD
                                   fit: BoxFit.contain,
                                   width: 250,
 =======
                                   fit: BoxFit.fill,
                                   width: double.infinity,
 >>>>>>> added book cover functionality. refactored books and all books widget into one
+=======
+                                  fit: BoxFit.contain,
+                                  width: 250,
+>>>>>>> updated booksget
                                   placeholder: (context, url) => const Center(
                                     child: CircularProgressIndicator(),
                                   ),
                                   errorWidget: (context, url, error) =>
                                       Image.asset(
                                     'assets/images/bookcase.png',
+<<<<<<< HEAD
 <<<<<<< HEAD
                                     fit: BoxFit.contain,
                                   ),
@@ -104,6 +118,9 @@ class BookLandingPage extends StatelessWidget {
 =======
                                     fit: BoxFit.fill,
                                     width: double.infinity,
+=======
+                                    fit: BoxFit.contain,
+>>>>>>> updated booksget
                                   ),
                                 )
 >>>>>>> added book cover functionality. refactored books and all books widget into one

@@ -43,10 +43,14 @@ class BookDepot extends StatelessWidget {
               Center(child: BookcasesGet(),),
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
               Center(child: BooksGet(
 =======
 >>>>>>> fixed all books flow
               Center(child: AllBooksGet(
+=======
+              Center(child: BooksGet(
+>>>>>>> updated booksget
                   endpoint: '/books', 
                   payload: {},
                 ),),

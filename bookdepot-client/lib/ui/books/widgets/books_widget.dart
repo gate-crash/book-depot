@@ -21,21 +21,30 @@ class BooksGet extends StatefulWidget {
 import 'package:bookdepot_client/ui/books/widgets/book_landing.dart';
 import 'package:bookdepot_client/ui/books/models/book.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget_add_book.dart';
+import 'package:bookdepot_client/ui/books/widgets/book_add_widget.dart';
 
-class AllBooksGet extends StatefulWidget {
+class BooksGet extends StatefulWidget {
   final String? endpoint;
   final Map<String, dynamic>? payload;
+<<<<<<< HEAD
   const AllBooksGet({super.key, this.endpoint, this.payload,});
 >>>>>>> added book cover functionality. refactored books and all books widget into one
 
   final String shelfId;
   
+=======
+  final String shelfId;
+  BooksGet({super.key, this.endpoint, this.payload, this.shelfId = ''});
+
+  final ServerApiGet _serverApiService = ServerApiGet();
+>>>>>>> updated booksget
   @override
-  State<AllBooksGet> createState() {
-    return _AllBooksGetState();
+  State<BooksGet> createState() {
+    return _BooksGetState();
   }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -43,6 +52,9 @@ class _BooksGetState extends State<BooksGet> {
 =======
 class _AllBooksGetState extends State<AllBooksGet> {
 >>>>>>> added book cover functionality. refactored books and all books widget into one
+=======
+class _BooksGetState extends State<BooksGet> {
+>>>>>>> updated booksget
   // Store the future in a state variable so it doesn't refetch on every rebuild
   late Future<Map<String, dynamic>> _dataFuture;
 >>>>>>> fixed get books functionality. separated get books by shelf from get all books
@@ -73,7 +85,11 @@ class _BooksGetState extends State<BooksGet> {
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: FloatingActionButton.large(
+<<<<<<< HEAD
   onPressed: () async {
+=======
+  onPressed: () {
+>>>>>>> updated booksget
     if (widget.payload == null || widget.payload!.isEmpty) {
       Navigator.push(
         context,
@@ -82,6 +98,7 @@ class _BooksGetState extends State<BooksGet> {
         ),
       );
     } else {
+<<<<<<< HEAD
       final added = await Navigator.push<bool>(
         context,
         MaterialPageRoute<bool>(
@@ -97,10 +114,19 @@ class _BooksGetState extends State<BooksGet> {
     _dataFuture = Future.wait([bookGetCall, authorGetCall]);
           });
         }
+=======
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (context) => BookAdd(shelfId: widget.shelfId),
+        ),
+      );
+>>>>>>> updated booksget
     }
   },
   child: const Icon(Icons.add),
 ),
+<<<<<<< HEAD
       body: FutureBuilder<List<Map<String, dynamic>>>(
         onPressed: ()
         {Navigator.push(
@@ -113,6 +139,8 @@ class _BooksGetState extends State<BooksGet> {
                   },
                   child: const Icon(Icons.add)
                   ),
+=======
+>>>>>>> updated booksget
       body: FutureBuilder<Map<String, dynamic>>(
       future: _dataFuture,
       builder: (context, snapshot) {
