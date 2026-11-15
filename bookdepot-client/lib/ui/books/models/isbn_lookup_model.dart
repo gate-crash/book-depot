@@ -27,6 +27,7 @@ class BookCoverLookup {
   try {
     print('Starting download...');
 <<<<<<< HEAD
+<<<<<<< HEAD
     final response = await http.get(Uri.parse('$apiHost$id-M.jpg'));
 
     if (response.statusCode == 200) {
@@ -46,6 +47,9 @@ class BookCoverLookup {
 =======
     final response = await http.get(Uri.parse(apiHost + id + '-M.jpg'));
 >>>>>>> added book cover functionality. refactored books and all books widget into one
+=======
+    final response = await http.get(Uri.parse('$apiHost$id-M.jpg'));
+>>>>>>> refactoring
 
     if (response.statusCode == 200) {
       final Directory documentDirectory = await getApplicationDocumentsDirectory();

@@ -38,6 +38,7 @@ class _BookAddState extends State<BookAdd> {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   final String _bookOpenLibraryId = '';
   String _isbn_13 = '';
   String _isbn_10 = '';
@@ -53,6 +54,9 @@ class _BookAddState extends State<BookAdd> {
 >>>>>>> updated booksget
   String _bookOpenLibraryId = '';
 >>>>>>> added book cover functionality. refactored books and all books widget into one
+=======
+  final String _bookOpenLibraryId = '';
+>>>>>>> refactoring
   
   @override
   void dispose() {
@@ -285,8 +289,8 @@ class _BookAddState extends State<BookAdd> {
 >>>>>>> adding author cover functionality. changing author fullname logic to only use firstname righ tnow.
 =======
                   final isbn = _isbnInput.text.trim();
-                  final author_api = AuthorLookupModel();
-                  final authorData = await author_api.serverDataGet(bookAuthor);
+                  final authorApi = AuthorLookupModel();
+                  final authorData = await authorApi.serverDataGet(bookAuthor);
                   final bookOpenLibraryId = _bookOpenLibraryId;
                   final authorName = authorData['name'] ?? '';
                   final response2 = await api('/author/add', {'first_name': authorName, 'id': bookAuthor});
