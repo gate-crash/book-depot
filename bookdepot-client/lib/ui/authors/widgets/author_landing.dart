@@ -72,15 +72,19 @@ class AuthorLandingPage extends StatelessWidget {
               children: [
                 ListTile(
                   leading: Icon(Icons.person_3_outlined),
-                  title: Text(author.firstName!,),
+                  title: Text(author.name!,),
                   subtitle: Text(authorId!),
                 ),
+<<<<<<< HEAD
 <<<<<<< HEAD
                 )
 >>>>>>> author landing page added
 =======
                 Expanded(child: FilteredBooksGet(endpoint: '/books', authorId: authorId,),)
 >>>>>>> author landing page now shows books by author
+=======
+                Expanded(child: FilteredBooksGet(endpoint: '/books', authorId: authorId, author: author),)
+>>>>>>> added authors get api calls to books widget and book landing
               ],
           )
     );

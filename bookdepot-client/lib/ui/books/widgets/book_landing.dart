@@ -10,11 +10,15 @@ class BookLandingPage extends StatelessWidget {
   const BookLandingPage({super.key, required this.book, required this.author});
 =======
 import 'package:bookdepot_client/data/models/server_api_model.dart';
-
+import 'package:bookdepot_client/ui/authors/models/authors.dart';
 
 class BookLandingPage extends StatelessWidget {
+<<<<<<< HEAD
   const BookLandingPage({super.key, required this.book});
 >>>>>>> updated booksget
+=======
+  const BookLandingPage({super.key, required this.book, required this.author});
+>>>>>>> added authors get api calls to books widget and book landing
   
   final Book book;
   final Author author;
@@ -24,16 +28,20 @@ class BookLandingPage extends StatelessWidget {
   Widget build(BuildContext context) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     final authorName = author.name as String;
 =======
 >>>>>>> major functionality added for book add. refactoring needed
 =======
     
 >>>>>>> added book cover functionality. refactored books and all books widget into one
+=======
+    final authorName = author.name as String;
+>>>>>>> added authors get api calls to books widget and book landing
     final thumbnailPath = book.thumbnailFilename != null && book.thumbnailFilename!.isNotEmpty
         ? '${book.thumbnailFilename}'
         : 'assets/images/bookcase.png';
-
+    
     return Scaffold(
           appBar: AppBar(
             leading: IconButton(
@@ -72,6 +80,7 @@ class BookLandingPage extends StatelessWidget {
                   ),
                 ),
 <<<<<<< HEAD
+<<<<<<< HEAD
               );
           },
           child: Text(authorName),
@@ -82,6 +91,13 @@ class BookLandingPage extends StatelessWidget {
                 fit: BoxFit.contain,
 >>>>>>> updating placeholder images
                 ),
+=======
+                Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text(
+                          authorName,
+                        ),
+>>>>>>> added authors get api calls to books widget and book landing
                       ),
                 Flexible(
                 child: CachedNetworkImage(

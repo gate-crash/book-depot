@@ -23,6 +23,7 @@ import 'package:bookdepot_client/ui/books/widgets/book_landing.dart';
 import 'package:bookdepot_client/ui/books/models/book.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget_add_book.dart';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import 'package:bookdepot_client/ui/authors/models/authors.dart';
 
 class FilteredBooksGet extends StatefulWidget {
@@ -32,12 +33,16 @@ class FilteredBooksGet extends StatefulWidget {
   final Author author;
   const FilteredBooksGet({super.key, this.endpoint, this.authorId, required this.author});
 =======
+=======
+import 'package:bookdepot_client/ui/authors/models/authors.dart';
+>>>>>>> added authors get api calls to books widget and book landing
 
 class FilteredBooksGet extends StatefulWidget {
   final String? endpoint;
 <<<<<<< HEAD
 <<<<<<< HEAD
   final String? authorId;
+<<<<<<< HEAD
   const FilteredBooksGet({super.key, this.endpoint, this.authorId,});
 =======
   final Map<String, dynamic>? payload;
@@ -48,6 +53,11 @@ class FilteredBooksGet extends StatefulWidget {
   const FilteredBooksGet({super.key, this.endpoint, this.authorId,});
 >>>>>>> author landing page now shows books by author
 >>>>>>> added book cover functionality. refactored books and all books widget into one
+=======
+
+  final Author author;
+  const FilteredBooksGet({super.key, this.endpoint, this.authorId, required this.author});
+>>>>>>> added authors get api calls to books widget and book landing
 
   @override
   State<FilteredBooksGet> createState() {
@@ -58,6 +68,7 @@ class FilteredBooksGet extends StatefulWidget {
 class _FilteredBooksGetState extends State<FilteredBooksGet> {
   // Store the future in a state variable so it doesn't refetch on every rebuild
 <<<<<<< HEAD
+<<<<<<< HEAD
   late Future<List<Map<String, dynamic>>> _dataFuture;
 
 final ServerApiGet _serverApiService = ServerApiGet();
@@ -67,10 +78,17 @@ final ServerApiGet _serverApiService = ServerApiGet();
 
   final ServerApiGet _serverApiService = ServerApiGet();
 >>>>>>> added book cover functionality. refactored books and all books widget into one
+=======
+  late Future<List<Map<String, dynamic>>> _dataFuture;
+
+final ServerApiGet _serverApiService = ServerApiGet();
+  final ServerApiGet _serverApiServerAuthor = ServerApiGet();
+>>>>>>> added authors get api calls to books widget and book landing
   
   @override
   void initState() {
     super.initState();
+<<<<<<< HEAD
 <<<<<<< HEAD
     final bookGetCall = _serverApiService.serverDataGet(widget.endpoint!, {});
     final authorGetCall = _serverApiServerAuthor.serverDataGet('/authors', {});
@@ -89,6 +107,12 @@ final ServerApiGet _serverApiService = ServerApiGet();
   }
 
 >>>>>>> added book cover functionality. refactored books and all books widget into one
+=======
+    final bookGetCall = _serverApiService.serverDataGet(widget.endpoint!, {});
+    final authorGetCall = _serverApiServerAuthor.serverDataGet('/authors', {});
+    _dataFuture = Future.wait([bookGetCall, authorGetCall]);
+  }
+>>>>>>> added authors get api calls to books widget and book landing
 @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -105,16 +129,21 @@ final ServerApiGet _serverApiService = ServerApiGet();
                   child: const Icon(Icons.add)
                   ),
 <<<<<<< HEAD
+<<<<<<< HEAD
       body: FutureBuilder<List<Map<String, dynamic>>>(
 =======
       body: FutureBuilder<Map<String, dynamic>>(
 >>>>>>> added book cover functionality. refactored books and all books widget into one
+=======
+      body: FutureBuilder<List<Map<String, dynamic>>>(
+>>>>>>> added authors get api calls to books widget and book landing
       future: _dataFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator());
         } else if (snapshot.hasError) {
           return Center(child: Text('Error: ${snapshot.error}'));
+<<<<<<< HEAD
 <<<<<<< HEAD
         } else if (!snapshot.hasData || snapshot.data![0]['books'] == null) {
           return const Center(child: Text('No data available'));
@@ -149,6 +178,18 @@ final ServerApiGet _serverApiService = ServerApiGet();
 >>>>>>> author landing page now shows books by author
 }).toList();
 >>>>>>> added book cover functionality. refactored books and all books widget into one
+=======
+        } else if (!snapshot.hasData || snapshot.data![0]['books'] == null) {
+          return const Center(child: Text('No data available'));
+        }
+        final books = snapshot.data![0]['books'] as List<dynamic>;
+        final authors = snapshot.data![1]['authors'] as List<dynamic>;
+        final authorId = widget.authorId;
+        final filteredBooks = books.where((book) {
+        final filteredBookMap = book as Map<String, dynamic>;
+        return filteredBookMap['author'] == authorId;
+      }).toList();
+>>>>>>> added authors get api calls to books widget and book landing
 
         return ScrollConfiguration(
           behavior: const MaterialScrollBehavior().copyWith(
@@ -165,6 +206,7 @@ final ServerApiGet _serverApiService = ServerApiGet();
             ),
             itemBuilder: (context, index) {
               final book = filteredBooks[index];
+               final author = authors[index];
 
 <<<<<<< HEAD
               return ClipRRect(
@@ -182,9 +224,13 @@ final ServerApiGet _serverApiService = ServerApiGet();
                       builder: (context) => BookLandingPage(
                         book: Book.fromJson(book),
 <<<<<<< HEAD
+<<<<<<< HEAD
                         author: widget.author,
 =======
 >>>>>>> added book cover functionality. refactored books and all books widget into one
+=======
+                        author: Author.fromJson(author),
+>>>>>>> added authors get api calls to books widget and book landing
                       ),
                     ),
                   );

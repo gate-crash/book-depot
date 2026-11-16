@@ -20,10 +20,12 @@ class BooksGet extends StatefulWidget {
 =======
 import 'package:bookdepot_client/ui/books/widgets/book_landing.dart';
 import 'package:bookdepot_client/ui/books/models/book.dart';
+import 'package:bookdepot_client/ui/authors/models/authors.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget_add_book.dart';
 import 'package:bookdepot_client/ui/books/widgets/book_add_widget.dart';
 
 class BooksGet extends StatefulWidget {
+  BooksGet({super.key, this.endpoint, this.payload, this.shelfId = ''});
   final String? endpoint;
   final Map<String, dynamic>? payload;
 <<<<<<< HEAD
@@ -34,10 +36,13 @@ class BooksGet extends StatefulWidget {
   
 =======
   final String shelfId;
+<<<<<<< HEAD
   BooksGet({super.key, this.endpoint, this.payload, this.shelfId = ''});
 
   final ServerApiGet _serverApiService = ServerApiGet();
 >>>>>>> updated booksget
+=======
+>>>>>>> added authors get api calls to books widget and book landing
   @override
   State<BooksGet> createState() {
     return _BooksGetState();
@@ -47,17 +52,25 @@ class BooksGet extends StatefulWidget {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 class _BooksGetState extends State<BooksGet> {
 =======
 class _AllBooksGetState extends State<AllBooksGet> {
 >>>>>>> added book cover functionality. refactored books and all books widget into one
 =======
+=======
+
+>>>>>>> added authors get api calls to books widget and book landing
 class _BooksGetState extends State<BooksGet> {
 >>>>>>> updated booksget
   // Store the future in a state variable so it doesn't refetch on every rebuild
+<<<<<<< HEAD
   late Future<Map<String, dynamic>> _dataFuture;
 >>>>>>> fixed get books functionality. separated get books by shelf from get all books
+=======
+  late Future<List<Map<String, dynamic>>> _dataFuture;
+>>>>>>> added authors get api calls to books widget and book landing
 
 class _BooksGetState extends State<BooksGet> {
   // Store the future in a state variable so it doesn't refetch on every rebuild
@@ -70,6 +83,7 @@ class _BooksGetState extends State<BooksGet> {
     super.initState();
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     final bookGetCall = _serverApiService.serverDataGet(widget.endpoint!, widget.payload!);
     final authorGetCall = _serverApiServerAuthor.serverDataGet('/authors', {});
     _dataFuture = Future.wait([bookGetCall, authorGetCall]);
@@ -79,6 +93,11 @@ class _BooksGetState extends State<BooksGet> {
 =======
     _dataFuture = _serverApiService.serverDataGet(widget.endpoint!, widget.payload!);
 >>>>>>> added book cover functionality. refactored books and all books widget into one
+=======
+    final bookGetCall = _serverApiService.serverDataGet(widget.endpoint!, widget.payload!);
+    final authorGetCall = _serverApiServerAuthor.serverDataGet('/authors', {});
+    _dataFuture = Future.wait([bookGetCall, authorGetCall]);
+>>>>>>> added authors get api calls to books widget and book landing
   }
 
 @override
@@ -127,6 +146,7 @@ class _BooksGetState extends State<BooksGet> {
   child: const Icon(Icons.add),
 ),
 <<<<<<< HEAD
+<<<<<<< HEAD
       body: FutureBuilder<List<Map<String, dynamic>>>(
         onPressed: ()
         {Navigator.push(
@@ -142,6 +162,9 @@ class _BooksGetState extends State<BooksGet> {
 =======
 >>>>>>> updated booksget
       body: FutureBuilder<Map<String, dynamic>>(
+=======
+      body: FutureBuilder<List<Map<String, dynamic>>>(
+>>>>>>> added authors get api calls to books widget and book landing
       future: _dataFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
@@ -154,12 +177,15 @@ class _BooksGetState extends State<BooksGet> {
         
         final books = snapshot.data![0]['books'] as List<dynamic>? ?? const [];
         final authors = snapshot.data![1]['authors'] as List<dynamic>? ?? const [];
+<<<<<<< HEAD
         final alphabeticalBooksList = [...books]
           ..sort((a, b) => (a['title'] as String? ?? '')
               .toLowerCase()
               .compareTo((b['title'] as String? ?? '').toLowerCase()));
         return BooksGrid(books: alphabeticalBooksList, authors: authors);
         final books = snapshot.data!['books'] as List<dynamic>;
+=======
+>>>>>>> added authors get api calls to books widget and book landing
 
         return ScrollConfiguration(
           behavior: const MaterialScrollBehavior().copyWith(
@@ -176,7 +202,9 @@ class _BooksGetState extends State<BooksGet> {
             ),
             itemBuilder: (context, index) {
               final book = books[index];
-
+              final author = authors.firstWhere(
+                (author) => author['id'] == book['author'],
+              );
               return GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () {
@@ -185,6 +213,7 @@ class _BooksGetState extends State<BooksGet> {
                     MaterialPageRoute<void>(
                       builder: (context) => BookLandingPage(
                         book: Book.fromJson(book),
+                        author: Author.fromJson(author)
                       ),
                     ),
                   );

@@ -42,6 +42,7 @@ class Author {
       lastName: json['last_name'],
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
       name: '${json['first_name']}',
 =======
       fullName: '${json['first_name']} ${json['last_name']}',
@@ -49,6 +50,10 @@ class Author {
 =======
       name: '${json['first_name']} ${json['last_name']}',
 >>>>>>> updating authors fullname to name
+=======
+     // name: '${json['first_name']} ${json['last_name']}',
+      name: '${json['first_name']}',
+>>>>>>> added authors get api calls to books widget and book landing
     );
   }
 
