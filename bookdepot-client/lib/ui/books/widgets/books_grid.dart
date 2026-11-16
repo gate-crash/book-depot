@@ -25,10 +25,13 @@ class BooksGrid extends StatelessWidget {
       return const Center(child: Text('No books available'));
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     final authorsById = {
       for (final author in authors) author['id']: author,
     };
+>>>>>>> refactoring
+=======
 >>>>>>> refactoring
         return ScrollConfiguration(
           behavior: const MaterialScrollBehavior().copyWith(

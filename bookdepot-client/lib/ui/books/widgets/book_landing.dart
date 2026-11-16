@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/books/models/book.dart';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import 'package:bookdepot_client/ui/authors/models/authors.dart';
 import 'package:bookdepot_client/ui/authors/widgets/author_landing.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
@@ -10,6 +11,8 @@ class BookLandingPage extends StatelessWidget {
   const BookLandingPage({super.key, required this.book, required this.author});
 =======
 import 'package:bookdepot_client/data/models/server_api_model.dart';
+=======
+>>>>>>> refactoring
 import 'package:bookdepot_client/ui/authors/models/authors.dart';
 
 class BookLandingPage extends StatelessWidget {
@@ -30,6 +33,7 @@ class BookLandingPage extends StatelessWidget {
 <<<<<<< HEAD
 <<<<<<< HEAD
     final authorName = author.name as String;
+<<<<<<< HEAD
 =======
 >>>>>>> major functionality added for book add. refactoring needed
 =======
@@ -41,6 +45,8 @@ class BookLandingPage extends StatelessWidget {
     final thumbnailPath = book.thumbnailFilename != null && book.thumbnailFilename!.isNotEmpty
         ? '${book.thumbnailFilename}'
         : 'assets/images/bookcase.png';
+=======
+>>>>>>> refactoring
     
     return Scaffold(
           appBar: AppBar(
