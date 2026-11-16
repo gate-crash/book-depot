@@ -171,22 +171,6 @@ class _BookAddState extends State<BookAdd> {
 
                   if (!context.mounted) return; 
                   
-=======
-          var isbn_13 = bookData['isbn_13'] ?? '';
-          var isbn_10 = bookData['isbn_10'] ?? '';
-=======
->>>>>>> major functionality added for book add. refactoring needed
-=======
-          var isbn_13 = bookData['isbn_13'] ?? '';
-          var isbn_10 = bookData['isbn_10'] ?? '';
->>>>>>> adding books and authors works now
-         
-=======
-          var bookOpenLibraryId = bookData['key']?.split('/').last;
-
->>>>>>> added book cover functionality. refactored books and all books widget into one
-                  if (!context.mounted) return; 
->>>>>>> Isbnlookup (#25)
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text('Scanned: $result'),
