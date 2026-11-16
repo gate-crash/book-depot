@@ -69,6 +69,8 @@ class _ShelfAddState extends State<ShelfAdd> {
                   if (!mounted) return;
                     Navigator.pop(context, true);
                   }
+                  if (!mounted) return;
+Navigator.pop(context, true);
                 },
               ),
             ],
