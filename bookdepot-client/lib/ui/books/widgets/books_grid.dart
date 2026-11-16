@@ -4,7 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/books/widgets/book_landing.dart';
 import 'package:bookdepot_client/ui/books/models/book.dart';
 import 'package:bookdepot_client/ui/authors/models/authors.dart';
+<<<<<<< HEAD
 import 'package:bookdepot_client/data/models/themes.dart';
+=======
+
+>>>>>>> refactoring
 
 class BooksGrid extends StatelessWidget {
   const BooksGrid({
@@ -20,6 +24,12 @@ class BooksGrid extends StatelessWidget {
     if (books.isEmpty) {
       return const Center(child: Text('No books available'));
     }
+<<<<<<< HEAD
+=======
+    final authorsById = {
+      for (final author in authors) author['id']: author,
+    };
+>>>>>>> refactoring
         return ScrollConfiguration(
           behavior: const MaterialScrollBehavior().copyWith(
             dragDevices: {...PointerDeviceKind.values},
@@ -38,10 +48,14 @@ class BooksGrid extends StatelessWidget {
               final author = authors.firstWhere(
                 (author) => author['id'] == book['author'],
               );
+<<<<<<< HEAD
               return ClipRRect(
                 borderRadius: BorderRadiusGeometry.circular(12),
                 clipBehavior: Clip.antiAlias,
                 child: GestureDetector(
+=======
+              return GestureDetector(
+>>>>>>> refactoring
                 behavior: HitTestBehavior.opaque,
                 onTap: () {
                   Navigator.push(
@@ -55,7 +69,11 @@ class BooksGrid extends StatelessWidget {
                   );
                 },
                 child: Container(
+<<<<<<< HEAD
                   color: AppColors.gridBackground,
+=======
+                  color: const Color.fromARGB(255, 69, 140, 199),
+>>>>>>> refactoring
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -84,7 +102,10 @@ class BooksGrid extends StatelessWidget {
                     ],
                   ),
                 )
+<<<<<<< HEAD
                 )
+=======
+>>>>>>> refactoring
                               );
             },
           ),

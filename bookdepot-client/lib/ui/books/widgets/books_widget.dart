@@ -1,6 +1,6 @@
 import 'package:bookdepot_client/data/models/server_api_model.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+<<<<<<< HEAD
 <<<<<<< HEAD
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget_add_book.dart';
 import 'package:bookdepot_client/ui/books/widgets/book_add_widget.dart';
@@ -21,8 +21,11 @@ class BooksGet extends StatefulWidget {
 import 'package:bookdepot_client/ui/books/widgets/book_landing.dart';
 import 'package:bookdepot_client/ui/books/models/book.dart';
 import 'package:bookdepot_client/ui/authors/models/authors.dart';
+=======
+>>>>>>> refactoring
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget_add_book.dart';
 import 'package:bookdepot_client/ui/books/widgets/book_add_widget.dart';
+import 'package:bookdepot_client/ui/books/widgets/books_grid.dart';
 
 class BooksGet extends StatefulWidget {
   BooksGet({super.key, this.endpoint, this.payload, this.shelfId = ''});
@@ -187,6 +190,7 @@ class _BooksGetState extends State<BooksGet> {
 =======
 >>>>>>> added authors get api calls to books widget and book landing
 
+<<<<<<< HEAD
         return ScrollConfiguration(
           behavior: const MaterialScrollBehavior().copyWith(
             dragDevices: {...PointerDeviceKind.values},
@@ -271,6 +275,9 @@ class _BooksGetState extends State<BooksGet> {
             },
           )
         );
+=======
+        return BooksGrid(books: books, authors: authors);
+>>>>>>> refactoring
       },
       ),
     );
