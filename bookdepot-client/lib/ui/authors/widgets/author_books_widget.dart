@@ -1,10 +1,5 @@
 import 'dart:ui';
-<<<<<<< HEAD
 import 'package:bookdepot_client/data/models/themes.dart';
-import 'package:bookdepot_client/data/models/server_api_model.dart';
-import 'package:cached_network_image/cached_network_image.dart';
-=======
-
 import 'package:bookdepot_client/data/models/server_api_model.dart';
 <<<<<<<< HEAD:bookdepot-client/lib/ui/authors/widgets/author_books_widget.dart
 import 'package:cached_network_image/cached_network_image.dart';
@@ -227,11 +222,7 @@ final ServerApiGet _serverApiService = ServerApiGet();
                   );
                 },
                 child: Container(
-<<<<<<< HEAD
-                  color: AppColors.gridBackground,
-=======
                   color: const Color.fromARGB(255, 69, 140, 199),
->>>>>>> added book cover functionality. refactored books and all books widget into one
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [

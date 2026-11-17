@@ -3,9 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/shelves/widgets/shelf_landing.dart';
 import 'package:bookdepot_client/ui/shelves/models/shelf.dart';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import 'package:bookdepot_client/data/models/themes.dart';
 =======
 >>>>>>> all grids moved to separate stateless widgets
+=======
+import 'package:bookdepot_client/data/models/themes.dart';
+>>>>>>> adding themes
 
 
 class ShelvesGrid extends StatelessWidget {
@@ -57,10 +61,14 @@ class ShelvesGrid extends StatelessWidget {
                 },
                 child: Container(
 <<<<<<< HEAD
+<<<<<<< HEAD
                   color: AppColors.gridBackground,
 =======
                   color: const Color.fromARGB(255, 235, 234, 214),
 >>>>>>> all grids moved to separate stateless widgets
+=======
+                  color: AppColors.gridBackground,
+>>>>>>> adding themes
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [

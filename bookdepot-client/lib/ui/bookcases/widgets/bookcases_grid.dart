@@ -3,10 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcase_landing.dart';
 import 'package:bookdepot_client/ui/bookcases/models/bookcase.dart';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import 'package:bookdepot_client/data/models/themes.dart';
 =======
 
 >>>>>>> all grids moved to separate stateless widgets
+=======
+import 'package:bookdepot_client/data/models/themes.dart';
+>>>>>>> adding themes
 
 class BookcasesGrid extends StatelessWidget {
   const BookcasesGrid({
@@ -69,6 +73,7 @@ class BookcasesGrid extends StatelessWidget {
                 },
                 child: Container(
 <<<<<<< HEAD
+<<<<<<< HEAD
                   color: AppColors.gridBackground,
                   child: Padding(
                     padding: const EdgeInsets.all(4.0),
@@ -100,6 +105,9 @@ class BookcasesGrid extends StatelessWidget {
   }
 =======
                   color: const Color.fromARGB(255, 235, 234, 214),
+=======
+                  color: AppColors.gridBackground,
+>>>>>>> adding themes
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [

@@ -4,10 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/authors/widgets/author_landing.dart';
 import 'package:bookdepot_client/ui/authors/models/authors.dart';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import 'package:bookdepot_client/data/models/themes.dart';
 =======
 
 >>>>>>> all grids moved to separate stateless widgets
+=======
+import 'package:bookdepot_client/data/models/themes.dart';
+>>>>>>> adding themes
 
 class AuthorsGrid extends StatelessWidget {
   const AuthorsGrid({
@@ -30,10 +34,14 @@ class AuthorsGrid extends StatelessWidget {
           maxCrossAxisExtent: 375.0,
           crossAxisSpacing: 5.0,
 <<<<<<< HEAD
+<<<<<<< HEAD
           childAspectRatio: 0.65,
 =======
           childAspectRatio: 0.7,
 >>>>>>> all grids moved to separate stateless widgets
+=======
+          childAspectRatio: 0.65,
+>>>>>>> adding themes
           mainAxisSpacing: 5.0,
         ),
         itemBuilder: (context, index) {
@@ -65,15 +73,20 @@ class AuthorsGrid extends StatelessWidget {
             },
             child: Container(
 <<<<<<< HEAD
+<<<<<<< HEAD
               color: AppColors.gridBackground,
 =======
               color: const Color.fromARGB(255, 235, 234, 214),
 >>>>>>> all grids moved to separate stateless widgets
+=======
+              color: AppColors.gridBackground,
+>>>>>>> adding themes
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   CachedNetworkImage(
                     imageUrl: authorThumbnailPath,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                     fit: BoxFit.cover,
@@ -83,6 +96,9 @@ class AuthorsGrid extends StatelessWidget {
 =======
                     fit: BoxFit.fill,
 >>>>>>> fixing formatting and removing unused imports
+=======
+                    fit: BoxFit.cover,
+>>>>>>> adding themes
                     width: double.infinity,
                     placeholder: (context, url) => const Center(
                       child: CircularProgressIndicator(),

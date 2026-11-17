@@ -13,10 +13,7 @@ import 'package:bookdepot_client/ui/books/widgets/all_books_widget.dart';
 import 'package:bookdepot_client/ui/books/widgets/books_widget.dart';
 >>>>>>> added book cover functionality. refactored books and all books widget into one
 import 'package:bookdepot_client/ui/authors/widgets/authors_widget.dart';
-import 'package:bookdepot_client/api/bookcases_get.dart';
-import 'package:bookdepot_client/dataModels/bookcase_widget.dart';
-import 'package:bookdepot_client/dataModels/bookcase_add_widget.dart';
-import 'package:bookdepot_client/dataModels/bookcases_widget.dart';
+import 'package:bookdepot_client/data/models/themes.dart';
 
 void main() {
   runApp(const MaterialApp(title: 'Book Depot', home: BookDepot()));
@@ -80,9 +77,9 @@ class BookDepot extends StatelessWidget {
               child: SafeArea(
                 bottom: true,
                 child: TabBar(
-              labelColor: Color.fromARGB(255, 40, 33, 41),
-              unselectedLabelColor: Color.fromARGB(255, 42, 31, 43),
-              indicatorColor: Color.fromARGB(255, 60, 46, 61),
+              labelColor: Color.fromARGB(255, 170, 255, 66),
+              unselectedLabelColor: Color.fromARGB(255, 236, 241, 237),
+              indicatorColor: Colors.transparent,
               dividerColor: Colors.transparent,
               tabs: [
                 Tab(icon: Icon(Icons.shelves), text: 'Bookcases'),

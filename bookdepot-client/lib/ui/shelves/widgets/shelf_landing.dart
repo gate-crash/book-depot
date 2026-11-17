@@ -2,7 +2,8 @@ import 'package:bookdepot_client/ui/books/widgets/books_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
 import 'package:bookdepot_client/ui/shelves/models/shelf.dart';
-
+import 'package:flutter/material.dart';
+import 'package:bookdepot_client/data/models/themes.dart';
 
 class ShelfLandingPage extends StatelessWidget {
   const ShelfLandingPage({super.key, required this.shelf});
@@ -35,16 +36,6 @@ class ShelfLandingPage extends StatelessWidget {
           child: const Text('Book Depot'),
         ),
         centerTitle: true,
-<<<<<<< HEAD
-        backgroundColor: AppColors.navigationBar,
-        foregroundColor: AppColors.childPageHeader,
-      ),
-      // 3. Place the TabBarView in the body of the Scaffold
-      body: Center(
-        child: BooksGet(endpoint: '/shelf/get-books', payload: {"shelf": shelf.id}),
-        
-=======
->>>>>>> fixed get books functionality. separated get books by shelf from get all books
         backgroundColor: const Color.fromARGB(255, 84, 47, 126),
         foregroundColor: Colors.white,
       ),
