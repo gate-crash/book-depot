@@ -183,7 +183,6 @@ final ServerApiGet _serverApiService = ServerApiGet();
           return const Center(child: Text('No data available'));
         }
         final books = snapshot.data![0]['books'] as List<dynamic>;
-        final authors = snapshot.data![1]['authors'] as List<dynamic>;
         final authorId = widget.authorId;
         final filteredBooks = books.where((book) {
         final filteredBookMap = book as Map<String, dynamic>;
@@ -206,7 +205,6 @@ final ServerApiGet _serverApiService = ServerApiGet();
             ),
             itemBuilder: (context, index) {
               final book = filteredBooks[index];
-               final author = authors[index];
 
 <<<<<<< HEAD
               return ClipRRect(
@@ -223,14 +221,7 @@ final ServerApiGet _serverApiService = ServerApiGet();
                     MaterialPageRoute<void>(
                       builder: (context) => BookLandingPage(
                         book: Book.fromJson(book),
-<<<<<<< HEAD
-<<<<<<< HEAD
                         author: widget.author,
-=======
->>>>>>> added book cover functionality. refactored books and all books widget into one
-=======
-                        author: Author.fromJson(author),
->>>>>>> added authors get api calls to books widget and book landing
                       ),
                     ),
                   );
