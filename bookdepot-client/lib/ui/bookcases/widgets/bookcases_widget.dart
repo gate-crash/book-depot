@@ -1,7 +1,10 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import 'dart:ui';
 >>>>>>> all grids moved to separate stateless widgets
+=======
+>>>>>>> fixing formatting and removing unused imports
 import 'package:bookdepot_client/data/models/server_api_model.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcase_add_widget.dart';

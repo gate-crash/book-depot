@@ -75,10 +75,14 @@ class AuthorsGrid extends StatelessWidget {
                   CachedNetworkImage(
                     imageUrl: authorThumbnailPath,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     fit: BoxFit.cover,
 =======
                     fit: BoxFit.contain,
 >>>>>>> all grids moved to separate stateless widgets
+=======
+                    fit: BoxFit.fill,
+>>>>>>> fixing formatting and removing unused imports
                     width: double.infinity,
                     placeholder: (context, url) => const Center(
                       child: CircularProgressIndicator(),
@@ -91,10 +95,14 @@ class AuthorsGrid extends StatelessWidget {
                   ),
                   Padding(
 <<<<<<< HEAD
+<<<<<<< HEAD
                     padding: const EdgeInsets.all(12.0),
 =======
                     padding: const EdgeInsets.all(8.0),
 >>>>>>> all grids moved to separate stateless widgets
+=======
+                    padding: const EdgeInsets.all(12.0),
+>>>>>>> fixing formatting and removing unused imports
                     child: Text(
                       name,
                       textAlign: TextAlign.center,
