@@ -3,7 +3,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/authors/widgets/author_landing.dart';
 import 'package:bookdepot_client/ui/authors/models/authors.dart';
+<<<<<<< HEAD
 import 'package:bookdepot_client/data/models/themes.dart';
+=======
+
+>>>>>>> all grids moved to separate stateless widgets
 
 class AuthorsGrid extends StatelessWidget {
   const AuthorsGrid({
@@ -25,7 +29,11 @@ class AuthorsGrid extends StatelessWidget {
         gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
           maxCrossAxisExtent: 375.0,
           crossAxisSpacing: 5.0,
+<<<<<<< HEAD
           childAspectRatio: 0.65,
+=======
+          childAspectRatio: 0.7,
+>>>>>>> all grids moved to separate stateless widgets
           mainAxisSpacing: 5.0,
         ),
         itemBuilder: (context, index) {
@@ -35,10 +43,14 @@ class AuthorsGrid extends StatelessWidget {
           final authorThumbnailPath =
               'https://covers.openlibrary.org/a/olid/$authorId-M.jpg';
 
+<<<<<<< HEAD
           return ClipRRect(
                 borderRadius: BorderRadiusGeometry.circular(12),
                 clipBehavior: Clip.antiAlias,
                 child: GestureDetector(
+=======
+          return GestureDetector(
+>>>>>>> all grids moved to separate stateless widgets
             behavior: HitTestBehavior.opaque,
             onTap: () {
               Navigator.push(
@@ -52,13 +64,21 @@ class AuthorsGrid extends StatelessWidget {
               );
             },
             child: Container(
+<<<<<<< HEAD
               color: AppColors.gridBackground,
+=======
+              color: const Color.fromARGB(255, 235, 234, 214),
+>>>>>>> all grids moved to separate stateless widgets
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   CachedNetworkImage(
                     imageUrl: authorThumbnailPath,
+<<<<<<< HEAD
                     fit: BoxFit.cover,
+=======
+                    fit: BoxFit.contain,
+>>>>>>> all grids moved to separate stateless widgets
                     width: double.infinity,
                     placeholder: (context, url) => const Center(
                       child: CircularProgressIndicator(),
@@ -70,7 +90,11 @@ class AuthorsGrid extends StatelessWidget {
                     ),
                   ),
                   Padding(
+<<<<<<< HEAD
                     padding: const EdgeInsets.all(12.0),
+=======
+                    padding: const EdgeInsets.all(8.0),
+>>>>>>> all grids moved to separate stateless widgets
                     child: Text(
                       name,
                       textAlign: TextAlign.center,
@@ -79,7 +103,10 @@ class AuthorsGrid extends StatelessWidget {
                 ],
               ),
             ),
+<<<<<<< HEAD
                 )
+=======
+>>>>>>> all grids moved to separate stateless widgets
           );
         },
       ),

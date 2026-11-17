@@ -2,7 +2,10 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/shelves/widgets/shelf_landing.dart';
 import 'package:bookdepot_client/ui/shelves/models/shelf.dart';
+<<<<<<< HEAD
 import 'package:bookdepot_client/data/models/themes.dart';
+=======
+>>>>>>> all grids moved to separate stateless widgets
 
 
 class ShelvesGrid extends StatelessWidget {
@@ -33,10 +36,14 @@ class ShelvesGrid extends StatelessWidget {
             itemBuilder: (context, index) {
               final shelf = shelves[index];
 
+<<<<<<< HEAD
               return ClipRRect(
                 borderRadius: BorderRadiusGeometry.circular(12),
                 clipBehavior: Clip.antiAlias,
                 child: GestureDetector(
+=======
+              return GestureDetector(
+>>>>>>> all grids moved to separate stateless widgets
                 behavior: HitTestBehavior.opaque,
                 onTap: () {
                   Navigator.push(
@@ -49,7 +56,11 @@ class ShelvesGrid extends StatelessWidget {
                   );
                 },
                 child: Container(
+<<<<<<< HEAD
                   color: AppColors.gridBackground,
+=======
+                  color: const Color.fromARGB(255, 235, 234, 214),
+>>>>>>> all grids moved to separate stateless widgets
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -70,7 +81,10 @@ class ShelvesGrid extends StatelessWidget {
                     ],
                   ),
                 )
+<<<<<<< HEAD
                 )
+=======
+>>>>>>> all grids moved to separate stateless widgets
                               );
             },
           )

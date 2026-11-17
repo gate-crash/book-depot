@@ -72,11 +72,7 @@ class BooksGrid extends StatelessWidget {
                   );
                 },
                 child: Container(
-<<<<<<< HEAD
-                  color: AppColors.gridBackground,
-=======
-                  color: const Color.fromARGB(255, 69, 140, 199),
->>>>>>> refactoring
+                  color: const Color.fromARGB(255, 235, 234, 214),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [

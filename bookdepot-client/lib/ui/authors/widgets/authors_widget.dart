@@ -4,7 +4,6 @@ import 'package:bookdepot_client/ui/authors/widgets/author_add_widget.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/authors/widgets/author_landing.dart';
-
 import 'package:bookdepot_client/ui/authors/widgets/authors_grid.dart';
 
 class AuthorsGet extends StatefulWidget {
@@ -127,7 +126,6 @@ class _AuthorsGetState extends State<AuthorsGet> {
             },
           )
         );
->>>>>>> author landing page added
       },
       )
     );

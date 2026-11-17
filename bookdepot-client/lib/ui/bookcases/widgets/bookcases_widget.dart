@@ -1,7 +1,15 @@
+<<<<<<< HEAD
+=======
+import 'dart:ui';
+>>>>>>> all grids moved to separate stateless widgets
 import 'package:bookdepot_client/data/models/server_api_model.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcase_add_widget.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_grid.dart';
+<<<<<<< HEAD
+=======
+
+>>>>>>> all grids moved to separate stateless widgets
 class BookcasesGet extends StatefulWidget {
   const BookcasesGet({super.key});
 
