@@ -6,10 +6,10 @@ import 'dart:ui';
 =======
 >>>>>>> fixing formatting and removing unused imports
 import 'package:bookdepot_client/data/models/server_api_model.dart';
-import 'package:bookdepot_client/ui/bookcases/widgets/bookcase_landing.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcase_add_widget.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_grid.dart';
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 =======
@@ -19,6 +19,8 @@ import 'package:bookdepot_client/data/widgets/generic_grid.dart';
 >>>>>>> added clip r rect to grids.
 
 >>>>>>> all grids moved to separate stateless widgets
+=======
+>>>>>>> fixed display issue with bookcasesgrid
 class BookcasesGet extends StatefulWidget {
   const BookcasesGet({super.key});
 

@@ -36,7 +36,9 @@ class BookcasesGrid extends StatelessWidget {
 >>>>>>> all grids moved to separate stateless widgets
 =======
         return Padding(
-          padding: EdgeInsetsGeometry.all(8.0),
+          padding: EdgeInsetsGeometry.directional(
+            top: 8.0,
+            bottom: 8.0),
           child: ScrollConfiguration(
 >>>>>>> added clip r rect to grids.
           behavior: const MaterialScrollBehavior().copyWith(
@@ -44,10 +46,14 @@ class BookcasesGrid extends StatelessWidget {
           ),
           child: GridView.builder(
 <<<<<<< HEAD
+<<<<<<< HEAD
             padding: const EdgeInsets.symmetric(horizontal: 8.0), 
 =======
             padding: const EdgeInsets.symmetric(horizontal: 10.0), 
 >>>>>>> all grids moved to separate stateless widgets
+=======
+            padding: const EdgeInsets.symmetric(horizontal: 8.0), 
+>>>>>>> fixed display issue with bookcasesgrid
             itemCount: bookcases.length,
             gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
               maxCrossAxisExtent: 375.0,
@@ -130,7 +136,7 @@ class BookcasesGrid extends StatelessWidget {
                           fit: BoxFit.fill,
 =======
                   child: Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding: const EdgeInsets.all(4.0),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
