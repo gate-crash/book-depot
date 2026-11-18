@@ -201,14 +201,10 @@ final ServerApiGet _serverApiService = ServerApiGet();
             itemBuilder: (context, index) {
               final book = filteredBooks[index];
 
-<<<<<<< HEAD
               return ClipRRect(
                 borderRadius: BorderRadiusGeometry.circular(12),
                 clipBehavior: Clip.antiAlias,
                 child: GestureDetector(
-=======
-              return GestureDetector(
->>>>>>> added book cover functionality. refactored books and all books widget into one
                 behavior: HitTestBehavior.opaque,
                 onTap: () {
                   Navigator.push(
@@ -277,6 +273,7 @@ final ServerApiGet _serverApiService = ServerApiGet();
                       
                     ],
                   ),
+                )
                 )
                 )
 =======

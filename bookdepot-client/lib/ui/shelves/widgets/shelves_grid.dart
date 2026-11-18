@@ -41,13 +41,19 @@ class ShelvesGrid extends StatelessWidget {
               final shelf = shelves[index];
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> added clip r rect to grids.
               return ClipRRect(
                 borderRadius: BorderRadiusGeometry.circular(12),
                 clipBehavior: Clip.antiAlias,
                 child: GestureDetector(
+<<<<<<< HEAD
 =======
               return GestureDetector(
 >>>>>>> all grids moved to separate stateless widgets
+=======
+>>>>>>> added clip r rect to grids.
                 behavior: HitTestBehavior.opaque,
                 onTap: () {
                   Navigator.push(
@@ -90,9 +96,13 @@ class ShelvesGrid extends StatelessWidget {
                   ),
                 )
 <<<<<<< HEAD
+<<<<<<< HEAD
                 )
 =======
 >>>>>>> all grids moved to separate stateless widgets
+=======
+                )
+>>>>>>> added clip r rect to grids.
                               );
             },
           )

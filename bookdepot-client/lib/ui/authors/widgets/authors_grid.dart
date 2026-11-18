@@ -52,13 +52,19 @@ class AuthorsGrid extends StatelessWidget {
               'https://covers.openlibrary.org/a/olid/$authorId-M.jpg';
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> added clip r rect to grids.
           return ClipRRect(
                 borderRadius: BorderRadiusGeometry.circular(12),
                 clipBehavior: Clip.antiAlias,
                 child: GestureDetector(
+<<<<<<< HEAD
 =======
           return GestureDetector(
 >>>>>>> all grids moved to separate stateless widgets
+=======
+>>>>>>> added clip r rect to grids.
             behavior: HitTestBehavior.opaque,
             onTap: () {
               Navigator.push(
@@ -128,9 +134,13 @@ class AuthorsGrid extends StatelessWidget {
               ),
             ),
 <<<<<<< HEAD
+<<<<<<< HEAD
                 )
 =======
 >>>>>>> all grids moved to separate stateless widgets
+=======
+                )
+>>>>>>> added clip r rect to grids.
           );
         },
       ),

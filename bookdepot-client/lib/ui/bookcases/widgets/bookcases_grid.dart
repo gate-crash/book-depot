@@ -25,6 +25,7 @@ class BookcasesGrid extends StatelessWidget {
       return const Center(child: Text('No bookcases available'));
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
         return Padding(
           padding: EdgeInsetsGeometry.directional(
             top: 8.0,
@@ -33,6 +34,11 @@ class BookcasesGrid extends StatelessWidget {
 =======
         return ScrollConfiguration(
 >>>>>>> all grids moved to separate stateless widgets
+=======
+        return Padding(
+          padding: EdgeInsetsGeometry.all(8.0),
+          child: ScrollConfiguration(
+>>>>>>> added clip r rect to grids.
           behavior: const MaterialScrollBehavior().copyWith(
             dragDevices: {...PointerDeviceKind.values},
           ),
@@ -53,13 +59,19 @@ class BookcasesGrid extends StatelessWidget {
               final bookcase = bookcases[index];
               
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> added clip r rect to grids.
               return ClipRRect(
                 borderRadius: BorderRadiusGeometry.circular(12),
                 clipBehavior: Clip.antiAlias,
                 child: GestureDetector(
+<<<<<<< HEAD
 =======
               return GestureDetector(
 >>>>>>> all grids moved to separate stateless widgets
+=======
+>>>>>>> added clip r rect to grids.
                 behavior: HitTestBehavior.opaque,
                 onTap: () {
                   Navigator.push(
@@ -107,6 +119,7 @@ class BookcasesGrid extends StatelessWidget {
                   color: const Color.fromARGB(255, 235, 234, 214),
 =======
                   color: AppColors.gridBackground,
+<<<<<<< HEAD
 >>>>>>> adding themes
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -115,22 +128,39 @@ class BookcasesGrid extends StatelessWidget {
                         child: Image.asset(
                           'assets/images/bookcase.png',
                           fit: BoxFit.fill,
+=======
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Expanded(
+                          child: Image.asset(
+                            'assets/images/bookcase.png',
+                            fit: BoxFit.fill,
+                          ),
+>>>>>>> added clip r rect to grids.
                         ),
+                        Text(
+                            bookcase['case_name'] ??
+                                'Bookcase ${bookcase['sequence_ordinal'] ?? ''}',
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
                       ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          bookcase['case_name'] ??
-                              'Bookcase ${bookcase['sequence_ordinal'] ?? ''}',
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ],
-                  ),
+                    )
+                  )
                 )
-                              );
+              );
             },
           )
+<<<<<<< HEAD
         ); }
 }
 >>>>>>> all grids moved to separate stateless widgets
+=======
+        )
+      );
+    }
+  }
+>>>>>>> added clip r rect to grids.

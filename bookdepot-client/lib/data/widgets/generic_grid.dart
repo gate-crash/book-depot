@@ -1,5 +1,8 @@
 import 'dart:ui';
+<<<<<<< HEAD
 import 'package:cached_network_image/cached_network_image.dart';
+=======
+>>>>>>> added clip r rect to grids.
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
 
@@ -8,12 +11,19 @@ class GenericGrid extends StatelessWidget {
     super.key,
     required this.gridviewList,
     required this.landingPageBuilder,
+<<<<<<< HEAD
     required this.itemType,
   });
 
   final List<dynamic> gridviewList;
   final Widget Function(Map<String, dynamic> item, String itemId,) landingPageBuilder;
   final dynamic itemType;
+=======
+  });
+
+  final List<dynamic> gridviewList;
+  final Widget Function(Map<String, dynamic> item) landingPageBuilder;
+>>>>>>> added clip r rect to grids.
    @override
   Widget build(BuildContext context) {
     if (gridviewList.isEmpty) {
@@ -36,17 +46,28 @@ class GenericGrid extends StatelessWidget {
             ),
             itemBuilder: (context, index) {
               final gridviewItem = gridviewList[index];
+<<<<<<< HEAD
               final itemId = gridviewItem['id'];
+=======
+              
+>>>>>>> added clip r rect to grids.
               return ClipRRect(
                 borderRadius: BorderRadiusGeometry.circular(12),
                 clipBehavior: Clip.antiAlias,
                 child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () {
+<<<<<<< HEAD
                   Navigator.push<void>(
                     context,
                     MaterialPageRoute<void>(
                       builder: (_) => landingPageBuilder(gridviewItem, itemId),
+=======
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => landingPageBuilder(gridviewItem),
+>>>>>>> added clip r rect to grids.
                     ),
                   );
                 },
@@ -55,6 +76,7 @@ class GenericGrid extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Column(
+<<<<<<< HEAD
                       children: [
                         if (itemType == 'Bookcase') ...[
                           Expanded(
@@ -108,6 +130,23 @@ class GenericGrid extends StatelessWidget {
                       ],
                       ]
                     )
+=======
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Expanded(
+                          child: Image.asset(
+                            'assets/images/bookcase.png',
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                        Text(
+                            gridviewItem['case_name'] ??
+                                'Bookcase ${gridviewItem['sequence_ordinal'] ?? ''}',
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+>>>>>>> added clip r rect to grids.
                     )
                   )
                 )
