@@ -32,8 +32,8 @@ class AuthorLandingPage extends StatelessWidget {
               child: const Text('Book Depot'),
             ),
             centerTitle: true,
-            backgroundColor: const Color.fromARGB(255, 84, 47, 126),
-            foregroundColor: Colors.white,
+            backgroundColor: AppColors.navigationBar,
+            foregroundColor: AppColors.childPageHeader,
           ),
           // 3. Place the TabBarView in the body of the Scaffold
           body: Column(

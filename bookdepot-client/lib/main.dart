@@ -77,9 +77,9 @@ class BookDepot extends StatelessWidget {
               child: SafeArea(
                 bottom: true,
                 child: TabBar(
-              labelColor: Color.fromARGB(255, 170, 255, 66),
-              unselectedLabelColor: Color.fromARGB(255, 236, 241, 237),
-              indicatorColor: Colors.transparent,
+              labelColor: Color.fromARGB(255, 40, 33, 41),
+              unselectedLabelColor: Color.fromARGB(255, 42, 31, 43),
+              indicatorColor: Color.fromARGB(255, 60, 46, 61),
               dividerColor: Colors.transparent,
               tabs: [
                 Tab(icon: Icon(Icons.shelves), text: 'Bookcases'),

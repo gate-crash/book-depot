@@ -28,10 +28,14 @@ class BookcaseLandingPage extends StatelessWidget {
         centerTitle: true,
         backgroundColor: AppColors.navigationBar,
 <<<<<<< HEAD
+<<<<<<< HEAD
         foregroundColor: AppColors.childPageHeader,
 =======
         foregroundColor: Colors.white,
 >>>>>>> adding themes
+=======
+        foregroundColor: AppColors.childPageHeader,
+>>>>>>> theme updates
       ),
       body: Center(
         child: ShelvesGet(bookcaseId: bookcase.id!),
