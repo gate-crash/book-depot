@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 <<<<<<< HEAD
+<<<<<<< HEAD
   static Color gridBackground = Color.fromARGB(255, 255, 247, 222);
   // static Color gridBackground = Color.fromARGB(255, 180, 149, 54);
   static const Color navigationBar = Color.fromARGB(255, 182, 253, 255);
@@ -12,4 +13,9 @@ class AppColors {
   static Color gridBackground = Color.fromARGB(255, 255, 255, 251);
   static const Color navigationBar = Color.fromARGB(255, 228, 255, 249);
 >>>>>>> adding themes
+=======
+  static Color gridBackground = Color.fromARGB(255, 255, 247, 222);
+  // static Color gridBackground = Color.fromARGB(255, 180, 149, 54);
+  static const Color navigationBar = Color.fromARGB(255, 182, 253, 255);
+>>>>>>> updated themes
 }
