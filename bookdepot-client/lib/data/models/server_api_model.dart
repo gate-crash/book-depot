@@ -10,7 +10,6 @@ class ServerApiGet {
       return jsonDecode(response.body) as Map<String, dynamic>;
     } else {
       throw Exception('Failed to load data (${response.body})');
-      throw Exception('Failed to load data (${response.body})');
     }
   }
 }
