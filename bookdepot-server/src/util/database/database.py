@@ -195,7 +195,6 @@ class Database:
                                 FOREIGN KEY (shelf) REFERENCES {shelves} (id),
                                 FOREIGN KEY (author) REFERENCES {authors} (id),
                                 FOREIGN KEY (translator) REFERENCES {authors} (id)
-                                FOREIGN KEY (translator) REFERENCES {authors} (id),
                             );
                            """
                             .format(
@@ -226,7 +225,6 @@ class Database:
                             """.format(authors=self.authors_table)
             search_columns = ("book_id, title, series, genre, isbn, issn, description, notes, "
                               "author_first, author_last, translator_first, translator_last")
->>>>>>> adding support for translators and translation (#22)
 
             search_schema = ("""
                             CREATE VIRTUAL TABLE IF NOT EXISTS {book_search} USING fts5(
