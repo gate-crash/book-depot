@@ -1,17 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget.dart';
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import 'package:bookdepot_client/ui/books/widgets/books_widget.dart';
->>>>>>> fixed get books functionality. separated get books by shelf from get all books
-=======
->>>>>>> removing unused imports
-import 'package:bookdepot_client/ui/books/widgets/all_books_widget.dart';
-=======
-import 'package:bookdepot_client/ui/books/widgets/books_widget.dart';
->>>>>>> added book cover functionality. refactored books and all books widget into one
 import 'package:bookdepot_client/ui/authors/widgets/authors_widget.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
 
