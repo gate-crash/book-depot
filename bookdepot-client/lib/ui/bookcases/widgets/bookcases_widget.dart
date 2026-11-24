@@ -27,7 +27,6 @@ class _BookcasesGetState extends State<BookcasesGet> {
     _dataFuture = _serverApiService.serverDataGet('/bookcases', {});
   }
 
-
   @override
   Widget build(BuildContext context) {
     
@@ -38,7 +37,7 @@ class _BookcasesGetState extends State<BookcasesGet> {
                     context: context,
                     builder: (BuildContext modalContext) {
                       return Padding(padding: EdgeInsets.only(bottom: MediaQuery.of(modalContext).viewInsets.bottom),
-                      child: Container(   
+                      child: Container(
                         height: 200,
                         color: Colors.amber,
                         child: Center(
@@ -103,7 +102,7 @@ class _BookcasesGetState extends State<BookcasesGet> {
     });
           }
                 },
-                
+
                   child: const Icon(Icons.add)
                   ),
       body: FutureBuilder<Map<String, dynamic>>(
