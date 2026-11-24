@@ -46,6 +46,7 @@ class _BookcasesGetState extends State<BookcasesGet> {
     _dataFuture = _serverApiService.serverDataGet('/bookcases', {});
   }
 
+
   @override
   Widget build(BuildContext context) {
     
@@ -111,7 +112,6 @@ class _BookcasesGetState extends State<BookcasesGet> {
         ],
       ),
                         ),
-                      )
                       );
                     },
                   );
@@ -121,7 +121,7 @@ class _BookcasesGetState extends State<BookcasesGet> {
     });
           }
                 },
-
+                
                   child: const Icon(Icons.add)
                   ),
       body: FutureBuilder<Map<String, dynamic>>(
