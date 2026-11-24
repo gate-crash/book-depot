@@ -54,8 +54,6 @@ class Database:
             "id": "TEXT",
             "name": "TEXT",
             "thumbnail_filename": "TEXT",
-            "first_name": "TEXT",
-            "last_name": "TEXT",
             "deleted": "BOOLEAN",
         },
         "possessions": {
@@ -213,24 +211,18 @@ class Database:
             search_values = """
                                 {{row}}.id, {{row}}.title, {{row}}.series, {{row}}.genre,
                                 {{row}}.isbn, {{row}}.issn, {{row}}.description, {{row}}.notes,
-                                (SELECT name FROM {authors} WHERE id = {{row}}.author),
-                                (SELECT name FROM {authors} WHERE id = {{row}}.translator)
-                            """.format(authors=self.authors_table)
-            search_columns = ("book_id, title, series, genre, isbn, issn, description, notes, "
-                              "author_name, translator_name")
                                 (SELECT first_name FROM {authors} WHERE id = {{row}}.author),
                                 (SELECT last_name FROM {authors} WHERE id = {{row}}.author),
                                 (SELECT first_name FROM {authors} WHERE id = {{row}}.translator),
                                 (SELECT last_name FROM {authors} WHERE id = {{row}}.translator)
                             """.format(authors=self.authors_table)
             search_columns = ("book_id, title, series, genre, isbn, issn, description, notes, "
-                              "author_first, author_last, translator_first, translator_last")
+                              "author_name, translator_name")
 
             search_schema = ("""
                             CREATE VIRTUAL TABLE IF NOT EXISTS {book_search} USING fts5(
                                 book_id UNINDEXED,
                                 title, series, genre, isbn, issn, description, notes,
-                                author_name, translator_name,
                                 author_first, author_last, translator_first, translator_last,
                                 tokenize = 'unicode61 remove_diacritics 2'
                             );
