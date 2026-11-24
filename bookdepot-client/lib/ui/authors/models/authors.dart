@@ -1,7 +1,5 @@
 class Author {
   String? id;
-  String? firstName;
-  String? lastName;
   String? sortingMethod;
   String? genre;
   int? sequenceOrdinal;
@@ -18,8 +16,6 @@ class Author {
   Author({
     required this.id,
     this.sortingMethod,
-    this.firstName,
-    this.lastName,
     this.genre,
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -38,22 +34,7 @@ class Author {
       id: json['id'],
       sortingMethod: json['sorting_method'],
       sequenceOrdinal: json['sequence_ordinal'],
-      firstName: json['first_name'],
-      lastName: json['last_name'],
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-      name: '${json['first_name']}',
-=======
-      fullName: '${json['first_name']} ${json['last_name']}',
->>>>>>> author landing page added
-=======
-      name: '${json['first_name']} ${json['last_name']}',
->>>>>>> updating authors fullname to name
-=======
-     // name: '${json['first_name']} ${json['last_name']}',
-      name: '${json['first_name']}',
->>>>>>> added authors get api calls to books widget and book landing
+      name: '${json['name']}',
     );
   }
 
