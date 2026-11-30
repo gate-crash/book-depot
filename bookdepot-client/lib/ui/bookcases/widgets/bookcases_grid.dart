@@ -16,6 +16,7 @@ class BookcasesGrid extends StatelessWidget {
  final TextEditingController _bookcaseTitleInput = TextEditingController();
    @override
   Widget build(BuildContext context) {
+    final activeBookcases = bookcases.where((b) => b['deleted'] == 0).toList();
     if (bookcases.isEmpty) {
       return const Center(child: Text('No bookcases available'));
     }
@@ -29,7 +30,7 @@ class BookcasesGrid extends StatelessWidget {
           ),
           child: GridView.builder(
             padding: const EdgeInsets.symmetric(horizontal: 8.0), 
-            itemCount: bookcases.length,
+            itemCount: activeBookcases.length,
             gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
               maxCrossAxisExtent: 375.0,
               crossAxisSpacing: 5.0,
@@ -37,7 +38,7 @@ class BookcasesGrid extends StatelessWidget {
               mainAxisSpacing: 5.0,
             ),
             itemBuilder: (context, index) {
-              final bookcase = bookcases[index];
+              final bookcase = activeBookcases[index];
               
               return ClipRRect(
                 borderRadius: BorderRadiusGeometry.circular(12),
