@@ -68,85 +68,103 @@ class BookcasesGrid extends StatelessWidget {
                             children: <Widget>[
                               const Text('Update Bookcase'),
                               Column(
-              mainAxisSize: .min,
-              children: [              
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                  child: 
-                          Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          controller: _bookcaseTitleInput,
-                          decoration: const InputDecoration(
-                            hintText: 'Bookcase Title',
-                            border: OutlineInputBorder(),
-                            contentPadding: EdgeInsets.symmetric(horizontal: 16),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      IconButton.filled(
-                        icon: const Icon(Icons.add),
-                        onPressed: () async {
-                          final bookcaseName = _bookcaseTitleInput.text.trim();
-                          final api = ServerApiPost();
-                          final response1 = await api('/bookcase/update', {'id': bookcase['id'], 'case_name': bookcaseName});
-                          
-                          if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Updated "$bookcaseName" - successfully!')),
-                          );
-                        if (!context.mounted) return;
-                        Navigator.pop(context, true);
-                          _bookcaseTitleInput.clear();
-                        }
-                        },
-                      ),
-                    ],
+                                  mainAxisSize: .min,
+                                  children: [              
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                                      child: 
+                                              Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                                      child: Row(
+                                        children: [
+                                          Expanded(
+                                            child: TextField(
+                                              controller: _bookcaseTitleInput,
+                                              decoration: const InputDecoration(
+                                                hintText: 'Bookcase Title',
+                                                border: OutlineInputBorder(),
+                                                contentPadding: EdgeInsets.symmetric(horizontal: 16),
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 10),
+                                          IconButton.filled(
+                                            icon: const Icon(Icons.add),
+                                            onPressed: () async {
+                                              final bookcaseName = _bookcaseTitleInput.text.trim();
+                                              final api = ServerApiPost();
+                                              final response1 = await api('/bookcase/update', {'id': bookcase['id'], 'case_name': bookcaseName});
+                                              
+                                              if (context.mounted) {
+                                              ScaffoldMessenger.of(context).showSnackBar(
+                                                SnackBar(content: Text('Updated "$bookcaseName" - successfully!')),
+                                              );
+                                            if (!context.mounted) return;
+                                            Navigator.pop(context, true);
+                                              _bookcaseTitleInput.clear();
+                                            }
+                                            },
+                                          ),
+                                        ],
 
-                  ),
-                ),
-                )
-              ],
-                          ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  );
-                  
-                },
-                child: Container(
-                  color: AppColors.gridBackground,
-                  child: Padding(
-                    padding: const EdgeInsets.all(4.0),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Expanded(
-                          child: Image.asset(
-                            'assets/images/bookcase.png',
-                            fit: BoxFit.fill,
-                          ),
-                        ),
-                        Text(
-                            bookcase['case_name'] ??
-                                'Bookcase ${bookcase['sequence_ordinal'] ?? ''}',
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                    )
-                  )
-                )
-              );
-            },
-          )
-        )
-      );
-    }
-  }
+                                      ),
+                                    ),
+                                    ),
+                                    ElevatedButton(
+                                      style: ElevatedButton.styleFrom(backgroundColor:  Color.fromARGB(255, 255, 0, 0),),
+                                      child: const Text('Delete Bookcase',
+                                      selectionColor: Color.fromARGB(255, 255, 0, 0),),
+                                      onPressed: () async {
+                                              final api = ServerApiPost();
+                                              final response1 = await api('/bookcase/delete', {'id': bookcase['id']});
+                                              
+                                              if (context.mounted) {
+                                              ScaffoldMessenger.of(context).showSnackBar(
+                                                SnackBar(content: Text('Updated "$bookcase" - successfully!')),
+                                              );
+                                            if (!context.mounted) return;
+                                            Navigator.pop(context, true);
+                                              _bookcaseTitleInput.clear();
+                                            }
+                                            },
+                                    ),
+                                  ],
+                                              ),
+                                                ],
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      );
+                                      
+                                    },
+                                    child: Container(
+                                      color: AppColors.gridBackground,
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(4.0),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Expanded(
+                                              child: Image.asset(
+                                                'assets/images/bookcase.png',
+                                                fit: BoxFit.fill,
+                                              ),
+                                            ),
+                                            Text(
+                                                bookcase['case_name'] ??
+                                                    'Bookcase ${bookcase['sequence_ordinal'] ?? ''}',
+                                                textAlign: TextAlign.center,
+                                              ),
+                                            ],
+                                          ),
+                                        )
+                                      )
+                                    )
+                                  );
+                                },
+                              )
+                            )
+                          );
+                        }
+                      }
