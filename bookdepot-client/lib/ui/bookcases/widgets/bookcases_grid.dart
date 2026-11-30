@@ -1,16 +1,19 @@
 import 'dart:ui';
+import 'package:bookdepot_client/data/models/server_api_model.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcase_landing.dart';
 import 'package:bookdepot_client/ui/bookcases/models/bookcase.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
 
 class BookcasesGrid extends StatelessWidget {
-  const BookcasesGrid({
+  BookcasesGrid({
     super.key,
     required this.bookcases,
   });
 
   final List<dynamic> bookcases;
+
+ final TextEditingController _bookcaseTitleInput = TextEditingController();
    @override
   Widget build(BuildContext context) {
     if (bookcases.isEmpty) {
@@ -50,6 +53,72 @@ class BookcasesGrid extends StatelessWidget {
                       ),
                     ),
                   );
+                },
+                onLongPressStart: (LongPressStartDetails details) {
+                  showModalBottomSheet<void>(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return Container(
+                        height: 200,
+                        color: Colors.amber,
+                        child: Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              const Text('Update Bookcase'),
+                              Column(
+              mainAxisSize: .min,
+              children: [              
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: 
+                          Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: _bookcaseTitleInput,
+                          decoration: const InputDecoration(
+                            hintText: 'Bookcase Title',
+                            border: OutlineInputBorder(),
+                            contentPadding: EdgeInsets.symmetric(horizontal: 16),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      IconButton.filled(
+                        icon: const Icon(Icons.add),
+                        onPressed: () async {
+                          final bookcaseName = _bookcaseTitleInput.text.trim();
+                          final api = ServerApiPost();
+                          final response1 = await api('/bookcase/update', {'id': bookcase['id'], 'case_name': bookcaseName});
+                          
+                          if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Updated "$bookcaseName" - successfully!')),
+                          );
+                        if (!context.mounted) return;
+                        Navigator.pop(context, true);
+                          _bookcaseTitleInput.clear();
+                        }
+                        },
+                      ),
+                    ],
+
+                  ),
+                ),
+                )
+              ],
+                          ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                  
                 },
                 child: Container(
                   color: AppColors.gridBackground,
