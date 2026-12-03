@@ -87,7 +87,7 @@ class ShelvesGrid extends StatelessWidget {
                                           ),
                                           const SizedBox(width: 10),
                                           IconButton.filled(
-                                            icon: const Icon(Icons.add),
+                                            icon: const Icon(Icons.arrow_forward),
                                             onPressed: () async {
                                               final shelfName = _shelfTitleInput.text.trim();
                                               final api = ServerApiPost();
@@ -109,7 +109,8 @@ class ShelvesGrid extends StatelessWidget {
                                     ),
                                     ),
                                     ElevatedButton(
-                                      style: ElevatedButton.styleFrom(backgroundColor:  Color.fromARGB(255, 255, 0, 0),),
+                                      style: ElevatedButton.styleFrom(backgroundColor:  Color.fromARGB(255, 230, 49, 49),
+                                                                      foregroundColor: const Color.fromARGB(255, 0, 0, 0)),
                                       child: const Text('Delete Shelf',
                                       selectionColor: Color.fromARGB(255, 255, 0, 0),),
                                       onPressed: () async {
@@ -151,7 +152,7 @@ class ShelvesGrid extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
-                          shelf['title'] ??
+                          shelf['shelf_name'] ??
                               'Shelf ${shelf['sequence_ordinal'] ?? ''}',
                         ),
                       ),
