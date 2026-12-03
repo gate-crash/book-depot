@@ -1,19 +1,23 @@
 import 'dart:ui';
+import 'package:bookdepot_client/data/models/server_api_model.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/shelves/widgets/shelf_landing.dart';
 import 'package:bookdepot_client/ui/shelves/models/shelf.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
+import 'package:bookdepot_client/data/models/deleted_filter.dart';
 
 
 class ShelvesGrid extends StatelessWidget {
-  const ShelvesGrid({
+  ShelvesGrid({
     super.key,
     required this.shelves,
   });
 
   final List<dynamic> shelves;
+  final TextEditingController _shelfTitleInput = TextEditingController();
    @override
   Widget build(BuildContext context) {
+    final activeShelves = getActiveItems(shelves);
     if (shelves.isEmpty) {
       return const Center(child: Text('No Shelves on this bookcase'));
     }
@@ -23,7 +27,7 @@ class ShelvesGrid extends StatelessWidget {
           ),
           child: GridView.builder(
             padding: const EdgeInsets.symmetric(horizontal: 10.0), 
-            itemCount: shelves.length,
+            itemCount: activeShelves.length,
             gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
               maxCrossAxisExtent: 375.0,
               crossAxisSpacing: 5.0,
@@ -31,7 +35,7 @@ class ShelvesGrid extends StatelessWidget {
               mainAxisSpacing: 5.0,
             ),
             itemBuilder: (context, index) {
-              final shelf = shelves[index];
+              final shelf = activeShelves[index];
 
               return ClipRRect(
                 borderRadius: BorderRadiusGeometry.circular(12),
@@ -48,6 +52,90 @@ class ShelvesGrid extends StatelessWidget {
                     ),
                   );
                 },
+                onLongPressStart: (LongPressStartDetails details) {
+                  showModalBottomSheet<void>(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return Container(
+                        height: 200,
+                        color: Colors.amber,
+                        child: Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              const Text('Update Shelf'),
+                              Column(
+                                  mainAxisSize: .min,
+                                  children: [              
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                                      child: 
+                                              Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                                      child: Row(
+                                        children: [
+                                          Expanded(
+                                            child: TextField(
+                                              controller: _shelfTitleInput,
+                                              decoration: const InputDecoration(
+                                                hintText: 'Shelf Title',
+                                                border: OutlineInputBorder(),
+                                                contentPadding: EdgeInsets.symmetric(horizontal: 16),
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 10),
+                                          IconButton.filled(
+                                            icon: const Icon(Icons.add),
+                                            onPressed: () async {
+                                              final shelfName = _shelfTitleInput.text.trim();
+                                              final api = ServerApiPost();
+                                              final response1 = await api('/shelf/update', {'id': shelf['id'], 'shelf_name': shelfName});
+                                              
+                                              if (context.mounted) {
+                                              ScaffoldMessenger.of(context).showSnackBar(
+                                                SnackBar(content: Text('Updated "$shelfName" - successfully!')),
+                                              );
+                                            if (!context.mounted) return;
+                                            Navigator.pop(context, true);
+                                              _shelfTitleInput.clear();
+                                            }
+                                            },
+                                          ),
+                                        ],
+
+                                      ),
+                                    ),
+                                    ),
+                                    ElevatedButton(
+                                      style: ElevatedButton.styleFrom(backgroundColor:  Color.fromARGB(255, 255, 0, 0),),
+                                      child: const Text('Delete Shelf',
+                                      selectionColor: Color.fromARGB(255, 255, 0, 0),),
+                                      onPressed: () async {
+                                              final api = ServerApiPost();
+                                              final response1 = await api('/shelf/delete', {'id': shelf['id']});
+                                              
+                                              if (context.mounted) {
+                                              ScaffoldMessenger.of(context).showSnackBar(
+                                                SnackBar(content: Text('Updated Shelf successfully!')),
+                                              );
+                                            if (!context.mounted) return;
+                                            Navigator.pop(context, true);
+                                              _shelfTitleInput.clear();
+                                            }
+                                            },
+                                    ),
+                                  ],
+                                              ),
+                                                ],
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      );
+                                      
+                                    },
                 child: Container(
                   color: AppColors.gridBackground,
                   child: Column(
@@ -63,7 +151,7 @@ class ShelvesGrid extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
-                          shelf['id'] ??
+                          shelf['title'] ??
                               'Shelf ${shelf['sequence_ordinal'] ?? ''}',
                         ),
                       ),
