@@ -55,6 +55,7 @@ class Server:
         self.router.add_api_route("/shelf/update", self.update_shelf, methods=["POST"])
 
         self.router.add_api_route("/books", self.fetch_all_books, methods=["GET"])
+        self.router.add_api_route("/book", self.get_book_by_id, methods=["GET"])
         self.router.add_api_route("/book/add", self.add_book, methods=["POST"])
         self.router.add_api_route("/book/delete", self.delete_book, methods=["POST"])
         self.router.add_api_route("/books/find_by_title", self.find_book_by_title, methods=["POST"])
@@ -68,6 +69,7 @@ class Server:
 
         self.router.add_api_route("/author/add", self.add_author, methods=["POST"])
         self.router.add_api_route("/authors", self.fetch_authors, methods=["GET"])
+        self.router.add_api_route("/author", self.get_author_by_id, methods=["GET"])
         self.router.add_api_route("/author/delete", self.delete_author, methods=["POST"])
         self.router.add_api_route("/author/update", self.update_author, methods=["POST"])
 
@@ -93,6 +95,20 @@ class Server:
     async def fetch_all_books(self):
         books = repo.fetch_all_books()
         return {"books": books}
+
+    async def get_book_by_id(self, book: Annotated[list[str] | None, Query()] = None):
+        book_id = book[0]
+
+        book = repo.get_single_record_by_id(table='books', id=book_id)
+
+        return book
+
+    async def get_author_by_id(self, author: Annotated[list[str] | None, Query()] = None):
+        author_id = author[0]
+
+        author = repo.get_single_record_by_id(table='authors', id=author_id)
+
+        return author
 
     async def get_books_by_shelf(self, shelf: Annotated[list[str] | None, Query()] = None):
         print(shelf)
