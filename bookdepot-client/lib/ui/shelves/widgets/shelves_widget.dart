@@ -1,11 +1,13 @@
 import 'package:bookdepot_client/data/models/server_api_model.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/shelves/widgets/shelves_grid.dart';
+import 'package:bookdepot_client/ui/shelves/models/shelf.dart';
 
 class ShelvesGet extends StatefulWidget {
   const ShelvesGet({super.key, required this.bookcaseId});
 
   final String bookcaseId;
+  final shelf = Shelf;
 
   @override
   State<ShelvesGet> createState() {
@@ -74,13 +76,12 @@ class _ShelvesGetState extends State<ShelvesGet> {
               IconButton.filled(
                 icon: const Icon(Icons.add),
                 onPressed: () async {
-                  final caseName = _shelfNameInput.text.trim();
+                  final shelfName = _shelfNameInput.text.trim();
                   final api = ServerApiPost();
-                  await api('/shelf/add', {'bookcase': widget.bookcaseId,
-                  });
+                  await api('/shelf/add', {'bookcase': widget.bookcaseId, 'shelf_name': shelfName});
                   if (modalContext.mounted) {
                                   ScaffoldMessenger.of(modalContext).showSnackBar(
-                                    SnackBar(content: Text('Added "$caseName" - successfully!')),
+                                    SnackBar(content: Text('Added "$shelfName" - successfully!')),
                                   );
                                   _shelfNameInput.clear();
                                   // Passes `true` back to `wasAdded`

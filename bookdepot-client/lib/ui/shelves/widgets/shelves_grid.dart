@@ -12,7 +12,7 @@ class ShelvesGrid extends StatelessWidget {
     super.key,
     required this.shelves,
   });
-
+  final shelf = Shelf;
   final List<dynamic> shelves;
   final TextEditingController _shelfTitleInput = TextEditingController();
    @override
@@ -36,7 +36,6 @@ class ShelvesGrid extends StatelessWidget {
             ),
             itemBuilder: (context, index) {
               final shelf = activeShelves[index];
-
               return ClipRRect(
                 borderRadius: BorderRadiusGeometry.circular(12),
                 clipBehavior: Clip.antiAlias,
