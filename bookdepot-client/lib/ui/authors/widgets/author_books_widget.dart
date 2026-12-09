@@ -263,14 +263,15 @@ final ServerApiGet _serverApiService = ServerApiGet();
 >>>>>>>> added book cover functionality. refactored books and all books widget into one:bookdepot-client/lib/ui/books/widgets/filtered_books_widget.dart
 >>>>>>> added book cover functionality. refactored books and all books widget into one
                       ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
+                      SizedBox(height: 8),
+                  Chip(
+            backgroundColor: const Color.fromARGB(255, 192, 231, 233),
+            labelStyle: TextStyle(color: AppColors.childPageHeader),
+            label: Text(
                           book['title'],
                         ),
-                      ),
-<<<<<<< HEAD
-                      
+          ), 
+          SizedBox(height: 8),                        
                     ],
                   ),
                 )
