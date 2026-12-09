@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcase_landing.dart';
 import 'package:bookdepot_client/ui/bookcases/models/bookcase.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
+import 'package:bookdepot_client/data/models/deleted_filter.dart';
 
 class BookcasesGrid extends StatelessWidget {
   BookcasesGrid({
@@ -16,7 +17,7 @@ class BookcasesGrid extends StatelessWidget {
  final TextEditingController _bookcaseTitleInput = TextEditingController();
    @override
   Widget build(BuildContext context) {
-    final activeBookcases = bookcases.where((b) => b['deleted'] == 0).toList();
+    final activeBookcases = getActiveItems(bookcases);
     if (bookcases.isEmpty) {
       return const Center(child: Text('No bookcases available'));
     }
