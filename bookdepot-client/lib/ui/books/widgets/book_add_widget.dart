@@ -109,39 +109,7 @@ class _BookAddState extends State<BookAdd> {
 <<<<<<< HEAD
 <<<<<<< HEAD
           var bookOpenLibraryId = bookData['key']?.split('/').last;
-
-                  if (!context.mounted) return; 
-                  
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Scanned: $result'),
-<<<<<<< HEAD
-<<<<<<< HEAD
-                      duration: const Duration(seconds: 2), 
-=======
-                      duration: const Duration(seconds: 1), 
->>>>>>> major functionality added for book add. refactoring needed
-=======
-                      duration: const Duration(seconds: 2), 
->>>>>>> adding books and authors works now
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Looked up: $bookData'),
-<<<<<<< HEAD
-<<<<<<< HEAD
-                      duration: const Duration(seconds: 5), 
-=======
-                      duration: const Duration(seconds: 15), 
->>>>>>> major functionality added for book add. refactoring needed
-=======
-                      duration: const Duration(seconds: 5), 
->>>>>>> adding books and authors works now
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
+                 
                 }
                 },
                 label: Text('Scan Bar Code'),
@@ -209,8 +177,8 @@ class _BookAddState extends State<BookAdd> {
                   if (!context.mounted) return; 
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Looked up: $bookData'),
-                      duration: const Duration(seconds: 15), 
+                      content: Text('Looked up ISBN "${_isbnInput.text}" - successfully!'),
+                      duration: const Duration(seconds: 5), 
                       behavior: SnackBarBehavior.floating,
                     ),
                   );
