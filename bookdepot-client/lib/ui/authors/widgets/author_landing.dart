@@ -34,11 +34,12 @@ class AuthorLandingPage extends StatelessWidget {
           body: Column(
               mainAxisSize: .max,
               children: [
-                ListTile(
-                  leading: Icon(Icons.person_3_outlined),
-                  title: Text(author.name!,),
-                  subtitle: Text(authorId!),
-                ),
+                SizedBox(height: 8),
+          Chip(
+            backgroundColor: const Color.fromARGB(255, 192, 231, 233),
+            labelStyle: TextStyle(color: AppColors.childPageHeader),
+            label: Text('Books by ${author.name}', style: Theme.of(context).textTheme.labelLarge),
+          ), 
                 Expanded(child: FilteredBooksGet(endpoint: '/books', authorId: authorId, author: author),)
               ],
           )
