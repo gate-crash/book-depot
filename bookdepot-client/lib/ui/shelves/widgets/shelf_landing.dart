@@ -15,8 +15,8 @@ class ShelfLandingPage extends StatelessWidget {
   Widget build(BuildContext context) {
     // ignore: unused_local_variable
     String title;
-    if (shelf.caseName != null && shelf.caseName!.isNotEmpty) {
-      title = shelf.id!;
+    if (shelf.shelfName != null && shelf.shelfName!.isNotEmpty) {
+      title = shelf.shelfName!;
     } else {
       title = 'Shelf ${shelf.id ?? ''}';
     }
@@ -41,30 +41,19 @@ class ShelfLandingPage extends StatelessWidget {
         foregroundColor: AppColors.childPageHeader,
       ),
       // 3. Place the TabBarView in the body of the Scaffold
-      body: Center(
-<<<<<<< HEAD
-<<<<<<< HEAD
-        child: BooksGet(shelfId: shelf.id!),
-<<<<<<< HEAD
-  return Scaffold(
-      appBar: AppBar(title: Text(title)),
       body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-
-          Expanded(
-            child: BooksGet(shelfId: shelf.id!),
+          SizedBox(height: 8),
+          Chip(
+            backgroundColor: const Color.fromARGB(255, 192, 231, 233),
+            labelStyle: TextStyle(color: AppColors.childPageHeader),
+            label: Text('Books on Shelf - ${shelf.shelfName}', style: Theme.of(context).textTheme.labelLarge),
           ),
-        ],
-=======
->>>>>>> fixed get books functionality. separated get books by shelf from get all books
-=======
-        child: AllBooksGet(endpoint: '/shelf/get-books', payload: {"shelf": shelf.id}),
-=======
+          SizedBox(height: 8),
+          Expanded(
         child: BooksGet(endpoint: '/shelf/get-books', payload: {"shelf": shelf.id}),
->>>>>>> updated booksget
         
->>>>>>> added book cover functionality. refactored books and all books widget into one
       ),
     );
   }
