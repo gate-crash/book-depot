@@ -118,7 +118,7 @@ Navigator.pop(context, true);
                 }
                 },
                 label: Text('Update Book'),
-                icon: const Icon(Icons.edit),
+                icon: const Icon(Icons.update),
               ),
           SizedBox(height: 16),
           ConstrainedBox(
