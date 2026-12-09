@@ -153,11 +153,12 @@ class BookcasesGrid extends StatelessWidget {
                                                 fit: BoxFit.fill,
                                               ),
                                             ),
-                                            Text(
-                                                bookcase['case_name'] ??
-                                                    'Bookcase ${bookcase['sequence_ordinal'] ?? ''}',
-                                                textAlign: TextAlign.center,
-                                              ),
+                                            SizedBox(height: 8),
+                      Chip(
+                        backgroundColor: const Color.fromARGB(255, 239, 248, 249),
+                        labelStyle: TextStyle(color: AppColors.childPageHeader),
+                        label: Text(bookcase['case_name'] ?? 'Bookcase ${bookcase['sequence_ordinal'] ?? ''}', style: Theme.of(context).textTheme.labelLarge),
+                      ),
                                             ],
                                           ),
                                         )

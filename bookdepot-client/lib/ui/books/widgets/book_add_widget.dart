@@ -1,6 +1,7 @@
 // ignore_for_file: unused_local_variable
 
 import 'package:bookdepot_client/data/models/mobile_scanner.dart';
+import 'package:bookdepot_client/data/models/themes.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/data/models/server_api_model.dart';
 import 'package:bookdepot_client/ui/books/models/isbn_lookup_model.dart';
@@ -36,52 +37,31 @@ class _BookAddState extends State<BookAdd> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Add Book'),
-      ),
+      appBar: AppBar(leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () {
+                Navigator.pop(context); // Navigate back to the previous screen
+              },
+            ),
+            title: GestureDetector(
+              onTap: () {
+                // Pops all screens off the stack until it reaches the root screen
+                Navigator.popUntil(context, (route) => route.isFirst);
+              },
+              child: const Text('Book Depot'),
+            ),
+            centerTitle: true,
+            backgroundColor: AppColors.navigationBar,
+            foregroundColor: AppColors.childPageHeader,
+          ),
       body:Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: Row(
+        SizedBox(height: 16),
+        Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             spacing: 8,
             children: [
-              Expanded(
-                child: TextField(
-                  controller: _isbnInput,
-                  decoration: InputDecoration(
-                    hintText: 'Enter ISBN...',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15)
-                    ),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              FloatingActionButton.extended(
-                heroTag: 'lookup_isbn',
-                onPressed: () async {
-                final api = IsbnLookupModel();
-                final bookData = await api.serverDataGet(_isbnInput.text);
-                _bookNameInput.text = bookData['title'] ?? '';
-                _publishDate = bookData['publish_date'] ?? '';
-                _physicalFormat = bookData['physical_format'] ?? '';
-                _bookAuthorIdInput.text = bookData['authors'][0]['key'].split('/').last ?? '';
-                var bookOpenLibraryId = bookData['key']?.split('/').last;
-                  if (!context.mounted) return; 
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Looked up: $bookData'),
-                      duration: const Duration(seconds: 15), 
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
-                },
-                label: Text('Lookup ISBN'),
-                icon: const Icon(Icons.search_sharp),
-              ),
               FloatingActionButton.extended(
                 heroTag: 'scan_barcode',
                 onPressed: () async {
@@ -102,66 +82,17 @@ class _BookAddState extends State<BookAdd> {
           _physicalFormat = bookData['physical_format'] ?? '';
           _bookAuthorIdInput.text = bookData['authors'][0]['key'].split('/').last ?? '';
           var bookOpenLibraryId = bookData['key']?.split('/').last;
-
-                  if (!context.mounted) return; 
-                  
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Scanned: $result'),
-                      duration: const Duration(seconds: 2), 
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Looked up: $bookData'),
-                      duration: const Duration(seconds: 5), 
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
+                 
                 }
                 },
                 label: Text('Scan Bar Code'),
                 icon: const Icon(Icons.qr_code_scanner_outlined),
               ),
-            ],
 
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-          child: Row(
-            spacing: 8,
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _bookNameInput,
-                  decoration: InputDecoration(
-                    hintText: 'Book Title',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: TextField(
-                  controller: _bookAuthorIdInput,
-                  decoration: InputDecoration(
-                    hintText: 'Author ID',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              IconButton.filled(
-                icon: const Icon(Icons.add),
+              FloatingActionButton.extended(
+                heroTag: 'Add Book',
                 onPressed: () async {
-                  final bookName = _bookNameInput.text.trim();
+                final bookName = _bookNameInput.text.trim();
                   final bookAuthor = _bookAuthorIdInput.text.trim();
                   final api = ServerApiPost();
                   final isbn = _isbnInput.text.trim();
@@ -172,21 +103,92 @@ class _BookAddState extends State<BookAdd> {
                   final response2 = await api('/author/add', {'name': authorName, 'id': bookAuthor});
                   final bookThumbnailPath = 'https://covers.openlibrary.org/b/isbn/$isbn-M.jpg';
                   final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn, 'publish_date': _publishDate, 'format': _physicalFormat, 'thumbnail_filename': bookThumbnailPath, });
-
-                  if (context.mounted) {
+                  if (!context.mounted) return; 
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Added "$bookName" - successfully!')),
+                    SnackBar(
+                      content: Text('Added "$bookName" - successfully!'),
+                      duration: const Duration(seconds: 15), 
+                      behavior: SnackBarBehavior.floating,
+                    ),
                   );
-                  if (!mounted) return;
-Navigator.pop(context, true);
-                  _bookNameInput.clear();
-                }
+                },
+                label: Text('Add Book'),
+                icon: const Icon(Icons.add),
+              ),
+            ],
+
+          ),
+        SizedBox(height: 8),
+        ConstrainedBox(
+  constraints: const BoxConstraints(maxWidth: 375),
+        child: Row(
+            spacing: 8,
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: _isbnInput,
+                  decoration: InputDecoration(
+                    hintText: 'Enter ISBN...',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 16),
+                  ),
+                ),
+              ),
+              FloatingActionButton.small(
+                heroTag: 'lookup_isbn',
+                child: const Icon(Icons.search),
+                onPressed: () async {
+                final api = IsbnLookupModel();
+                final bookData = await api.serverDataGet(_isbnInput.text);
+                _bookNameInput.text = bookData['title'] ?? '';
+                _publishDate = bookData['publish_date'] ?? '';
+                _physicalFormat = bookData['physical_format'] ?? '';
+                _bookAuthorIdInput.text = bookData['authors'][0]['key'].split('/').last ?? '';
+                var bookOpenLibraryId = bookData['key']?.split('/').last;
+                  if (!context.mounted) return; 
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Looked up ISBN "${_isbnInput.text}" - successfully!'),
+                      duration: const Duration(seconds: 5), 
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
                 },
               ),
             ],
 
           ),
         ),
+        SizedBox(height: 16),
+        ConstrainedBox(
+  constraints: const BoxConstraints(maxWidth: 375),
+  child: TextField(
+                  controller: _bookNameInput,
+                  decoration: InputDecoration(
+                    hintText: 'Book Title',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 16),
+                  ),
+                ),
+        ),
+        SizedBox(height: 8),
+        ConstrainedBox(
+  constraints: const BoxConstraints(maxWidth: 375),
+  child: TextField(
+                  controller: _bookAuthorIdInput,
+                  decoration: InputDecoration(
+                    hintText: 'Author ID',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 16),
+                  ),
+                ),
+              ),
       ],
       )
     );
