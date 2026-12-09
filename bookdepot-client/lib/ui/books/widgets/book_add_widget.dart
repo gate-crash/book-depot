@@ -85,56 +85,6 @@ class _BookAddState extends State<BookAdd> {
           child: Row(
             spacing: 8,
             children: [
-              const SizedBox(width: 10),
-              FloatingActionButton.extended(
-                heroTag: 'lookup_isbn',
-<<<<<<< HEAD
-                onPressed: () async {
-                final api = IsbnLookupModel();
-                final bookData = await api.serverDataGet(_isbnInput.text);
-                _bookNameInput.text = bookData['title'] ?? '';
-                _publishDate = bookData['publish_date'] ?? '';
-                _physicalFormat = bookData['physical_format'] ?? '';
-                _bookAuthorIdInput.text = bookData['authors'][0]['key'].split('/').last ?? '';
-                var bookOpenLibraryId = bookData['key']?.split('/').last;
-                _isbn_13 = bookData['isbn_13'] ?? '';
-                _isbn_10 = bookData['isbn_10'] ?? '';
-                  if (!context.mounted) return; 
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Looked up: $bookData'),
-                      duration: const Duration(seconds: 15), 
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
-                },
-                label: Text('Lookup ISBN'),
-                icon: const Icon(Icons.search_sharp),
-              ),
-              FloatingActionButton.extended(
-                heroTag: 'scan_barcode',
-=======
->>>>>>> adding books and authors works now
-                onPressed: () async {
-                final api = IsbnLookupModel();
-                final bookData = await api.serverDataGet(_isbnInput.text);
-                _bookNameInput.text = bookData['title'] ?? '';
-                _publishDate = bookData['publish_date'] ?? '';
-                _physicalFormat = bookData['physical_format'] ?? '';
-                _bookAuthorIdInput.text = bookData['authors'][0]['key'].split('/').last ?? '';
-                var bookOpenLibraryId = bookData['key']?.split('/').last;
-                  if (!context.mounted) return; 
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Looked up: $bookData'),
-                      duration: const Duration(seconds: 15), 
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
-                },
-                label: Text('Lookup ISBN'),
-                icon: const Icon(Icons.search_sharp),
-              ),
               FloatingActionButton.extended(
                 heroTag: 'scan_barcode',
                 onPressed: () async {
@@ -222,7 +172,7 @@ class _BookAddState extends State<BookAdd> {
                   );
                 },
                 label: Text('Add Book'),
-                icon: const Icon(Icons.search_sharp),
+                icon: const Icon(Icons.add),
               ),
             ],
 
@@ -230,16 +180,45 @@ class _BookAddState extends State<BookAdd> {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          child: Row(
+            spacing: 8,
+            children: [
+              Expanded(
                 child: TextField(
                   controller: _isbnInput,
                   decoration: InputDecoration(
                     hintText: 'Enter ISBN...',
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15)
+                      borderRadius: BorderRadius.circular(15),
                     ),
                     contentPadding: EdgeInsets.symmetric(horizontal: 16),
                   ),
                 ),
+              ),
+              FloatingActionButton.small(
+                heroTag: 'lookup_isbn',
+                child: const Icon(Icons.search),
+                onPressed: () async {
+                final api = IsbnLookupModel();
+                final bookData = await api.serverDataGet(_isbnInput.text);
+                _bookNameInput.text = bookData['title'] ?? '';
+                _publishDate = bookData['publish_date'] ?? '';
+                _physicalFormat = bookData['physical_format'] ?? '';
+                _bookAuthorIdInput.text = bookData['authors'][0]['key'].split('/').last ?? '';
+                var bookOpenLibraryId = bookData['key']?.split('/').last;
+                  if (!context.mounted) return; 
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Looked up: $bookData'),
+                      duration: const Duration(seconds: 15), 
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+                },
+              ),
+            ],
+
+          ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
