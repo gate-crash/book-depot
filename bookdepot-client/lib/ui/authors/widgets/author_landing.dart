@@ -45,6 +45,7 @@ class AuthorLandingPage extends StatelessWidget {
             labelStyle: TextStyle(color: AppColors.childPageHeader),
             label: Text('Books by ${author.name}', style: Theme.of(context).textTheme.labelLarge),
           ), 
+          SizedBox(height: 8),
                 Expanded(child: FilteredBooksGet(endpoint: '/books', authorId: authorId, author: author),)
 >>>>>>> added authors get api calls to books widget and book landing
               ],
