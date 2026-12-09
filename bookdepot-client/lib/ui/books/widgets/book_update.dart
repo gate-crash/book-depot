@@ -97,49 +97,13 @@ class _BookUpdateState extends State<BookUpdatePage> {
                                   ),
                                 )
                 ),
-                
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: 
-                  Padding(
+          Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-          child: Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _bookNameInput,
-                  decoration: const InputDecoration(
-                    hintText: 'Book Title',
-                    border: OutlineInputBorder(),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: TextField(
-                  controller: _bookAuthorInput,
-                  decoration: const InputDecoration(
-                    hintText: 'Author ID...',
-                    border: OutlineInputBorder(),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: TextField(
-                  controller: _bookFormatInput,
-                  decoration: const InputDecoration(
-                    hintText: 'Physical Format',
-                    border: OutlineInputBorder(),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              IconButton.filled(
-                icon: const Icon(Icons.add),
+          child:
+              FloatingActionButton.extended(
+                heroTag: 'Update Book',
                 onPressed: () async {
-                  final bookName = _bookNameInput.text.trim();
+                final bookName = _bookNameInput.text.trim();
                   final bookAuthor = _bookAuthorInput.text.trim();
                   final bookPhysicalFormat = _bookFormatInput.text.trim();
                   final api = ServerApiPost();
@@ -155,13 +119,44 @@ Navigator.pop(context, true);
                   _bookFormatInput.clear();
                 }
                 },
+                label: Text('Update Book'),
+                icon: const Icon(Icons.edit),
               ),
-            ],
-
           ),
-        ),
-        )
-      ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          child: TextField(
+            controller: _bookNameInput,
+            decoration: const InputDecoration(
+              hintText: 'Book Title',
+              border: OutlineInputBorder(),
+              contentPadding: EdgeInsets.symmetric(horizontal: 16),
+            ),
+          ),
+      ),
+       Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          child: TextField(
+            controller: _bookAuthorInput,
+            decoration: const InputDecoration(
+              hintText: 'Author ID...',
+              border: OutlineInputBorder(),
+              contentPadding: EdgeInsets.symmetric(horizontal: 16),
+            ),
+          ),
+      ),
+      Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          child: TextField(
+            controller: _bookFormatInput,
+            decoration: const InputDecoration(
+              hintText: 'Physical Format',
+              border: OutlineInputBorder(),
+              contentPadding: EdgeInsets.symmetric(horizontal: 16),
+            ),
+          ),
+      ),
+              ]
                   ),
                 );
       }
