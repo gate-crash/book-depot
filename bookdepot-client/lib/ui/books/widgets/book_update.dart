@@ -123,7 +123,9 @@ Navigator.pop(context, true);
                 icon: const Icon(Icons.edit),
               ),
           ),
-          Padding(
+          ConstrainedBox(
+  constraints: const BoxConstraints(maxWidth: 375),
+  child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
           child: TextField(
             controller: _bookNameInput,
@@ -134,7 +136,10 @@ Navigator.pop(context, true);
             ),
           ),
       ),
-       Padding(
+          ),
+          ConstrainedBox(
+  constraints: const BoxConstraints(maxWidth: 375),
+  child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
           child: TextField(
             controller: _bookAuthorInput,
@@ -145,7 +150,10 @@ Navigator.pop(context, true);
             ),
           ),
       ),
-      Padding(
+          ),
+      ConstrainedBox(
+  constraints: const BoxConstraints(maxWidth: 375),
+  child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
           child: TextField(
             controller: _bookFormatInput,
@@ -155,6 +163,7 @@ Navigator.pop(context, true);
               contentPadding: EdgeInsets.symmetric(horizontal: 16),
             ),
           ),
+      ),
       ),
               ]
                   ),

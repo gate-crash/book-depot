@@ -1,6 +1,7 @@
 // ignore_for_file: unused_local_variable
 
 import 'package:bookdepot_client/data/models/mobile_scanner.dart';
+import 'package:bookdepot_client/data/models/themes.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/data/models/server_api_model.dart';
 <<<<<<< HEAD
@@ -67,11 +68,25 @@ class _BookAddState extends State<BookAdd> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Add Book'),
-      ),
+      appBar: AppBar(leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () {
+                Navigator.pop(context); // Navigate back to the previous screen
+              },
+            ),
+            title: GestureDetector(
+              onTap: () {
+                // Pops all screens off the stack until it reaches the root screen
+                Navigator.popUntil(context, (route) => route.isFirst);
+              },
+              child: const Text('Book Depot'),
+            ),
+            centerTitle: true,
+            backgroundColor: AppColors.navigationBar,
+            foregroundColor: AppColors.childPageHeader,
+          ),
       body:Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
         const Padding(
           padding: EdgeInsets.all(16.0),
@@ -83,6 +98,7 @@ class _BookAddState extends State<BookAdd> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             spacing: 8,
             children: [
               FloatingActionButton.extended(
@@ -146,7 +162,9 @@ class _BookAddState extends State<BookAdd> {
 
           ),
         ),
-        Padding(
+        ConstrainedBox(
+  constraints: const BoxConstraints(maxWidth: 375),
+        child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
           child: Row(
             spacing: 8,
@@ -188,7 +206,10 @@ class _BookAddState extends State<BookAdd> {
 
           ),
         ),
-        Padding(
+        ),
+        ConstrainedBox(
+  constraints: const BoxConstraints(maxWidth: 375),
+  child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
                 child: TextField(
                   controller: _bookNameInput,
@@ -201,7 +222,10 @@ class _BookAddState extends State<BookAdd> {
                   ),
                 ),
         ),
-        Padding(
+        ),
+        ConstrainedBox(
+  constraints: const BoxConstraints(maxWidth: 375),
+  child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
                 child: TextField(
                   controller: _bookAuthorIdInput,
@@ -214,35 +238,6 @@ class _BookAddState extends State<BookAdd> {
                   ),
                 ),
               ),
-              const SizedBox(width: 10),
-              IconButton.filled(
-                icon: const Icon(Icons.add),
-                onPressed: () async {
-                  final bookName = _bookNameInput.text.trim();
-                  final bookAuthor = _bookAuthorIdInput.text.trim();
-                  final api = ServerApiPost();
-                  final isbn = _isbnInput.text.trim();
-                  final authorApi = AuthorLookupModel();
-                  final authorData = await authorApi.serverDataGet(bookAuthor);
-                  final bookOpenLibraryId = _bookOpenLibraryId;
-                  final authorName = authorData['name'] ?? '';
-                  final response2 = await api('/author/add', {'name': authorName, 'id': bookAuthor});
-                  final bookThumbnailPath = 'https://covers.openlibrary.org/b/isbn/$isbn-M.jpg';
-                  final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn, 'publish_date': _publishDate, 'format': _physicalFormat, 'thumbnail_filename': bookThumbnailPath, });
-
-                  if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Added "$bookName" - successfully!')),
-                  );
-                  if (!mounted) return;
-Navigator.pop(context, true);
-                  _bookNameInput.clear();
-                }
-                },
-              ),
-            ],
-
-          ),
         ),
       ],
       )
