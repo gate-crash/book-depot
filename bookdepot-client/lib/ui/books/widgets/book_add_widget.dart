@@ -88,16 +88,8 @@ class _BookAddState extends State<BookAdd> {
       body:Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Padding(
-          padding: EdgeInsets.all(16.0),
-          child: Text(
-            'Add a new book',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-          child: Row(
+        SizedBox(height: 16),
+        Row(
             mainAxisAlignment: MainAxisAlignment.center,
             spacing: 8,
             children: [
@@ -161,12 +153,10 @@ class _BookAddState extends State<BookAdd> {
             ],
 
           ),
-        ),
+        SizedBox(height: 8),
         ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 375),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-          child: Row(
+        child: Row(
             spacing: 8,
             children: [
               Expanded(
@@ -206,12 +196,10 @@ class _BookAddState extends State<BookAdd> {
 
           ),
         ),
-        ),
+        SizedBox(height: 16),
         ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 375),
-  child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                child: TextField(
+  child: TextField(
                   controller: _bookNameInput,
                   decoration: InputDecoration(
                     hintText: 'Book Title',
@@ -222,12 +210,10 @@ class _BookAddState extends State<BookAdd> {
                   ),
                 ),
         ),
-        ),
+        SizedBox(height: 8),
         ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 375),
-  child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                child: TextField(
+  child: TextField(
                   controller: _bookAuthorIdInput,
                   decoration: InputDecoration(
                     hintText: 'Author ID',
@@ -238,7 +224,6 @@ class _BookAddState extends State<BookAdd> {
                   ),
                 ),
               ),
-        ),
       ],
       )
     );

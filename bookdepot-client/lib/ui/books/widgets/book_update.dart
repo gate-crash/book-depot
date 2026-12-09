@@ -97,9 +97,7 @@ class _BookUpdateState extends State<BookUpdatePage> {
                                   ),
                                 )
                 ),
-          Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-          child:
+              SizedBox(height: 16),
               FloatingActionButton.extended(
                 heroTag: 'Update Book',
                 onPressed: () async {
@@ -122,48 +120,59 @@ Navigator.pop(context, true);
                 label: Text('Update Book'),
                 icon: const Icon(Icons.edit),
               ),
-          ),
+          SizedBox(height: 16),
           ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 375),
-  child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-          child: TextField(
+  child: TextField(
             controller: _bookNameInput,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               hintText: 'Book Title',
-              border: OutlineInputBorder(),
+              border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
               contentPadding: EdgeInsets.symmetric(horizontal: 16),
+              suffixIcon: IconButton(
+          icon: const Icon(Icons.clear),
+          onPressed: _bookNameInput.clear,
+        ),
             ),
           ),
-      ),
           ),
+          SizedBox(height: 8),
           ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 375),
-  child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-          child: TextField(
+  child: TextField(
             controller: _bookAuthorInput,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               hintText: 'Author ID...',
-              border: OutlineInputBorder(),
+              border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
               contentPadding: EdgeInsets.symmetric(horizontal: 16),
+              suffixIcon: IconButton(
+          icon: const Icon(Icons.clear),
+          onPressed: _bookAuthorInput.clear,
+        ),
             ),
           ),
-      ),
           ),
+          SizedBox(height: 8),
       ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 375),
-  child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-          child: TextField(
+  child: TextField(
             controller: _bookFormatInput,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               hintText: 'Physical Format',
-              border: OutlineInputBorder(),
+              border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
               contentPadding: EdgeInsets.symmetric(horizontal: 16),
+              suffixIcon: IconButton(
+          icon: const Icon(Icons.clear),
+          onPressed: _bookFormatInput.clear,
+        ),
             ),
           ),
-      ),
       ),
               ]
                   ),
