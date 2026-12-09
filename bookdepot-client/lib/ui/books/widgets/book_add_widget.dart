@@ -67,23 +67,7 @@ class _BookAddState extends State<BookAdd> {
           _physicalFormat = bookData['physical_format'] ?? '';
           _bookAuthorIdInput.text = bookData['authors'][0]['key'].split('/').last ?? '';
           var bookOpenLibraryId = bookData['key']?.split('/').last;
-
-                  if (!context.mounted) return; 
-                  
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Scanned: $result'),
-                      duration: const Duration(seconds: 2), 
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Looked up: $bookData'),
-                      duration: const Duration(seconds: 5), 
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
+                 
                 }
                 },
                 label: Text('Scan Bar Code'),
@@ -151,8 +135,8 @@ class _BookAddState extends State<BookAdd> {
                   if (!context.mounted) return; 
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Looked up: $bookData'),
-                      duration: const Duration(seconds: 15), 
+                      content: Text('Looked up ISBN "${_isbnInput.text}" - successfully!'),
+                      duration: const Duration(seconds: 5), 
                       behavior: SnackBarBehavior.floating,
                     ),
                   );

@@ -110,7 +110,7 @@ class _BookUpdateState extends State<BookUpdatePage> {
                   final response1 = await api('/book/update', {'id': book.id, 'title': bookName, 'author': book.author, 'format': bookPhysicalFormat});
                   if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Added "$bookName" - successfully!')),
+                    SnackBar(content: Text('Updated "$bookName" - successfully!')),
                   );
                   if (!mounted) return;
 Navigator.pop(context, true);
