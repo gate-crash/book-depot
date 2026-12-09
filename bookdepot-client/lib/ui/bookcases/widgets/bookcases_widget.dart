@@ -38,7 +38,7 @@ class _BookcasesGetState extends State<BookcasesGet> {
                     context: context,
                     builder: (BuildContext modalContext) {
                       return Padding(padding: EdgeInsets.only(bottom: MediaQuery.of(modalContext).viewInsets.bottom),
-                      child: Container(   
+                      child: Container(
                         height: 200,
                         color: Colors.amber,
                         child: Center(
@@ -93,7 +93,6 @@ class _BookcasesGetState extends State<BookcasesGet> {
         ],
       ),
                         ),
-                      )
                       );
                     },
                   );
