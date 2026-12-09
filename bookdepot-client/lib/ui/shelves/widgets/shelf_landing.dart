@@ -12,8 +12,8 @@ class ShelfLandingPage extends StatelessWidget {
   Widget build(BuildContext context) {
     // ignore: unused_local_variable
     String title;
-    if (shelf.caseName != null && shelf.caseName!.isNotEmpty) {
-      title = shelf.id!;
+    if (shelf.shelfName != null && shelf.shelfName!.isNotEmpty) {
+      title = shelf.shelfName!;
     } else {
       title = 'Shelf ${shelf.id ?? ''}';
     }
@@ -38,9 +38,20 @@ class ShelfLandingPage extends StatelessWidget {
         foregroundColor: AppColors.childPageHeader,
       ),
       // 3. Place the TabBarView in the body of the Scaffold
-      body: Center(
+      body: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(height: 8),
+          Chip(
+            backgroundColor: const Color.fromARGB(255, 192, 231, 233),
+            labelStyle: TextStyle(color: AppColors.childPageHeader),
+            label: Text('Books on Shelf - ${shelf.shelfName}', style: Theme.of(context).textTheme.labelLarge),
+          ),
+          SizedBox(height: 8),
+          Expanded(
         child: BooksGet(endpoint: '/shelf/get-books', payload: {"shelf": shelf.id}),
-        
+      ),
+        ],
       ),
     );
   }
