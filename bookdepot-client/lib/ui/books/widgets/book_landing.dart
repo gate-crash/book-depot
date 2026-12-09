@@ -74,9 +74,10 @@ class BookLandingPage extends StatelessWidget {
                                   ),
                                 )
                 ),
-                ActionChip(
-          avatar: Icon(Icons.edit),
+                SizedBox(height: 16),
+                FloatingActionButton.extended(
           label: const Text('Edit Book Details'),
+          icon: const Icon(Icons.edit),
           onPressed: () {
             Navigator.push(
                 context,
