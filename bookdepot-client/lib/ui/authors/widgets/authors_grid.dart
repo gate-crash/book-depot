@@ -90,46 +90,36 @@ class AuthorsGrid extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  CachedNetworkImage(
-                    imageUrl: authorThumbnailPath,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    fit: BoxFit.cover,
-=======
-                    fit: BoxFit.contain,
->>>>>>> all grids moved to separate stateless widgets
-=======
-                    fit: BoxFit.fill,
->>>>>>> fixing formatting and removing unused imports
-=======
-                    fit: BoxFit.cover,
->>>>>>> adding themes
-                    width: double.infinity,
-                    placeholder: (context, url) => const Center(
-                      child: CircularProgressIndicator(),
+                  SizedBox(height: 8),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxHeight: 500,
+                      minHeight: 400,
                     ),
-                    errorWidget: (context, url, error) => Image.asset(
-                      'assets/images/bookcase.png',
-                      fit: BoxFit.fill,
+                    child: CachedNetworkImage(
+                      imageUrl: authorThumbnailPath,
+                      fit: BoxFit.cover,
                       width: double.infinity,
+                      placeholder: (context, url) => const Center(
+                        child: CircularProgressIndicator(),
+                      ),
+                      errorWidget: (context, url, error) => Image.asset(
+                        'assets/images/bookcase.png',
+                        fit: BoxFit.fill,
+                        width: double.infinity,
+                      ),
                     ),
                   ),
-                  Padding(
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    padding: const EdgeInsets.all(12.0),
-=======
-                    padding: const EdgeInsets.all(8.0),
->>>>>>> all grids moved to separate stateless widgets
-=======
-                    padding: const EdgeInsets.all(12.0),
->>>>>>> fixing formatting and removing unused imports
-                    child: Text(
+                  const Spacer(),
+                  Chip(
+            backgroundColor: const Color.fromARGB(255, 192, 231, 233),
+            labelStyle: TextStyle(color: AppColors.childPageHeader),
+            label: Text(
                       name,
                       textAlign: TextAlign.center,
-                    ),
                   ),
+          ), 
+          SizedBox(height: 8),    
                 ],
               ),
             ),
