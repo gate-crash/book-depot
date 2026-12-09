@@ -81,22 +81,10 @@ class _BookAddState extends State<BookAdd> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
           child: Row(
             spacing: 8,
             children: [
-              Expanded(
-                child: TextField(
-                  controller: _isbnInput,
-                  decoration: InputDecoration(
-                    hintText: 'Enter ISBN...',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15)
-                    ),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16),
-                  ),
-                ),
-              ),
               const SizedBox(width: 10),
               FloatingActionButton.extended(
                 heroTag: 'lookup_isbn',
@@ -209,16 +197,52 @@ class _BookAddState extends State<BookAdd> {
                 label: Text('Scan Bar Code'),
                 icon: const Icon(Icons.qr_code_scanner_outlined),
               ),
+
+              FloatingActionButton.extended(
+                heroTag: 'Add Book',
+                onPressed: () async {
+                final bookName = _bookNameInput.text.trim();
+                  final bookAuthor = _bookAuthorIdInput.text.trim();
+                  final api = ServerApiPost();
+                  final isbn = _isbnInput.text.trim();
+                  final authorApi = AuthorLookupModel();
+                  final authorData = await authorApi.serverDataGet(bookAuthor);
+                  final bookOpenLibraryId = _bookOpenLibraryId;
+                  final authorName = authorData['name'] ?? '';
+                  final response2 = await api('/author/add', {'name': authorName, 'id': bookAuthor});
+                  final bookThumbnailPath = 'https://covers.openlibrary.org/b/isbn/$isbn-M.jpg';
+                  final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn, 'publish_date': _publishDate, 'format': _physicalFormat, 'thumbnail_filename': bookThumbnailPath, });
+                  if (!context.mounted) return; 
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Added "$bookName" - successfully!'),
+                      duration: const Duration(seconds: 15), 
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+                },
+                label: Text('Add Book'),
+                icon: const Icon(Icons.search_sharp),
+              ),
             ],
 
           ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-          child: Row(
-            spacing: 8,
-            children: [
-              Expanded(
+                child: TextField(
+                  controller: _isbnInput,
+                  decoration: InputDecoration(
+                    hintText: 'Enter ISBN...',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15)
+                    ),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 16),
+                  ),
+                ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
                 child: TextField(
                   controller: _bookNameInput,
                   decoration: InputDecoration(
@@ -229,8 +253,9 @@ class _BookAddState extends State<BookAdd> {
                     contentPadding: EdgeInsets.symmetric(horizontal: 16),
                   ),
                 ),
-              ),
-              Expanded(
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
                 child: TextField(
                   controller: _bookAuthorIdInput,
                   decoration: InputDecoration(
@@ -249,37 +274,6 @@ class _BookAddState extends State<BookAdd> {
                   final bookName = _bookNameInput.text.trim();
                   final bookAuthor = _bookAuthorIdInput.text.trim();
                   final api = ServerApiPost();
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                  final isbn = _isbnInput.text.trim();
-                  final authorApi = AuthorLookupModel();
-                  final authorData = await authorApi.serverDataGet(bookAuthor);
-                  final bookOpenLibraryId = _bookOpenLibraryId;
-                  final authorName = authorData['name'] ?? '';
-                  final response2 = await api('/author/add', {'first_name': authorName, 'id': bookAuthor});
-                  final bookThumbnailPath = 'https://covers.openlibrary.org/b/isbn/$isbn-M.jpg';
-                  final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn, 'publish_date': _publishDate, 'format': _physicalFormat, 'thumbnail_filename': bookThumbnailPath, });
-=======
-                  // ignore: unused_local_variable
-                  final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn, 'publish_date': _publishDate, 'format': _physicalFormat});
->>>>>>> major functionality added for book add. refactoring needed
-=======
-                  final isbn_13 = _isbn_13;
-                  final isbn_10 = _isbn_10;
-                  final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn_13, 'publish_date': _publishDate, 'format': _physicalFormat});
-                  final author_api = AuthorLookupModel();
-                  final authorData = await author_api.serverDataGet(bookAuthor);
-<<<<<<< HEAD
-                  final authorFirstName = authorData['name'] ?? '';
-                  final authorLastName = authorData['name'] ?? '';
-                  final response2 = await api('/author/add', {'first_name': authorFirstName, 'last_name': authorLastName, 'id': bookAuthor});
->>>>>>> adding books and authors works now
-=======
-                  final authorName = authorData['name'] ?? '';
-                  final response2 = await api('/author/add', {'first_name': authorName, 'id': bookAuthor});
->>>>>>> adding author cover functionality. changing author fullname logic to only use firstname righ tnow.
-=======
                   final isbn = _isbnInput.text.trim();
                   final authorApi = AuthorLookupModel();
                   final authorData = await authorApi.serverDataGet(bookAuthor);
@@ -289,7 +283,6 @@ class _BookAddState extends State<BookAdd> {
                   final bookThumbnailPath = 'https://covers.openlibrary.org/b/isbn/$isbn-M.jpg';
                   final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn, 'publish_date': _publishDate, 'format': _physicalFormat, 'thumbnail_filename': bookThumbnailPath, });
 
->>>>>>> added book cover functionality. refactored books and all books widget into one
                   if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('Added "$bookName" - successfully!')),
