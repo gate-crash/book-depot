@@ -56,15 +56,13 @@ class AuthorsGrid extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SizedBox(height: 8),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxHeight: 500,
-                      minHeight: 400,
-                    ),
-                    child: CachedNetworkImage(
+                  Container(
+                    height: 250,
+                    width: double.infinity,
+                    child:
+                  CachedNetworkImage(
                       imageUrl: authorThumbnailPath,
-                      fit: BoxFit.cover,
+                      fit: BoxFit.contain,
                       width: double.infinity,
                       placeholder: (context, url) => const Center(
                         child: CircularProgressIndicator(),
