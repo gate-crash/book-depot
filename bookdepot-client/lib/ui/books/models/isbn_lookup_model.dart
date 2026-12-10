@@ -10,6 +10,10 @@ class IsbnLookupModel {
     var response = await http.get(url);
     if (response.statusCode == 200) {
       return jsonDecode(response.body) as Map<String, dynamic>;
+    } 
+
+    else if (response.statusCode == 404) {
+      throw Exception('Book not found for ISBN: $isbn');
     } else {
       throw Exception('Failed to load data (${response.body})');
     }

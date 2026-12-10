@@ -1,5 +1,7 @@
 // ignore_for_file: unused_local_variable
 
+import 'dart:async';
+
 import 'package:bookdepot_client/data/models/mobile_scanner.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +27,7 @@ class _BookAddState extends State<BookAdd> {
   String _publishDate = '';
   String _physicalFormat = '';
   final String _bookOpenLibraryId = '';
-  
+  bool _isLoading = false;
   @override
   void dispose() {
     _bookNameInput.dispose();
@@ -76,7 +78,8 @@ class _BookAddState extends State<BookAdd> {
           if (!context.mounted) return; 
           _isbnInput.text= result;
           final api = IsbnLookupModel();
-          final bookData = await api.serverDataGet(result);
+          final bookData = await api .serverDataGet(result)
+                                     .timeout(const Duration(seconds: 5));
           _bookNameInput.text = bookData['title'] ?? '';
           _publishDate = bookData['publish_date'] ?? '';
           _physicalFormat = bookData['physical_format'] ?? '';
@@ -137,26 +140,57 @@ class _BookAddState extends State<BookAdd> {
                 ),
               ),
               FloatingActionButton.small(
-                heroTag: 'lookup_isbn',
-                child: const Icon(Icons.search),
-                onPressed: () async {
-                final api = IsbnLookupModel();
-                final bookData = await api.serverDataGet(_isbnInput.text);
-                _bookNameInput.text = bookData['title'] ?? '';
-                _publishDate = bookData['publish_date'] ?? '';
-                _physicalFormat = bookData['physical_format'] ?? '';
-                _bookAuthorIdInput.text = bookData['authors'][0]['key'].split('/').last ?? '';
-                var bookOpenLibraryId = bookData['key']?.split('/').last;
-                  if (!context.mounted) return; 
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Looked up ISBN "${_isbnInput.text}" - successfully!'),
-                      duration: const Duration(seconds: 5), 
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
-                },
-              ),
+  heroTag: 'lookup_isbn',
+  onPressed: _isLoading
+      ? null
+      : () async {
+          setState(() => _isLoading = true);
+
+          try {
+            final api = IsbnLookupModel();
+            final bookData = await api
+                .serverDataGet(_isbnInput.text)
+                .timeout(const Duration(seconds: 5));
+
+            if (!context.mounted) return;
+
+            setState(() {
+              _bookNameInput.text = bookData['title'] ?? '';
+              _publishDate = bookData['publish_date'] ?? '';
+              _physicalFormat = bookData['physical_format'] ?? '';
+              _bookAuthorIdInput.text =
+                  bookData['authors']?[0]?['key']?.split('/').last ?? '';
+            });
+          } on TimeoutException {
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Book not found. Please check the ISBN and try again.')),
+              );
+            }
+          } 
+          on Exception catch (e) {
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text('$e')),
+              );
+            }
+          }
+          finally {
+            if (context.mounted) {
+              setState(() => _isLoading = false);
+            }
+          }
+        },
+  child: _isLoading
+      ? const SizedBox(
+          width: 18,
+          height: 18,
+          child: CircularProgressIndicator(
+            strokeWidth: 2,
+          ),
+        )
+      : const Icon(Icons.search),
+)
             ],
 
           ),
