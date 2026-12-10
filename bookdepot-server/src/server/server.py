@@ -44,11 +44,13 @@ class Server:
         self.router.add_api_route("/get-message", self.read_root, methods=["GET"])
 
         self.router.add_api_route("/bookcases", self.fetch_bookcases, methods=["GET"])
+        self.router.add_api_route("/bookcase", self.get_bookcase_by_id, methods=["GET"])
         self.router.add_api_route("/bookcase/add", self.add_bookcase, methods=["POST"])
         self.router.add_api_route('/bookcase/delete', self.delete_bookcase, methods=["POST"])
         self.router.add_api_route("/bookcase/update", self.update_bookcase, methods=["POST"])
 
         self.router.add_api_route("/shelves", self.fetch_shelves, methods=["GET"])
+        self.router.add_api_route("/shelf", self.get_shelf_by_id, methods=["GET"])
         self.router.add_api_route("/shelf/add", self.add_shelf, methods=["POST"])
         self.router.add_api_route("/shelf/get-books", self.get_books_by_shelf, methods=["GET"])
         self.router.add_api_route("/shelf/delete", self.delete_shelf, methods=["POST"])
@@ -64,6 +66,7 @@ class Server:
 
         self.router.add_api_route("/loan/add", self.create_possession, methods=["POST"])
         self.router.add_api_route("/loans", self.fetch_possessions, methods=["GET"])
+        self.router.add_api_route("/loan", self.get_loan_by_id, methods=["GET"])
         self.router.add_api_route("/loan/delete", self.delete_possession, methods=["POST"])
         self.router.add_api_route("/loan/update", self.update_possession, methods=["POST"])
 
@@ -96,22 +99,42 @@ class Server:
         books = repo.fetch_all_books()
         return {"books": books}
 
-    async def get_book_by_id(self, book: Annotated[list[str] | None, Query()] = None):
-        book_id = book[0]
+    async def get_book_by_id(self, id: Annotated[list[str] | None, Query()] = None):
+        book_id = id[0]
 
         book = repo.get_single_record_by_id(table='books', id=book_id)
 
         return book
 
-    async def get_author_by_id(self, author: Annotated[list[str] | None, Query()] = None):
-        author_id = author[0]
+    async def get_bookcase_by_id(self, id: Annotated[list[str] | None, Query()] = None):
+        bookcase_id = id[0]
+
+        bookcase = repo.get_single_record_by_id(table='bookcases', id=bookcase_id)
+
+        return bookcase
+
+    async def get_shelf_by_id(self, id: Annotated[list[str] | None, Query()] = None):
+        shelf_id = id[0]
+
+        shelf = repo.get_single_record_by_id(table='shelves', id=shelf_id)
+
+        return shelf
+
+    async def get_author_by_id(self, id: Annotated[list[str] | None, Query()] = None):
+        author_id = id[0]
 
         author = repo.get_single_record_by_id(table='authors', id=author_id)
 
         return author
 
+    async def get_loan_by_id(self, id: Annotated[list[str] | None, Query()] = None):
+        loan_id = id[0]
+
+        loan = repo.get_single_record_by_id(table='possessions', id=loan_id)
+
+        return loan
+
     async def get_books_by_shelf(self, shelf: Annotated[list[str] | None, Query()] = None):
-        print(shelf)
         shelf = shelf[0]
 
         books = repo.fetch_books_by_shelf(shelf)

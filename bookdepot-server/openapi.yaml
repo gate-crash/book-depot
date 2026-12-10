@@ -39,6 +39,25 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/Bookcase'
+  /bookcase:
+    get:
+      operationId: getBookcase
+      summary: Get a bookcase by ID
+      tags: [Bookcases]
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: ID of the bookcase.
+      responses:
+        '200':
+          description: The requested bookcase
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Record'
   /bookcase/add:
     post:
       operationId: addBookcase
@@ -126,6 +145,25 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/Shelf'
+  /shelf:
+    get:
+      operationId: getShelf
+      summary: Get a shelf by ID
+      tags: [Shelves]
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: ID of the shelf.
+      responses:
+        '200':
+          description: The requested shelf
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Record'
   /shelf/add:
     post:
       operationId: addShelf
@@ -230,6 +268,25 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/Book'
+  /book:
+    get:
+      operationId: getBook
+      summary: Get a book by ID
+      tags: [Books]
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: ID of the book.
+      responses:
+        '200':
+          description: The requested book
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Record'
   /books/find_by_title:
     post:
       operationId: findBooksByTitle
@@ -392,6 +449,25 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/Possession'
+  /loan:
+    get:
+      operationId: getLoan
+      summary: Get a loan by ID
+      tags: [Loans]
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: ID of the loan.
+      responses:
+        '200':
+          description: The requested loan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Record'
   /loan/delete:
     post:
       operationId: deleteLoan
@@ -454,6 +530,25 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/Author'
+  /author:
+    get:
+      operationId: getAuthor
+      summary: Get an author by ID
+      tags: [Authors]
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: ID of the author.
+      responses:
+        '200':
+          description: The requested author
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Record'
   /author/add:
     post:
       operationId: addAuthor
