@@ -146,11 +146,11 @@ class BooksGrid extends StatelessWidget {
                                   ),
                                 )
                       ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          book['title'],
-                        ),
+                      SizedBox(height: 8),
+                      Chip(
+                        backgroundColor: const Color.fromARGB(255, 239, 248, 249),
+                        labelStyle: TextStyle(color: AppColors.childPageHeader),
+                        label: Text(book['title'] + ' by ' + author['name'] ?? 'No Author'),
                       ),
                     ],
                   ),

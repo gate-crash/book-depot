@@ -29,8 +29,20 @@ class BookcaseLandingPage extends StatelessWidget {
         backgroundColor: AppColors.navigationBar,
         foregroundColor: AppColors.childPageHeader,
       ),
-      body: Center(
+      body:
+      Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+        SizedBox(height: 8),
+          Chip(
+            backgroundColor: const Color.fromARGB(255, 192, 231, 233),
+            labelStyle: TextStyle(color: AppColors.childPageHeader),
+            label: Text('Shelves on Bookcase - ${bookcase.caseName}', style: Theme.of(context).textTheme.labelLarge),
+          ), 
+      Expanded(
         child: ShelvesGet(bookcaseId: bookcase.id!),
+      ),
+        ]
       ),
     );
   }

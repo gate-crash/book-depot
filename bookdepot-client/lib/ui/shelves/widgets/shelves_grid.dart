@@ -53,9 +53,11 @@ class ShelvesGrid extends StatelessWidget {
                 },
                 onLongPressStart: (LongPressStartDetails details) {
                   showModalBottomSheet<void>(
+                    
                     context: context,
-                    builder: (BuildContext context) {
-                      return Container(
+                    builder: (BuildContext modalContext) {
+                      return Padding(padding: EdgeInsets.only(bottom: MediaQuery.of(modalContext).viewInsets.bottom),
+                      child: Container(
                         height: 200,
                         color: Colors.amber,
                         child: Center(
@@ -131,6 +133,7 @@ class ShelvesGrid extends StatelessWidget {
                                                 ],
                                               ),
                                             ),
+                      )
                                           );
                                         },
                                       );
@@ -148,12 +151,11 @@ class ShelvesGrid extends StatelessWidget {
                           color: const Color.fromARGB(255, 74, 243, 102),
                         )
                       ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          shelf['shelf_name'] ??
-                              'Shelf ${shelf['sequence_ordinal'] ?? ''}',
-                        ),
+                      SizedBox(height: 8),
+                      Chip(
+                        backgroundColor: const Color.fromARGB(255, 239, 248, 249),
+                        labelStyle: TextStyle(color: AppColors.childPageHeader),
+                        label: Text(shelf['shelf_name'] ?? 'Shelf ${shelf['sequence_ordinal'] ?? ''}', style: Theme.of(context).textTheme.labelLarge),
                       ),
                     ],
                   ),

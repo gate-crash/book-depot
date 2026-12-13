@@ -97,56 +97,18 @@ class _BookUpdateState extends State<BookUpdatePage> {
                                   ),
                                 )
                 ),
-                
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: 
-                  Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-          child: Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _bookNameInput,
-                  decoration: const InputDecoration(
-                    hintText: 'Book Title',
-                    border: OutlineInputBorder(),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: TextField(
-                  controller: _bookAuthorInput,
-                  decoration: const InputDecoration(
-                    hintText: 'Author ID...',
-                    border: OutlineInputBorder(),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: TextField(
-                  controller: _bookFormatInput,
-                  decoration: const InputDecoration(
-                    hintText: 'Physical Format',
-                    border: OutlineInputBorder(),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              IconButton.filled(
-                icon: const Icon(Icons.add),
+              SizedBox(height: 16),
+              FloatingActionButton.extended(
+                heroTag: 'Update Book',
                 onPressed: () async {
-                  final bookName = _bookNameInput.text.trim();
+                final bookName = _bookNameInput.text.trim();
                   final bookAuthor = _bookAuthorInput.text.trim();
                   final bookPhysicalFormat = _bookFormatInput.text.trim();
                   final api = ServerApiPost();
                   final response1 = await api('/book/update', {'id': book.id, 'title': bookName, 'author': book.author, 'format': bookPhysicalFormat});
                   if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Added "$bookName" - successfully!')),
+                    SnackBar(content: Text('Updated "$bookName" - successfully!')),
                   );
                   if (!mounted) return;
 Navigator.pop(context, true);
@@ -155,13 +117,64 @@ Navigator.pop(context, true);
                   _bookFormatInput.clear();
                 }
                 },
+                label: Text('Update Book'),
+                icon: const Icon(Icons.update),
               ),
-            ],
-
-          ),
+          SizedBox(height: 16),
+          ConstrainedBox(
+  constraints: const BoxConstraints(maxWidth: 375),
+  child: TextField(
+            controller: _bookNameInput,
+            decoration: InputDecoration(
+              hintText: 'Book Title',
+              border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+              contentPadding: EdgeInsets.symmetric(horizontal: 16),
+              suffixIcon: IconButton(
+          icon: const Icon(Icons.clear),
+          onPressed: _bookNameInput.clear,
         ),
-        )
-      ],
+            ),
+          ),
+          ),
+          SizedBox(height: 8),
+          ConstrainedBox(
+  constraints: const BoxConstraints(maxWidth: 375),
+  child: TextField(
+            controller: _bookAuthorInput,
+            decoration: InputDecoration(
+              hintText: 'Author ID...',
+              border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+              contentPadding: EdgeInsets.symmetric(horizontal: 16),
+              suffixIcon: IconButton(
+          icon: const Icon(Icons.clear),
+          onPressed: _bookAuthorInput.clear,
+        ),
+            ),
+          ),
+          ),
+          SizedBox(height: 8),
+      ConstrainedBox(
+  constraints: const BoxConstraints(maxWidth: 375),
+  child: TextField(
+            controller: _bookFormatInput,
+            decoration: InputDecoration(
+              hintText: 'Physical Format',
+              border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+              contentPadding: EdgeInsets.symmetric(horizontal: 16),
+              suffixIcon: IconButton(
+          icon: const Icon(Icons.clear),
+          onPressed: _bookFormatInput.clear,
+        ),
+            ),
+          ),
+      ),
+              ]
                   ),
                 );
       }
