@@ -133,7 +133,7 @@ class BooksGrid extends StatelessWidget {
                       Expanded(
                         child: CachedNetworkImage(
                                   imageUrl: book['thumbnail_filename'] ?? '',
-                                  fit: BoxFit.fill,
+                                  fit: BoxFit.contain,
                                   width: double.infinity,
                                   placeholder: (context, url) => const Center(
                                     child: CircularProgressIndicator(),
