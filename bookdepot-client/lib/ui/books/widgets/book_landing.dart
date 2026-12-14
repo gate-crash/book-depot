@@ -15,8 +15,7 @@ class BookLandingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final authorName = author.name as String;
-    print(Book);    
+    final authorName = author.name as String;  
     return Scaffold(
           appBar: AppBar(
             leading: IconButton(
@@ -89,6 +88,114 @@ class BookLandingPage extends StatelessWidget {
                 ),
               );
           },
+        ),
+        SizedBox(height: 16),
+          Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: 
+              Padding(
+                padding: const EdgeInsets.only(right: 8.0),
+                child: Text('Title:',
+            style: TextStyle(
+              fontWeight: FontWeight.w200,
+              fontSize: 16,
+              )
+            ),
+            ),
+          ),
+          ),
+          ConstrainedBox(
+  constraints: const BoxConstraints(maxWidth: 375),
+  child: TextField(
+            controller: TextEditingController(text: book.title),
+            decoration: InputDecoration(
+              hintText: 'Title',
+              border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+              contentPadding: EdgeInsets.symmetric(horizontal: 4),
+            ),
+          ),
+          ),
+          const Expanded(
+            child: SizedBox.shrink(),)
+        ],
+        ),
+        SizedBox(height: 8),
+                Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: 
+              Padding(
+                padding: const EdgeInsets.only(right: 8.0),
+                child: Text('Genre:',
+            style: TextStyle(
+              fontWeight: FontWeight.w200,
+              fontSize: 16,
+              )
+            ),
+            ),
+          ),
+          ),
+          ConstrainedBox(
+  constraints: const BoxConstraints(maxWidth: 375),
+  child: TextField(
+            controller: TextEditingController(text: book.genre),
+            decoration: InputDecoration(
+              hintText: 'Genre',
+              border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+              contentPadding: EdgeInsets.symmetric(horizontal: 4),
+            ),
+          ),
+          ),
+          const Expanded(
+            child: SizedBox.shrink(),)
+        ],
+        ),
+        SizedBox(height: 8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: 
+              Padding(
+                padding: const EdgeInsets.only(right: 8.0),
+                child: Text('Format:',
+            style: TextStyle(
+              fontWeight: FontWeight.w200,
+              fontSize: 16,
+              )
+            ),
+            ),
+          ),
+          ),
+          ConstrainedBox(
+  constraints: const BoxConstraints(maxWidth: 375),
+  child: TextField(
+            controller: TextEditingController(text: book.format),
+            decoration: InputDecoration(
+              hintText: 'Format',
+              border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+              contentPadding: EdgeInsets.symmetric(horizontal: 4),
+            ),
+          ),
+          ),
+          const Expanded(
+            child: SizedBox.shrink(),)
+        ],
         ),
               ],
           )
