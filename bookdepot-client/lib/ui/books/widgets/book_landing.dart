@@ -6,16 +6,19 @@ import 'package:bookdepot_client/ui/authors/models/authors.dart';
 import 'package:bookdepot_client/ui/authors/widgets/author_landing.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
 
-class BookLandingPage extends StatelessWidget {
+class BookLandingPage extends StatefulWidget {
   const BookLandingPage({super.key, required this.book, required this.author});
-  
   final Book book;
   final Author author;
- 
 
+ 
+  @override
+  State<BookLandingPage> createState() => _BookLandingState();
+}
+class _BookLandingState extends State<BookLandingPage> {
   @override
   Widget build(BuildContext context) {
-    final authorName = author.name as String;  
+    final authorName = widget.author.name as String;  
     return Scaffold(
           appBar: AppBar(
             leading: IconButton(
@@ -41,7 +44,7 @@ class BookLandingPage extends StatelessWidget {
               children: [
                 ListTile(
                   leading: Icon(Icons.book),
-                  title: Text(book.title!,),
+                  title: Text(widget.book.title!,),
                   subtitle: GestureDetector(
           onTap: () {
             // Pops all screens off the stack until it reaches the root screen
@@ -49,8 +52,8 @@ class BookLandingPage extends StatelessWidget {
                 context,
                 MaterialPageRoute<void>(
                   builder: (context) => AuthorLandingPage(
-                    author: author,
-                    authorId: author.id,
+                    author: widget.author,
+                    authorId: widget.author.id,
                   ),
                 ),
               );
@@ -60,7 +63,7 @@ class BookLandingPage extends StatelessWidget {
                       ),
                 Flexible(
                 child: CachedNetworkImage(
-                                  imageUrl: book.thumbnailFilename ?? '',
+                                  imageUrl: widget.book.thumbnailFilename ?? '',
                                   fit: BoxFit.contain,
                                   width: 250,
                                   placeholder: (context, url) => const Center(
@@ -82,8 +85,8 @@ class BookLandingPage extends StatelessWidget {
                 context,
                 MaterialPageRoute<void>(
                   builder: (context) => BookUpdatePage(
-                    author: author,
-                    book: book,
+                    author: widget.author,
+                    book: widget.book,
                   ),
                 ),
               );
@@ -111,7 +114,7 @@ class BookLandingPage extends StatelessWidget {
           ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 375),
   child: TextField(
-            controller: TextEditingController(text: book.title),
+            controller: TextEditingController(text: widget.book.title),
             decoration: InputDecoration(
               hintText: 'Title',
               border: OutlineInputBorder(
@@ -147,7 +150,7 @@ class BookLandingPage extends StatelessWidget {
           ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 375),
   child: TextField(
-            controller: TextEditingController(text: book.genre),
+            controller: TextEditingController(text: widget.book.genre),
             decoration: InputDecoration(
               hintText: 'Genre',
               border: OutlineInputBorder(
@@ -183,7 +186,7 @@ class BookLandingPage extends StatelessWidget {
           ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 375),
   child: TextField(
-            controller: TextEditingController(text: book.format),
+            controller: TextEditingController(text: widget.book.format),
             decoration: InputDecoration(
               hintText: 'Format',
               border: OutlineInputBorder(
