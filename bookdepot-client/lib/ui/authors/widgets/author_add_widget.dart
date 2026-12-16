@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/data/models/server_api_model.dart';
+import 'package:bookdepot_client/data/widgets/appbar.dart';
 
 class AuthorAdd extends StatefulWidget {
   const AuthorAdd({super.key});
@@ -28,9 +29,7 @@ class _AuthorAddState extends State<AuthorAdd> {
   Widget build(BuildContext context) {
     // Return a Column directly, omitting the Scaffold and AppBar
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Add Author'),
-      ),
+      appBar: BookDepotAppBar(),
       body:Column(        
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
