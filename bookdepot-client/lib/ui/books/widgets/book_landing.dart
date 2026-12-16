@@ -112,7 +112,7 @@ class _BookLandingState extends State<BookLandingPage> {
           ),
           ),
           ConstrainedBox(
-  constraints: const BoxConstraints(maxWidth: 375),
+  constraints: const BoxConstraints(maxWidth: 250),
   child: TextField(
             controller: TextEditingController(text: widget.book.title),
             decoration: InputDecoration(
@@ -148,7 +148,7 @@ class _BookLandingState extends State<BookLandingPage> {
           ),
           ),
           ConstrainedBox(
-  constraints: const BoxConstraints(maxWidth: 375),
+  constraints: const BoxConstraints(maxWidth: 250),
   child: TextField(
             controller: TextEditingController(text: widget.book.genre),
             decoration: InputDecoration(
@@ -184,7 +184,7 @@ class _BookLandingState extends State<BookLandingPage> {
           ),
           ),
           ConstrainedBox(
-  constraints: const BoxConstraints(maxWidth: 375),
+  constraints: const BoxConstraints(maxWidth: 250),
   child: TextField(
             controller: TextEditingController(text: widget.book.format),
             decoration: InputDecoration(

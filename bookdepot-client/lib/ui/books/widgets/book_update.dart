@@ -140,7 +140,7 @@ Navigator.pop(context, true);
           ),
           ),
           ConstrainedBox(
-  constraints: const BoxConstraints(maxWidth: 375),
+  constraints: const BoxConstraints(maxWidth: 250),
   child: TextField(
             controller: _bookNameInput,
             decoration: InputDecoration(
@@ -180,7 +180,7 @@ Navigator.pop(context, true);
           ),
           ),
           ConstrainedBox(
-  constraints: const BoxConstraints(maxWidth: 375),
+  constraints: const BoxConstraints(maxWidth: 250),
   child: TextField(
             controller: _bookGenreInput,
             decoration: InputDecoration(
@@ -221,7 +221,7 @@ Navigator.pop(context, true);
 
     // 2. Center: Strictly centered on the screen
     ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 375),
+      constraints: const BoxConstraints(maxWidth: 250),
       child: TextField(
         controller: _bookFormatInput,
         decoration: InputDecoration(
