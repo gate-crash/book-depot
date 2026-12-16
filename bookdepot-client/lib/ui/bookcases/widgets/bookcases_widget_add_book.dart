@@ -4,6 +4,7 @@ import 'package:bookdepot_client/data/models/server_api_model.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/bookcases/models/bookcase.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
+import 'package:bookdepot_client/data/widgets/appbar.dart';
 
 class BookcasesGetAddFlow extends StatefulWidget {
   const BookcasesGetAddFlow({super.key});
@@ -28,42 +29,7 @@ class _BookcasesGetAddFlowState extends State<BookcasesGetAddFlow> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pop(context); // Navigate back to the previous screen
-          },
-        ),
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start, // Aligns text to the left
-    mainAxisSize: MainAxisSize.min,               // Keeps the column compact
-    children: [
-          GestureDetector(
-          onTap: () {
-            // Pops all screens off the stack until it reaches the root screen
-            Navigator.popUntil(context, (route) => route.isFirst);
-          },
-          child: const Text('Book Depot'),
-        ),
-        Text(
-<<<<<<< HEAD
-<<<<<<< HEAD
-        'Select a bookcase',
-=======
-        'Select a bookshelf',
->>>>>>> fixed get books functionality. separated get books by shelf from get all books
-=======
-        'Select a bookcase',
->>>>>>> fixes
-        style: TextStyle(fontSize: 14, color: Colors.white70),
-      ),
-        ]
-        ),
-        centerTitle: true,
-        backgroundColor: AppColors.navigationBar,
-        foregroundColor: Colors.white,
-      ),
+      appBar: BookDepotAppBar(),
       body: FutureBuilder<Map<String, dynamic>>(
       future: _dataFuture,
       builder: (context, snapshot) {
