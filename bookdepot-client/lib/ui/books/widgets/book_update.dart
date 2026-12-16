@@ -18,21 +18,21 @@ class BookUpdatePage extends StatefulWidget {
 
 class _BookUpdateState extends State<BookUpdatePage> {
   final TextEditingController _bookNameInput = TextEditingController();
-  final TextEditingController _bookAuthorInput = TextEditingController();
+  final TextEditingController _bookGenreInput = TextEditingController();
   final TextEditingController _bookFormatInput = TextEditingController();
 
   @override
   void initState() {
     super.initState();
     _bookNameInput.text = widget.book.title ?? '';
-    _bookAuthorInput.text = widget.author.name ?? '';
+    _bookGenreInput.text = widget.book.genre ?? '';
     _bookFormatInput.text = widget.book.format ?? '';
   }
 
   @override
   void dispose() {
     _bookNameInput.dispose();
-    _bookAuthorInput.dispose();
+    _bookGenreInput.dispose();
     _bookFormatInput.dispose();
     super.dispose();
   }
@@ -85,10 +85,10 @@ class _BookUpdateState extends State<BookUpdatePage> {
                 heroTag: 'Update Book',
                 onPressed: () async {
                 final bookName = _bookNameInput.text.trim();
-                  final bookAuthor = _bookAuthorInput.text.trim();
+                  final bookGenre = _bookGenreInput.text.trim();
                   final bookPhysicalFormat = _bookFormatInput.text.trim();
                   final api = ServerApiPost();
-                  final response1 = await api('/book/update', {'id': book.id, 'title': bookName, 'author': book.author, 'format': bookPhysicalFormat});
+                  final response1 = await api('/book/update', {'id': book.id, 'title': bookName, 'genre': bookGenre, 'format': bookPhysicalFormat});
                   if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('Updated "$bookName" - successfully!')),
@@ -96,7 +96,7 @@ class _BookUpdateState extends State<BookUpdatePage> {
                   if (!mounted) return;
 Navigator.pop(context, true);
                   _bookNameInput.clear();
-                  _bookAuthorInput.clear();
+                  _bookGenreInput.clear();
                   _bookFormatInput.clear();
                 }
                 },
@@ -104,16 +104,35 @@ Navigator.pop(context, true);
                 icon: const Icon(Icons.update),
               ),
           SizedBox(height: 16),
+          Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: 
+              Padding(
+                padding: const EdgeInsets.only(right: 8.0),
+                child: Text('Title:',
+            style: TextStyle(
+              fontWeight: FontWeight.w200,
+              fontSize: 16,
+              )
+            ),
+            ),
+          ),
+          ),
           ConstrainedBox(
-  constraints: const BoxConstraints(maxWidth: 375),
+  constraints: const BoxConstraints(maxWidth: 275),
   child: TextField(
             controller: _bookNameInput,
+            readOnly: false,
             decoration: InputDecoration(
-              hintText: 'Book Title',
+              hintText: 'Title',
               border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
                     ),
-              contentPadding: EdgeInsets.symmetric(horizontal: 16),
+              contentPadding: EdgeInsets.symmetric(horizontal: 4),
               suffixIcon: IconButton(
           icon: const Icon(Icons.clear),
           onPressed: _bookNameInput.clear,
@@ -121,42 +140,95 @@ Navigator.pop(context, true);
             ),
           ),
           ),
+          const Expanded(
+            child: SizedBox.shrink(),)
+        ],
+        ),
           SizedBox(height: 8),
+          Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: 
+              Padding(
+                padding: const EdgeInsets.only(right: 8.0),
+                child: Text('Genre:',
+            style: TextStyle(
+              fontWeight: FontWeight.w200,
+              fontSize: 16,
+              )
+            ),
+            ),
+          ),
+          ),
           ConstrainedBox(
-  constraints: const BoxConstraints(maxWidth: 375),
+  constraints: const BoxConstraints(maxWidth: 275),
   child: TextField(
-            controller: _bookAuthorInput,
+            controller: _bookGenreInput,
+            readOnly: false,
             decoration: InputDecoration(
-              hintText: 'Author ID...',
+              hintText: 'Genre',
               border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
                     ),
-              contentPadding: EdgeInsets.symmetric(horizontal: 16),
+              contentPadding: EdgeInsets.symmetric(horizontal: 4),
               suffixIcon: IconButton(
           icon: const Icon(Icons.clear),
-          onPressed: _bookAuthorInput.clear,
+          onPressed: _bookGenreInput.clear,
         ),
             ),
           ),
           ),
-          SizedBox(height: 8),
-      ConstrainedBox(
-  constraints: const BoxConstraints(maxWidth: 375),
-  child: TextField(
-            controller: _bookFormatInput,
-            decoration: InputDecoration(
-              hintText: 'Physical Format',
-              border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-              contentPadding: EdgeInsets.symmetric(horizontal: 16),
-              suffixIcon: IconButton(
-          icon: const Icon(Icons.clear),
-          onPressed: _bookFormatInput.clear,
+          const Expanded(
+            child: SizedBox.shrink(),)
+        ],
         ),
+              SizedBox(height: 8),
+         Row(
+  children: [
+    Expanded(
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: Padding(
+          padding: const EdgeInsets.only(right: 8.0),
+          child: Text(
+            'Format:',
+            style: TextStyle(
+              fontWeight: FontWeight.w200,
+              fontSize: 16,
             ),
           ),
+        ),
       ),
+    ),
+
+    // 2. Center: Strictly centered on the screen
+    ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 275),
+      child: TextField(
+        controller: _bookFormatInput,
+        readOnly: false,
+        decoration: InputDecoration(
+          hintText: 'Format',
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(15),
+          ),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+          suffixIcon: IconButton(
+            icon: const Icon(Icons.clear),
+            onPressed: _bookFormatInput.clear,
+          ),
+        ),
+      ),
+    ),
+    const Expanded(
+      child: SizedBox.shrink(),
+    ),
+  ],
+)
+      
               ]
                   ),
                 );
