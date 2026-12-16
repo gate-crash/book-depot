@@ -139,6 +139,7 @@ class BooksGrid extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      SizedBox(height: 8),
                       Expanded(
                         child: CachedNetworkImage(
                                   imageUrl: book['thumbnail_filename'] ?? '',
@@ -155,12 +156,22 @@ class BooksGrid extends StatelessWidget {
                                   ),
                                 )
                       ),
-                      SizedBox(height: 8),
-                      Chip(
-                        backgroundColor: const Color.fromARGB(255, 239, 248, 249),
-                        labelStyle: TextStyle(color: AppColors.childPageHeader),
-                        label: Text(book['title'] + ' by ' + author['name'] ?? 'No Author'),
+                      SizedBox(height: 4),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 8),                      
+                        child: Text(book['title'],
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                        ),
                       ),
+                      SizedBox(height: 2),                      
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 8),                      
+                        child: Text(
+                          author['name'] ?? 'No Author',
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      SizedBox(height: 8),
                     ],
                   ),
                 )
