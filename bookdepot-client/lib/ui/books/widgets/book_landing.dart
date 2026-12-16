@@ -5,6 +5,7 @@ import 'package:bookdepot_client/ui/books/widgets/book_update.dart';
 import 'package:bookdepot_client/ui/authors/models/authors.dart';
 import 'package:bookdepot_client/ui/authors/widgets/author_landing.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
+import 'package:bookdepot_client/data/widgets/appbar.dart';
 
 class BookLandingPage extends StatelessWidget {
   const BookLandingPage({super.key, required this.book, required this.author});
@@ -15,28 +16,9 @@ class BookLandingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final authorName = author.name as String;
-    print(Book);    
+    final authorName = author.name as String; 
     return Scaffold(
-          appBar: AppBar(
-            leading: IconButton(
-              icon: const Icon(Icons.arrow_back),
-              onPressed: () {
-                Navigator.pop(context); // Navigate back to the previous screen
-              },
-            ),
-            title: GestureDetector(
-              onTap: () {
-                // Pops all screens off the stack until it reaches the root screen
-                Navigator.popUntil(context, (route) => route.isFirst);
-              },
-              child: const Text('Book Depot'),
-            ),
-            centerTitle: true,
-            backgroundColor: AppColors.navigationBar,
-            foregroundColor: AppColors.childPageHeader,
-          ),
-          // 3. Place the TabBarView in the body of the Scaffold
+          appBar: BookDepotAppBar(),
           body: Column(
               mainAxisSize: .min,
               children: [
@@ -45,7 +27,6 @@ class BookLandingPage extends StatelessWidget {
                   title: Text(book.title!,),
                   subtitle: GestureDetector(
           onTap: () {
-            // Pops all screens off the stack until it reaches the root screen
             Navigator.push(
                 context,
                 MaterialPageRoute<void>(

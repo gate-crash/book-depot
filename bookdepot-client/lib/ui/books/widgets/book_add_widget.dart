@@ -1,11 +1,10 @@
-// ignore_for_file: unused_local_variable
-
 import 'package:bookdepot_client/data/models/mobile_scanner.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/data/models/server_api_model.dart';
 import 'package:bookdepot_client/ui/books/models/isbn_lookup_model.dart';
 import 'package:bookdepot_client/ui/authors/models/author_lookup_model.dart';
+import 'package:bookdepot_client/data/widgets/appbar.dart';
 
 class BookAdd extends StatefulWidget {
   // Removed the unused 'bookcase' map parameter for cleaner embedding
@@ -37,23 +36,7 @@ class _BookAddState extends State<BookAdd> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(leading: IconButton(
-              icon: const Icon(Icons.arrow_back),
-              onPressed: () {
-                Navigator.pop(context); // Navigate back to the previous screen
-              },
-            ),
-            title: GestureDetector(
-              onTap: () {
-                // Pops all screens off the stack until it reaches the root screen
-                Navigator.popUntil(context, (route) => route.isFirst);
-              },
-              child: const Text('Book Depot'),
-            ),
-            centerTitle: true,
-            backgroundColor: AppColors.navigationBar,
-            foregroundColor: AppColors.childPageHeader,
-          ),
+      appBar: BookDepotAppBar(),
       body:Column(
       mainAxisSize: MainAxisSize.min,
       children: [
