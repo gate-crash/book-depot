@@ -1,7 +1,5 @@
 import 'package:bookdepot_client/data/models/server_api_model.dart';
 import 'package:flutter/material.dart';
-import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget_add_book.dart';
-import 'package:bookdepot_client/ui/books/widgets/book_add_widget.dart';
 import 'package:bookdepot_client/ui/books/widgets/books_grid.dart';
 
 class BooksGet extends StatefulWidget {
@@ -33,35 +31,6 @@ class _BooksGetState extends State<BooksGet> {
 @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: FloatingActionButton.large(
-  onPressed: () async {
-    if (widget.payload == null || widget.payload!.isEmpty) {
-      Navigator.push(
-        context,
-        MaterialPageRoute<void>(
-          builder: (context) => BookcasesGetAddFlow(),
-        ),
-      );
-    } else {
-      final added = await Navigator.push<bool>(
-        context,
-        MaterialPageRoute<bool>(
-          builder: (context) => BookAdd(shelfId: widget.payload?['shelf']),
-        ),
-      );
-      if (!mounted) return;
-
-        if (added == true) {
-          setState(() {
-    final bookGetCall = _serverApiService.serverDataGet(widget.endpoint!, widget.payload!);
-    final authorGetCall = _serverApiServerAuthor.serverDataGet('/authors', {});
-    _dataFuture = Future.wait([bookGetCall, authorGetCall]);
-          });
-        }
-    }
-  },
-  child: const Icon(Icons.add),
-),
       body: FutureBuilder<List<Map<String, dynamic>>>(
       future: _dataFuture,
       builder: (context, snapshot) {
