@@ -94,8 +94,36 @@ class _BookAddState extends State<BookAdd> {
                       behavior: SnackBarBehavior.floating,
                     ),
                   );
+                  Navigator.pop(context, true);
                 },
                 label: Text('Add Book'),
+                icon: const Icon(Icons.add),
+              ),
+              FloatingActionButton.extended(
+                heroTag: 'Add Another',
+                onPressed: () async {
+                final bookName = _bookNameInput.text.trim();
+                  final bookAuthor = _bookAuthorIdInput.text.trim();
+                  final api = ServerApiPost();
+                  final isbn = _isbnInput.text.trim();
+                  final authorApi = AuthorLookupModel();
+                  final authorData = await authorApi.serverDataGet(bookAuthor);
+                  final bookOpenLibraryId = _bookOpenLibraryId;
+                  final authorName = authorData['name'] ?? '';
+                  final response2 = await api('/author/add', {'name': authorName, 'id': bookAuthor});
+                  final bookThumbnailPath = 'https://covers.openlibrary.org/b/isbn/$isbn-M.jpg';
+                  final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn, 'publish_date': _publishDate, 'format': _physicalFormat, 'thumbnail_filename': bookThumbnailPath, });
+                  if (!context.mounted) return; 
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Added "$bookName" - successfully!'),
+                      duration: const Duration(seconds: 3), 
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+
+                },
+                label: Text('Add Another'),
                 icon: const Icon(Icons.add),
               ),
             ],
