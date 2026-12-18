@@ -90,7 +90,7 @@ class _BookAddState extends State<BookAdd> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text('Added "$bookName" - successfully!'),
-                      duration: const Duration(seconds: 15), 
+                      duration: const Duration(seconds: 3), 
                       behavior: SnackBarBehavior.floating,
                     ),
                   );
@@ -134,7 +134,7 @@ class _BookAddState extends State<BookAdd> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text('Looked up ISBN "${_isbnInput.text}" - successfully!'),
-                      duration: const Duration(seconds: 5), 
+                      duration: const Duration(seconds: 2), 
                       behavior: SnackBarBehavior.floating,
                     ),
                   );
