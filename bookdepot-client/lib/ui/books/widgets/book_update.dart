@@ -93,8 +93,7 @@ class _BookUpdateState extends State<BookUpdatePage> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('Updated "$bookName" - successfully!')),
                   );
-                  if (!mounted) return;
-Navigator.pop(context, true);
+                  Navigator.pop(context, true);
                   _bookNameInput.clear();
                   _bookGenreInput.clear();
                   _bookFormatInput.clear();

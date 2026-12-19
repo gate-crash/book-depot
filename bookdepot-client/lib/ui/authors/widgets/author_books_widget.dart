@@ -93,7 +93,7 @@ final ServerApiGet _serverApiService = ServerApiGet();
                     context,
                     MaterialPageRoute<void>(
                       builder: (context) => BookLandingPage(
-                        book: Book.fromJson(book),
+                        bookId: book['id'],
                         author: widget.author,
                       ),
                     ),

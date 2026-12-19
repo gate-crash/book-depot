@@ -6,43 +6,75 @@ import 'package:bookdepot_client/ui/authors/models/authors.dart';
 import 'package:bookdepot_client/ui/authors/widgets/author_landing.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
 import 'package:bookdepot_client/data/widgets/appbar.dart';
+import 'package:bookdepot_client/data/models/server_api_model.dart';
 
-class BookLandingPage extends StatelessWidget {
-  const BookLandingPage({super.key, required this.book, required this.author});
+class BookLandingPage extends StatefulWidget {
+  const BookLandingPage({super.key, required this.bookId, required this.author});
   
-  final Book book;
   final Author author;
+  final String bookId;
+    @override
+  State<BookLandingPage> createState() {
+    return _BookLandingState();
+  }
+}
+
  
+class _BookLandingState extends State<BookLandingPage> {
+  // Store the future in a state variable so it doesn't refetch on every rebuild
+  late Future<Map<String, dynamic>> _dataFuture;
+
+  final ServerApiGet _serverApiService = ServerApiGet();
+  
+  @override
+  void initState() {
+    super.initState();
+    final bookGetCall = _serverApiService.serverDataGet('/book', {'id': widget.bookId});
+    _dataFuture = bookGetCall;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final authorName = author.name as String; 
+    final authorName = widget.author.name as String; 
     return Scaffold(
           appBar: BookDepotAppBar(),
-          body: Column(
-              mainAxisSize: .min,
-              children: [
-                ListTile(
-                  leading: Icon(Icons.book),
-                  title: Text(book.title!,),
-                  subtitle: GestureDetector(
-          onTap: () {
-            Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (context) => AuthorLandingPage(
-                    author: author,
-                    authorId: author.id,
-                  ),
-                ),
-              );
-          },
-          child: Text(authorName),
+          body: FutureBuilder<Map<String, dynamic>>(
+  future: _dataFuture,
+  builder: (context, snapshot) {
+    if (snapshot.hasError) {
+      return Center(child: Text('Error loading book: ${snapshot.error}'));
+    }
+
+    if (snapshot.connectionState == ConnectionState.waiting || !snapshot.hasData) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    final data = snapshot.data!;
+    final Book book = Book.fromJson(data);
+    final title = (data['title'] as String?) ?? book.title ?? '';
+    final genre = (data['genre'] as String?) ?? book.genre ?? '';
+    final format = (data['format'] as String?) ?? book.format ?? '';
+    final thumbnail = (data['thumbnail_filename'] as String?) ??
+        book.thumbnailFilename ??
+        '';
+    return Column(
+      mainAxisSize: .min,
+      children: [
+        // Swap widget.book.title!, widget.book.genre, etc. for title, genre, format, thumbnail
+        // (Optional) show a subtle loading bar while refetching:
+        if (snapshot.connectionState == ConnectionState.waiting)
+          const LinearProgressIndicator(),
+        ListTile(
+          leading: const Icon(Icons.book),
+          title: Text(title),
+          subtitle: GestureDetector(
+            onTap: () { /* ... */ },
+            child: Text(authorName),
                 ),
                       ),
                 Flexible(
                 child: CachedNetworkImage(
-                                  imageUrl: book.thumbnailFilename ?? '',
+                                  imageUrl: thumbnail,
                                   fit: BoxFit.contain,
                                   width: 250,
                                   placeholder: (context, url) => const Center(
@@ -59,16 +91,21 @@ class BookLandingPage extends StatelessWidget {
                 FloatingActionButton.extended(
           label: const Text('Edit Book Details'),
           icon: const Icon(Icons.edit),
-          onPressed: () {
-            Navigator.push(
+          onPressed: () async {
+            await Navigator.push(
                 context,
                 MaterialPageRoute<void>(
                   builder: (context) => BookUpdatePage(
-                    author: author,
+                    author: widget.author,
                     book: book,
                   ),
                 ),
+                
               );
+                          setState(() {
+      _dataFuture = _serverApiService.serverDataGet('/book', {'id': book.id});
+    });
+              
           },
         ),
         SizedBox(height: 16),
@@ -93,7 +130,7 @@ class BookLandingPage extends StatelessWidget {
           ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 275),
   child: TextField(
-            controller: TextEditingController(text: book.title),
+            controller: TextEditingController(text: title),
             readOnly: true,
             decoration: InputDecoration(
               hintText: 'Title',
@@ -130,7 +167,7 @@ class BookLandingPage extends StatelessWidget {
           ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 275),
   child: TextField(
-            controller: TextEditingController(text: book.genre),
+            controller: TextEditingController(text: genre),
             readOnly: true,
             decoration: InputDecoration(
               hintText: 'Genre',
@@ -167,7 +204,7 @@ class BookLandingPage extends StatelessWidget {
           ConstrainedBox(
   constraints: const BoxConstraints(maxWidth: 275),
   child: TextField(
-            controller: TextEditingController(text: book.format),
+            controller: TextEditingController(text: format),
             readOnly: true,
             decoration: InputDecoration(
               hintText: 'Format',
@@ -183,7 +220,9 @@ class BookLandingPage extends StatelessWidget {
         ],
         ),
               ],
-          )
-    );
-}
-      }
+            );
+          },
+            ),
+            );
+          }
+        }

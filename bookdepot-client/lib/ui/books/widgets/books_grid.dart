@@ -49,7 +49,7 @@ class BooksGrid extends StatelessWidget {
                     context,
                     MaterialPageRoute<void>(
                       builder: (context) => BookLandingPage(
-                        book: Book.fromJson(book),
+                        bookId: book['id'],
                         author: Author.fromJson(author)
                       ),
                     ),
