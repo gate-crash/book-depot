@@ -3,8 +3,8 @@ import 'package:bookdepot_client/ui/bookcases/widgets/bookcase_landing.dart';
 import 'package:bookdepot_client/data/models/server_api_model.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/bookcases/models/bookcase.dart';
-import 'package:bookdepot_client/ui/bookcases/widgets/bookcase_add_widget.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
+import 'package:bookdepot_client/data/widgets/appbar.dart';
 
 class BookcasesGetAddFlow extends StatefulWidget {
   const BookcasesGetAddFlow({super.key});
@@ -29,43 +29,7 @@ class _BookcasesGetAddFlowState extends State<BookcasesGetAddFlow> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Navigator.pop(context); // Navigate back to the previous screen
-          },
-        ),
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start, // Aligns text to the left
-    mainAxisSize: MainAxisSize.min,               // Keeps the column compact
-    children: [
-          GestureDetector(
-          onTap: () {
-            // Pops all screens off the stack until it reaches the root screen
-            Navigator.popUntil(context, (route) => route.isFirst);
-          },
-          child: const Text('Book Depot'),
-        ),
-        Text(
-        'Select a bookcase',
-        style: TextStyle(fontSize: 14, color: Colors.white70),
-      ),
-        ]
-        ),
-        centerTitle: true,
-        backgroundColor: AppColors.navigationBar,
-        foregroundColor: Colors.white,
-      ),
-      floatingActionButton: FloatingActionButton.large(onPressed: () {Navigator.push(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (context) => BookcaseAdd(
-                      ),
-                    ),
-                  );},
-                  child: const Icon(Icons.add)
-                  ),
+      appBar: BookDepotAppBar(),
       body: FutureBuilder<Map<String, dynamic>>(
       future: _dataFuture,
       builder: (context, snapshot) {

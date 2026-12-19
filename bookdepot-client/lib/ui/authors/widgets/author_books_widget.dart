@@ -120,13 +120,15 @@ final ServerApiGet _serverApiService = ServerApiGet();
                                   ),
                                 )
                       ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
+                      SizedBox(height: 8),
+                  Chip(
+            backgroundColor: const Color.fromARGB(255, 192, 231, 233),
+            labelStyle: TextStyle(color: AppColors.childPageHeader),
+            label: Text(
                           book['title'],
                         ),
-                      ),
-                      
+          ), 
+          SizedBox(height: 8),                        
                     ],
                   ),
                 )
