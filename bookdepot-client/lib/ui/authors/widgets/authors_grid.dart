@@ -31,7 +31,7 @@ class AuthorsGrid extends StatelessWidget {
         itemBuilder: (context, index) {
           final author = sortedList[index];
           final authorId = author['id'];
-          final name = author['first_name']?.toString() ?? '';
+          final name = author['name']?.toString() ?? '';
           final authorThumbnailPath =
               'https://covers.openlibrary.org/a/olid/$authorId-M.jpg';
 
@@ -56,26 +56,34 @@ class AuthorsGrid extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  CachedNetworkImage(
-                    imageUrl: authorThumbnailPath,
-                    fit: BoxFit.cover,
+                  Container(
+                    height: 250,
                     width: double.infinity,
-                    placeholder: (context, url) => const Center(
-                      child: CircularProgressIndicator(),
-                    ),
-                    errorWidget: (context, url, error) => Image.asset(
-                      'assets/images/bookcase.png',
-                      fit: BoxFit.fill,
+                    child:
+                  CachedNetworkImage(
+                      imageUrl: authorThumbnailPath,
+                      fit: BoxFit.contain,
                       width: double.infinity,
+                      placeholder: (context, url) => const Center(
+                        child: CircularProgressIndicator(),
+                      ),
+                      errorWidget: (context, url, error) => Image.asset(
+                        'assets/images/bookcase.png',
+                        fit: BoxFit.fill,
+                        width: double.infinity,
+                      ),
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(12.0),
-                    child: Text(
+                  const Spacer(),
+                  Chip(
+            backgroundColor: const Color.fromARGB(255, 192, 231, 233),
+            labelStyle: TextStyle(color: AppColors.childPageHeader),
+            label: Text(
                       name,
                       textAlign: TextAlign.center,
-                    ),
                   ),
+          ), 
+          SizedBox(height: 8),    
                 ],
               ),
             ),

@@ -71,6 +71,23 @@ class DatabaseRepo:
             print("Data delete failed.")
             raise e
 
+    def get_single_record_by_id(self, table, id):
+        try:
+            self.cursor.execute(
+                "SELECT * FROM {table} WHERE id = ?;"
+                .format(table=table),
+                (id,)
+            )
+            self.conn.commit()
+
+            data = self.cursor.fetchall()
+
+        except sqlite3.IntegrityError as e:
+            print("Data delete failed.")
+            raise e
+
+        return data
+
     def set_data_to_deleted(self, table, id):
         try:
             self.cursor.execute(
