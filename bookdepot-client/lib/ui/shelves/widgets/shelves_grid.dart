@@ -11,10 +11,7 @@ import 'package:bookdepot_client/data/models/themes.dart';
 >>>>>>> all grids moved to separate stateless widgets
 =======
 import 'package:bookdepot_client/data/models/themes.dart';
->>>>>>> adding themes
-=======
 import 'package:bookdepot_client/data/models/deleted_filter.dart';
->>>>>>> added shelf update/delete functionality. added a deleted filter function
 
 
 class ShelvesGrid extends StatelessWidget {
@@ -22,7 +19,7 @@ class ShelvesGrid extends StatelessWidget {
     super.key,
     required this.shelves,
   });
-
+  final shelf = Shelf;
   final List<dynamic> shelves;
   final TextEditingController _shelfTitleInput = TextEditingController();
    @override
@@ -45,12 +42,8 @@ class ShelvesGrid extends StatelessWidget {
               mainAxisSpacing: 5.0,
             ),
             itemBuilder: (context, index) {
-              final shelf = activeShelves[index];
+              final shelf = shelves[index];
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> added clip r rect to grids.
               return ClipRRect(
                 borderRadius: BorderRadiusGeometry.circular(12),
                 clipBehavior: Clip.antiAlias,

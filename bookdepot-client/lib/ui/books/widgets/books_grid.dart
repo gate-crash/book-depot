@@ -157,6 +157,7 @@ class BooksGrid extends StatelessWidget {
                                 )
                       ),
                       SizedBox(height: 4),
+<<<<<<< HEAD
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 8),                      
                         child: Text(book['title'],
@@ -166,6 +167,17 @@ class BooksGrid extends StatelessWidget {
                       SizedBox(height: 2),                      
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 8),                      
+=======
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 8),                      
+                        child: Text(book['title'],
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      SizedBox(height: 2),                      
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 8),                      
+>>>>>>> 55d11a69c76c2f9591bc7b69528ad4b26be061e2
                         child: Text(
                           author['name'] ?? 'No Author',
                           style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),

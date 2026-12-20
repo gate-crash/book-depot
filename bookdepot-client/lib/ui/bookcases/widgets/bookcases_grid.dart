@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'package:bookdepot_client/data/models/server_api_model.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/bookcases/widgets/bookcase_landing.dart';
 import 'package:bookdepot_client/ui/bookcases/models/bookcase.dart';
@@ -10,17 +11,20 @@ import 'package:bookdepot_client/data/models/themes.dart';
 >>>>>>> all grids moved to separate stateless widgets
 =======
 import 'package:bookdepot_client/data/models/themes.dart';
->>>>>>> adding themes
+import 'package:bookdepot_client/data/models/deleted_filter.dart';
 
 class BookcasesGrid extends StatelessWidget {
-  const BookcasesGrid({
+  BookcasesGrid({
     super.key,
     required this.bookcases,
   });
 
   final List<dynamic> bookcases;
+
+ final TextEditingController _bookcaseTitleInput = TextEditingController();
    @override
   Widget build(BuildContext context) {
+    final activeBookcases = getActiveItems(bookcases);
     if (bookcases.isEmpty) {
       return const Center(child: Text('No bookcases available'));
     }
@@ -53,7 +57,6 @@ class BookcasesGrid extends StatelessWidget {
 >>>>>>> all grids moved to separate stateless widgets
 =======
             padding: const EdgeInsets.symmetric(horizontal: 8.0), 
->>>>>>> fixed display issue with bookcasesgrid
             itemCount: bookcases.length,
             gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
               maxCrossAxisExtent: 375.0,
@@ -62,7 +65,7 @@ class BookcasesGrid extends StatelessWidget {
               mainAxisSpacing: 5.0,
             ),
             itemBuilder: (context, index) {
-              final bookcase = bookcases[index];
+              final bookcase = activeBookcases[index];
               
 <<<<<<< HEAD
 <<<<<<< HEAD

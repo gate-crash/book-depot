@@ -2,9 +2,6 @@ import 'package:bookdepot_client/ui/books/widgets/books_widget.dart';
 import 'package:bookdepot_client/ui/shelves/models/shelf.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
-import 'package:bookdepot_client/ui/shelves/models/shelf.dart';
-import 'package:flutter/material.dart';
-import 'package:bookdepot_client/data/models/themes.dart';
 import 'package:bookdepot_client/data/widgets/appbar.dart';
 
 class ShelfLandingPage extends StatelessWidget {
@@ -36,7 +33,8 @@ class ShelfLandingPage extends StatelessWidget {
           SizedBox(height: 8),
           Expanded(
         child: BooksGet(endpoint: '/shelf/get-books', payload: {"shelf": shelf.id}),
-        
+      ),
+        ],
       ),
     );
   }
