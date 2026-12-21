@@ -26,13 +26,13 @@ class BooksGrid extends StatelessWidget {
             dragDevices: {...PointerDeviceKind.values},
           ),
           child: GridView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 10.0), 
+            padding: const EdgeInsets.symmetric(horizontal: 1.0), 
             itemCount: books.length,
             gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 375.0,
-              crossAxisSpacing: 5.0,
+              maxCrossAxisExtent: 175.0,
+              crossAxisSpacing: 1.5,
               childAspectRatio: 0.7,
-              mainAxisSpacing: 5.0,
+              mainAxisSpacing: 2.5,
             ),
             itemBuilder: (context, index) {
               final book = books[index];
@@ -148,18 +148,19 @@ class BooksGrid extends StatelessWidget {
                                 )
                       ),
                       SizedBox(height: 4),
-                      Padding(
+                      Center(child: Padding(
                         padding: EdgeInsets.symmetric(horizontal: 8),                      
                         child: Text(book['title'],
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
                         ),
+                      ),
                       ),
                       SizedBox(height: 2),                      
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 8),                      
                         child: Text(
                           author['name'] ?? 'No Author',
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                          style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold),
                         ),
                       ),
                       SizedBox(height: 8),
