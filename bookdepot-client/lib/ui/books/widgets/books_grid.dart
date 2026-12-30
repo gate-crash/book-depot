@@ -5,6 +5,7 @@ import 'package:bookdepot_client/ui/books/widgets/book_landing.dart';
 import 'package:bookdepot_client/ui/books/models/book.dart';
 import 'package:bookdepot_client/ui/authors/models/authors.dart';
 import 'package:bookdepot_client/data/models/themes.dart';
+import 'package:bookdepot_client/ui/books/widgets/book_update.dart';
 
 class BooksGrid extends StatelessWidget {
   const BooksGrid({
@@ -54,15 +55,86 @@ class BooksGrid extends StatelessWidget {
                     ),
                   );
                 },
+                onLongPressStart: (LongPressStartDetails details) {
+                  showModalBottomSheet<void>(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return Container(
+                        height: 200,
+                        color: Colors.amber,
+                        child: Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              const Text('Update Book'),
+                              Row(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.all(8),
+                                    child: ElevatedButton(
+                                      child: const Text('Edit Book'),
+                                      onPressed: () => Navigator.push(
+                                        context,
+                                        MaterialPageRoute<void>(
+                                          builder: (context) => BookUpdatePage(
+                                            book: Book.fromJson(book),
+                                            author: Author.fromJson(author),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.all(8),
+                                    child: ElevatedButton(
+                                      child: const Text('Move Book'),
+                                      onPressed: () => Navigator.push(
+                                        context,
+                                        MaterialPageRoute<void>(
+                                          builder: (context) => BookUpdatePage(
+                                            book: Book.fromJson(book),
+                                            author: Author.fromJson(author),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.all(8),
+                                    child: ElevatedButton(
+                                      child: const Text('Delete Book'),
+                                      onPressed: () => Navigator.push(
+                                        context,
+                                        MaterialPageRoute<void>(
+                                          builder: (context) => BookUpdatePage(
+                                            book: Book.fromJson(book),
+                                            author: Author.fromJson(author),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                },
                 child: Container(
                   color: AppColors.gridBackground,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      SizedBox(height: 8),
                       Expanded(
                         child: CachedNetworkImage(
                                   imageUrl: book['thumbnail_filename'] ?? '',
-                                  fit: BoxFit.fill,
+                                  fit: BoxFit.contain,
                                   width: double.infinity,
                                   placeholder: (context, url) => const Center(
                                     child: CircularProgressIndicator(),
@@ -75,12 +147,22 @@ class BooksGrid extends StatelessWidget {
                                   ),
                                 )
                       ),
+                      SizedBox(height: 4),
                       Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          book['title'],
+                        padding: EdgeInsets.symmetric(horizontal: 8),                      
+                        child: Text(book['title'],
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                         ),
                       ),
+                      SizedBox(height: 2),                      
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 8),                      
+                        child: Text(
+                          author['name'] ?? 'No Author',
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      SizedBox(height: 8),
                     ],
                   ),
                 )
