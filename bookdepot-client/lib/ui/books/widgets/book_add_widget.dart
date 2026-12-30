@@ -96,11 +96,11 @@ class _BookAddState extends State<BookAdd> {
                   );
                   Navigator.pop(context, true);
                 },
-                label: Text('Add Book'),
+                label: Text('Add'),
                 icon: const Icon(Icons.add),
               ),
               FloatingActionButton.extended(
-                heroTag: 'Add Another',
+                heroTag: 'Add Multi',
                 onPressed: () async {
                 final bookName = _bookNameInput.text.trim();
                   final bookAuthor = _bookAuthorIdInput.text.trim();
