@@ -5,7 +5,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:bookdepot_client/ui/books/widgets/book_landing.dart';
 import 'package:bookdepot_client/ui/books/models/book.dart';
-import 'package:bookdepot_client/ui/bookcases/widgets/bookcases_widget_add_book.dart';
 import 'package:bookdepot_client/ui/authors/models/authors.dart';
 
 class FilteredBooksGet extends StatefulWidget {
@@ -38,18 +37,6 @@ final ServerApiGet _serverApiService = ServerApiGet();
 @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: FloatingActionButton.large(
-        onPressed: ()
-        {Navigator.push(
-            context,
-              MaterialPageRoute<void>(
-                      builder: (context) => BookcasesGetAddFlow(
-                      ),
-              )
-                  );
-                  },
-                  child: const Icon(Icons.add)
-                  ),
       body: FutureBuilder<List<Map<String, dynamic>>>(
       future: _dataFuture,
       builder: (context, snapshot) {
