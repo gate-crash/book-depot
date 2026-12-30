@@ -113,7 +113,10 @@ class _BookAddState extends State<BookAdd> {
                   final response2 = await api('/author/add', {'name': authorName, 'id': bookAuthor});
                   final bookThumbnailPath = 'https://covers.openlibrary.org/b/isbn/$isbn-M.jpg';
                   final response1 = await api('/book/add', {'title': bookName, 'author': bookAuthor, 'shelf': widget.shelfId, 'isbn': isbn, 'publish_date': _publishDate, 'format': _physicalFormat, 'thumbnail_filename': bookThumbnailPath, });
-                  if (!context.mounted) return; 
+                  if (!context.mounted) return;
+                  _bookNameInput.clear();
+                  _bookAuthorIdInput.clear();
+                  _isbnInput.clear();
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text('Added "$bookName" - successfully!'),
